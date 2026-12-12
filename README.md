@@ -1,0 +1,53 @@
+# TAILLESS FOX — Software, Apps & Project Archive
+
+Personal software and project archive by Rot (OldRot), published as a static site on Render:
+**https://tailless-fox-archive.onrender.com**
+
+## Projects
+
+| Code | Project | Live |
+|------|---------|------|
+| TF-001 | İkinci His — Two-Person Compatibility Test | https://ikinci-his.onrender.com |
+| TF-002 | Pano — Personal Nutrition Tracking Application | https://nutrition-pwa.onrender.com |
+
+## Structure
+
+```
+index.html          Page shell (loads assets/app.css + assets/app.js)
+projects.json       Project data (edit this file to add/update projects)
+assets/
+  main.css          CSS source (Tailwind directives + custom theme)
+  app.css           Generated, minified CSS (committed; no build step on Render)
+  app.js            Application script (i18n EN/TR, filters, modal, deep links)
+  theme-init.js     Pre-paint light/dark theme bootstrap
+  projects/         Project screenshots
+privacy.html        Privacy information (EN/TR)
+404.html            Custom not-found page
+sw.js               Service worker (offline cache)
+profile.png/.webp   Site owner profile image (favicon, avatar, social preview)
+```
+
+## Adding or updating a project
+
+1. Add/edit the entry in `projects.json` (keep the EN/TR title, description and notes complete).
+2. Optionally add a screenshot to `assets/projects/` and reference it in the `image` field.
+3. Commit and push — Render auto-deploys.
+
+If `projects.json` cannot be loaded, the site falls back to the embedded copy in `assets/app.js`.
+
+## CSS build
+
+Tailwind is compiled locally and the output is committed, so Render needs no build step:
+
+```bash
+npm install
+npm run build:css
+```
+
+## Notes
+
+- Languages: English (default) / Türkçe, switched in the top bar; the choice is stored locally.
+- Theme: light/dark toggle in the top bar; follows the operating system on first visit.
+- Privacy: no cookies, no tracking — see `privacy.html`.
+- Security headers (CSP, X-Frame-Options, etc.) are configured in the Render Dashboard
+  under the service's **Headers** settings; Render does not read Netlify-style `_headers` files.
