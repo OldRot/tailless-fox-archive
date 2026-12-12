@@ -2,23 +2,23 @@
 @tailwind components;
 @tailwind utilities;
 
-        /* ==================== FIXED PURPLE SCP-WIKI THEME ==================== */
+        /* ==================== MONOCHROME THEME ==================== */
         :root {
-            --accent: #5b21b6;
-            --accent-hover: #4c1d95;
-            --accent-dark: #3b0764;
-            --accent-light: #f3e8ff;
-            --bg-page: #f6f4f9;
+            --accent: #171717;
+            --accent-hover: #404040;
+            --accent-dark: #0a0a0a;
+            --accent-light: #e8e8e8;
+            --bg-page: #f4f4f4;
             --bg-paper: #ffffff;
-            --bg-subtle: #faf8fc;
-            --bg-notice: #f5effb;
-            --border-main: #d8cde8;
-            --border-side: #5b21b6;
-            --text-main: #241b30;
-            --text-muted: #5e5270;
-            --text-heading: #3b0764;
-            --link-color: #5b21b6;
-            --footer-bg: #ebe5f5;
+            --bg-subtle: #ececec;
+            --bg-notice: #eeeeee;
+            --border-main: #d9d9d9;
+            --border-side: #171717;
+            --text-main: #171717;
+            --text-muted: #5c5c5c;
+            --text-heading: #0a0a0a;
+            --link-color: #171717;
+            --footer-bg: #e7e7e7;
         }
 
         :root { color-scheme: light; }
@@ -26,34 +26,34 @@
         /* ==================== DARK THEME ==================== */
         html[data-theme="dark"] {
             color-scheme: dark;
-            --accent: #8b5cf6;
-            --accent-hover: #7c3aed;
-            --accent-dark: #2e1065;
-            --accent-light: #2e1065;
-            --bg-page: #12051f;
-            --bg-paper: #211238;
-            --bg-subtle: #2a1845;
-            --bg-notice: #2a1845;
-            --border-main: #4c3a69;
-            --border-side: #7c3aed;
-            --text-main: #ede9f5;
-            --text-muted: #b3a6c9;
-            --text-heading: #d8b4fe;
-            --link-color: #c4b5fd;
-            --footer-bg: #1e0f33;
+            --accent: #a3a3a3;
+            --accent-hover: #d4d4d4;
+            --accent-dark: #171717;
+            --accent-light: #262626;
+            --bg-page: #0a0a0a;
+            --bg-paper: #161616;
+            --bg-subtle: #1f1f1f;
+            --bg-notice: #1f1f1f;
+            --border-main: #333333;
+            --border-side: #a3a3a3;
+            --text-main: #f2f2f2;
+            --text-muted: #a3a3a3;
+            --text-heading: #ffffff;
+            --link-color: #e5e5e5;
+            --footer-bg: #111111;
         }
 
         html[data-theme="dark"] .scp-card:hover { background-color: var(--bg-subtle); }
-        html[data-theme="dark"] .scp-input { background-color: #170a2b; }
+        html[data-theme="dark"] .scp-input { background-color: #0d0d0d; }
         html[data-theme="dark"] #searchInput {
-            background-color: #170a2b !important;
+            background-color: #0d0d0d !important;
             color: var(--text-main) !important;
             border-color: rgba(255, 255, 255, 0.25) !important;
         }
         html[data-theme="dark"] #searchInput::placeholder { color: var(--text-muted); }
-        html[data-theme="dark"] .badge-safe { background-color: rgba(22, 101, 52, 0.35); color: #86efac; border-color: #15803d; }
-        html[data-theme="dark"] .badge-euclid { background-color: rgba(146, 64, 14, 0.35); color: #fcd34d; border-color: #b45309; }
-        html[data-theme="dark"] .badge-keter { background-color: rgba(153, 27, 27, 0.35); color: #fca5a5; border-color: #b91c1c; }
+        html[data-theme="dark"] .badge-safe { background-color: rgba(255, 255, 255, 0.08); color: #e5e5e5; border-color: #525252; }
+        html[data-theme="dark"] .badge-euclid { background-color: transparent; color: #d4d4d4; border-color: #737373; border-style: dashed; }
+        html[data-theme="dark"] .badge-keter { background-color: #f5f5f5; color: #0a0a0a; border-color: #f5f5f5; }
 
         body {
             background-color: var(--bg-page);
@@ -78,15 +78,15 @@
             outline-offset: 2px;
         }
 
-        /* Deep Dark Purple SCP Grid Header Banner */
+        /* Monochrome grid header banner */
         .scp-header {
             background:
-                linear-gradient(180deg, rgba(42, 16, 64, 0.94) 0%, rgba(22, 7, 38, 0.97) 100%),
+                linear-gradient(180deg, rgba(10, 10, 10, 0.94) 0%, rgba(23, 23, 23, 0.97) 100%),
                 repeating-linear-gradient(0deg, transparent, transparent 19px, rgba(255, 255, 255, 0.04) 20px),
                 repeating-linear-gradient(90deg, transparent, transparent 19px, rgba(255, 255, 255, 0.04) 20px);
-            background-color: #160726;
-            border-bottom: 3px solid #3b0764;
-            box-shadow: 0 3px 10px rgba(22, 7, 38, 0.35);
+            background-color: #0a0a0a;
+            border-bottom: 3px solid #262626;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
         }
 
         .scp-title {
@@ -102,15 +102,15 @@
             letter-spacing: 1.2px;
         }
 
-        /* Horizontal Purple Navigation Bar */
+        /* Horizontal monochrome navigation bar */
         .scp-navbar {
-            background: linear-gradient(to bottom, #4c1d95, #2e1065);
+            background: linear-gradient(to bottom, #262626, #0a0a0a);
             border-top: 1px solid rgba(255, 255, 255, 0.14);
-            border-bottom: 1px solid #160726;
+            border-bottom: 1px solid #000000;
         }
 
         .scp-nav-btn {
-            color: #f3e8ff;
+            color: #d4d4d4;
             font-size: 13px;
             font-weight: bold;
             transition: background-color 0.15s ease, color 0.15s ease;
@@ -126,7 +126,7 @@
             background-color: var(--bg-paper);
             border: 1px solid var(--border-side);
             border-radius: 6px;
-            box-shadow: 0 2px 6px rgba(59, 7, 100, 0.07);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.07);
             margin-bottom: 14px;
             padding: 11px 12px;
         }
@@ -146,7 +146,7 @@
         .scp-paper {
             background-color: var(--bg-paper);
             border: 1px solid var(--border-main);
-            box-shadow: 0 2px 8px rgba(59, 7, 100, 0.06);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
             border-radius: 6px;
         }
 
@@ -214,27 +214,27 @@
 
         .redacted:hover,
         .redacted.revealed {
-            background-color: #3b0764;
-            color: #f3e8ff;
+            background-color: #262626;
+            color: #ffffff;
         }
 
-        /* Object Class Badges */
+        /* Object Class Badges (monochrome) */
         .badge-safe {
-            background-color: #ecfdf5;
-            color: #15803d;
-            border: 1px solid #86efac;
+            background-color: #e8e8e8;
+            color: #171717;
+            border: 1px solid #a3a3a3;
         }
 
         .badge-euclid {
-            background-color: #fffbeb;
-            color: #b45309;
-            border: 1px solid #fcd34d;
+            background-color: #ffffff;
+            color: #404040;
+            border: 1px dashed #737373;
         }
 
         .badge-keter {
-            background-color: #fef2f2;
-            color: #b91c1c;
-            border: 1px solid #fca5a5;
+            background-color: #171717;
+            color: #ffffff;
+            border: 1px solid #171717;
         }
     
 

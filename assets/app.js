@@ -240,8 +240,8 @@ function setLanguage(lang) {
     document.documentElement.lang = lang;
     try { localStorage.setItem(STORAGE_LANG, lang); } catch (e) {}
 
-    document.getElementById("langBtnEn").style.background = (lang === "en") ? "#5b21b6" : "transparent";
-    document.getElementById("langBtnTr").style.background = (lang === "tr") ? "#5b21b6" : "transparent";
+    document.getElementById("langBtnEn").style.background = (lang === "en") ? "#525252" : "transparent";
+    document.getElementById("langBtnTr").style.background = (lang === "tr") ? "#525252" : "transparent";
 
     document.title = `${t("siteTitle")} — ${t("siteSubtitle")}`;
     document.getElementById("siteTitle").textContent = t("siteTitle");

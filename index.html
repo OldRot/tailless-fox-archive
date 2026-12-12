@@ -6,7 +6,7 @@
     <title>TAILLESS FOX — Software, Apps &amp; Project Archive</title>
     <meta name="description" content="TAILLESS FOX — personal software and project archive by Rot. İkinci His compatibility test and Pano nutrition tracker. / Rot'un kişisel yazılım ve proje arşivi.">
     <meta name="author" content="Rot (OldRot)">
-    <meta name="theme-color" content="#12051f">
+    <meta name="theme-color" content="#0a0a0a">
     <link rel="canonical" href="https://tailless-fox-archive.onrender.com/">
     <meta property="og:locale" content="en_US">
     <meta property="og:locale:alternate" content="tr_TR">
@@ -54,9 +54,9 @@
     <a href="#mainContent" id="skipLink" class="skip-link">Skip to main content</a>
 
     <!-- ==================== 1. TOP UTILITY BAR (ONLY EN | TR) ==================== -->
-    <div class="bg-[#12051f] border-b border-white/10">
+    <div class="bg-[#0a0a0a] border-b border-white/10">
         <div class="max-w-6xl mx-auto px-4 py-1.5 flex items-center justify-end gap-2 text-[11px] mono-font">
-            <button id="themeToggleBtn"  aria-pressed="false" aria-label="Dark theme" class="px-2.5 py-0.5 font-bold text-white bg-black/40 rounded border border-white/20 hover:bg-[#5b21b6] transition-colors">🌙 Dark</button>
+            <button id="themeToggleBtn"  aria-pressed="false" aria-label="Dark theme" class="px-2.5 py-0.5 font-bold text-white bg-black/40 rounded border border-white/20 hover:bg-neutral-700 transition-colors">🌙 Dark</button>
             <div class="flex items-center bg-black/40 rounded border border-white/20 overflow-hidden">
                 <button id="langBtnEn" data-action="lang" data-lang="en" class="px-2.5 py-0.5 font-bold text-white transition-colors">EN</button>
                 <span class="text-white/30">|</span>
@@ -84,14 +84,14 @@
                         <g fill="#ffffff">
                             <polygon points="41,54 39,34 54,46"/>
                             <polygon points="79,54 81,34 66,46"/>
-                            <polygon points="43,50 42,39 50,46" fill="#3b0764"/>
-                            <polygon points="77,50 78,39 70,46" fill="#3b0764"/>
+                            <polygon points="43,50 42,39 50,46" fill="#262626"/>
+                            <polygon points="77,50 78,39 70,46" fill="#262626"/>
                             <polygon points="41,54 60,44 79,54 71,70 60,81 49,70"/>
                             <polygon points="41,54 49,70 54,60" fill="#e9d5ff" opacity="0.85"/>
                             <polygon points="79,54 71,70 66,60" fill="#e9d5ff" opacity="0.85"/>
-                            <polygon points="49,57 55,59 51,61" fill="#160726"/>
-                            <polygon points="71,57 65,59 69,61" fill="#160726"/>
-                            <polygon points="57,76 63,76 60,81" fill="#160726"/>
+                            <polygon points="49,57 55,59 51,61" fill="#0a0a0a"/>
+                            <polygon points="71,57 65,59 69,61" fill="#0a0a0a"/>
+                            <polygon points="57,76 63,76 60,81" fill="#0a0a0a"/>
                         </g>
                     </svg>
                 </div>
@@ -100,7 +100,7 @@
                     <h1 id="siteTitle" class="scp-title text-2xl sm:text-3xl font-bold tracking-wide leading-tight">
                         TAILLESS FOX
                     </h1>
-                    <p id="siteSubtitle" class="scp-subtitle text-xs sm:text-sm text-purple-200 mt-0.5">
+                    <p id="siteSubtitle" class="scp-subtitle text-xs sm:text-sm text-neutral-300 mt-0.5">
                         Software, Apps &amp; Project Archive
                     </p>
                 </div>
@@ -135,7 +135,7 @@
                             type="text"
                             id="searchInput"
                             placeholder="Search archive (TF-001, Pano...)"
-                            class="w-full px-2.5 py-1.5 text-xs text-gray-900 bg-white/95 border border-black/40 rounded focus:outline-none focus:ring-2 focus:ring-purple-400"
+                            class="w-full px-2.5 py-1.5 text-xs text-gray-900 bg-white/95 border border-black/40 rounded focus:outline-none focus:ring-2 focus:ring-neutral-400"
                             
                         >
                     </div>
@@ -154,7 +154,7 @@
             <div class="scp-side-block">
                 <div class="scp-side-heading" data-i18n="sideDevTitle">Developer</div>
                 <div class="flex items-center gap-2.5 mb-2">
-                    <img src="profile.webp" alt="Rot" width="44" height="44" class="w-11 h-11 rounded-full object-cover flex-shrink-0 shadow-sm" style="border: 2px solid var(--accent); background: #000;">
+                    <img src="profile.webp" alt="Rot" width="44" height="44" class="w-11 h-11 rounded-full object-cover flex-shrink-0 shadow-sm grayscale" style="border: 2px solid var(--accent); background: #000;">
                     <div class="font-bold text-sm" style="color: var(--text-heading);" data-i18n="sideDevName">Developer: Rot</div>
                 </div>
                 <p class="text-[11px] leading-relaxed mb-2" style="color: var(--text-muted);" data-i18n="sideDevBio">
@@ -310,7 +310,7 @@
         </div>
     </div>
     <!-- ==================== TOAST NOTIFICATION ==================== -->
-    <div id="toast" class="fixed bottom-5 right-5 text-white text-xs mono-font px-4 py-2.5 rounded border-l-4 shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50" style="background: #2e1065; border-color: #a855f7;"></div>
+    <div id="toast" class="fixed bottom-5 right-5 text-white text-xs mono-font px-4 py-2.5 rounded border-l-4 shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50" style="background: #171717; border-color: #737373;"></div>
 
     <!-- ==================== APPLICATION LOGIC ==================== -->
     <script src="assets/app.js" defer></script>
