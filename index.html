@@ -4,6 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TAILLESS FOX — Software, Apps &amp; Project Archive</title>
+    <!-- Apply saved / preferred theme before first paint (no flash) -->
+    <script>
+        try {
+            var savedTheme = localStorage.getItem("tailless_fox_theme_v1");
+            if (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches) savedTheme = "dark";
+            if (savedTheme === "dark") document.documentElement.setAttribute("data-theme", "dark");
+        } catch (e) {}
+    </script>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
@@ -25,6 +33,40 @@
             --link-color: #5b21b6;
             --footer-bg: #ebe5f5;
         }
+
+        :root { color-scheme: light; }
+
+        /* ==================== DARK THEME ==================== */
+        html[data-theme="dark"] {
+            color-scheme: dark;
+            --accent: #8b5cf6;
+            --accent-hover: #7c3aed;
+            --accent-dark: #2e1065;
+            --accent-light: #2e1065;
+            --bg-page: #12051f;
+            --bg-paper: #211238;
+            --bg-subtle: #2a1845;
+            --bg-notice: #2a1845;
+            --border-main: #4c3a69;
+            --border-side: #7c3aed;
+            --text-main: #ede9f5;
+            --text-muted: #b3a6c9;
+            --text-heading: #d8b4fe;
+            --link-color: #c4b5fd;
+            --footer-bg: #1e0f33;
+        }
+
+        html[data-theme="dark"] .scp-card:hover { background-color: var(--bg-subtle); }
+        html[data-theme="dark"] .scp-input { background-color: #170a2b; }
+        html[data-theme="dark"] #searchInput {
+            background-color: #170a2b !important;
+            color: var(--text-main) !important;
+            border-color: rgba(255, 255, 255, 0.25) !important;
+        }
+        html[data-theme="dark"] #searchInput::placeholder { color: var(--text-muted); }
+        html[data-theme="dark"] .badge-safe { background-color: rgba(22, 101, 52, 0.35); color: #86efac; border-color: #15803d; }
+        html[data-theme="dark"] .badge-euclid { background-color: rgba(146, 64, 14, 0.35); color: #fcd34d; border-color: #b45309; }
+        html[data-theme="dark"] .badge-keter { background-color: rgba(153, 27, 27, 0.35); color: #fca5a5; border-color: #b91c1c; }
 
         body {
             background-color: var(--bg-page);
@@ -132,7 +174,7 @@
 
         .scp-card:hover {
             border-color: var(--accent);
-            background-color: #fbf8ff;
+            background-color: var(--bg-subtle);
         }
 
         .scp-link {
@@ -145,7 +187,7 @@
         }
 
         .scp-input {
-            background-color: #ffffff;
+            background-color: var(--bg-paper);
             color: var(--text-main);
             border: 1px solid var(--border-main);
         }
@@ -200,7 +242,8 @@
 
     <!-- ==================== 1. TOP UTILITY BAR (ONLY EN | TR) ==================== -->
     <div class="bg-[#12051f] border-b border-white/10">
-        <div class="max-w-6xl mx-auto px-4 py-1.5 flex items-center justify-end text-[11px] mono-font">
+        <div class="max-w-6xl mx-auto px-4 py-1.5 flex items-center justify-end gap-2 text-[11px] mono-font">
+            <button id="themeToggleBtn" onclick="toggleTheme()" aria-pressed="false" aria-label="Dark theme" class="px-2.5 py-0.5 font-bold text-white bg-black/40 rounded border border-white/20 hover:bg-[#5b21b6] transition-colors">🌙 Dark</button>
             <div class="flex items-center bg-black/40 rounded border border-white/20 overflow-hidden">
                 <button id="langBtnEn" onclick="setLanguage('en')" class="px-2.5 py-0.5 font-bold text-white transition-colors">EN</button>
                 <span class="text-white/30">|</span>
@@ -560,6 +603,8 @@
                 siteTitle: "TAILLESS FOX",
                 siteSubtitle: "Software, Apps & Project Archive",
                 menuBtn: "☰ Menu",
+                themeDark: "Dark",
+                themeLight: "Light",
                 searchPlaceholder: "Search archive (TF-001, Rust...)",
                 btnPublish: "Publish Project",
                 sideDevTitle: "Developer",
@@ -622,6 +667,8 @@
                 siteTitle: "KUYRUKSUZ TİLKİ",
                 siteSubtitle: "Yazılım, Uygulama ve Proje Arşivi",
                 menuBtn: "☰ Menü",
+                themeDark: "Koyu",
+                themeLight: "Açık",
                 searchPlaceholder: "Arşivde ara (TF-001, Rust...)",
                 btnPublish: "Yeni Proje Yayınla",
                 sideDevTitle: "Geliştirici",
@@ -810,6 +857,7 @@
         const STORAGE_PROJECTS = "tailless_fox_archive_v3";
         const STORAGE_PROJECTS_V2 = "tailless_fox_archive_v2";
         const STORAGE_LANG = "tailless_fox_lang_v2";
+        const STORAGE_THEME = "tailless_fox_theme_v1";
 
         let currentLang = "en";
         let projects = [];
@@ -853,11 +901,37 @@
             });
 
             pendingResetConfirm = false;
+            updateThemeToggleBtn();
             renderProjects();
 
             if (currentModalProject && !document.getElementById("dossierModal").classList.contains("hidden")) {
                 openDossierModal(currentModalProject.id);
             }
+        }
+
+        /* ==================== THEME (LIGHT / DARK) ==================== */
+        function isDarkTheme() {
+            return document.documentElement.getAttribute("data-theme") === "dark";
+        }
+
+        function updateThemeToggleBtn() {
+            const btn = document.getElementById("themeToggleBtn");
+            if (!btn) return;
+            const dark = isDarkTheme();
+            btn.textContent = dark ? `☀️ ${t("themeLight")}` : `🌙 ${t("themeDark")}`;
+            btn.setAttribute("aria-pressed", dark ? "true" : "false");
+            btn.setAttribute("aria-label", dark ? t("themeLight") : t("themeDark"));
+        }
+
+        function toggleTheme() {
+            const dark = !isDarkTheme();
+            if (dark) {
+                document.documentElement.setAttribute("data-theme", "dark");
+            } else {
+                document.documentElement.removeAttribute("data-theme");
+            }
+            try { localStorage.setItem(STORAGE_THEME, dark ? "dark" : "light"); } catch (e) {}
+            updateThemeToggleBtn();
         }
 
         /* ==================== STORAGE ==================== */
