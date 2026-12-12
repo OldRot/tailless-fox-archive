@@ -7,6 +7,29 @@
     <meta name="description" content="TAILLESS FOX — personal software and project archive by Rot. İkinci His compatibility test and Pano nutrition tracker. / Rot'un kişisel yazılım ve proje arşivi.">
     <meta name="author" content="Rot (OldRot)">
     <meta name="theme-color" content="#12051f">
+    <link rel="canonical" href="https://tailless-fox-archive.onrender.com/">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="tr_TR">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "name": "TAILLESS FOX",
+          "url": "https://tailless-fox-archive.onrender.com/",
+          "author": { "@type": "Person", "name": "Rot", "url": "https://github.com/OldRot" }
+        },
+        {
+          "@type": "ItemList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "İkinci His — Two-Person Compatibility Test", "url": "https://ikinci-his.onrender.com/" },
+            { "@type": "ListItem", "position": 2, "name": "Pano — Personal Nutrition Tracking Application", "url": "https://nutrition-pwa.onrender.com/" }
+          ]
+        }
+      ]
+    }
+    </script>
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="TAILLESS FOX">
     <meta property="og:title" content="TAILLESS FOX — Software, Apps &amp; Project Archive">
@@ -20,267 +43,24 @@
     <link rel="icon" type="image/png" href="profile.png">
     <link rel="apple-touch-icon" href="profile.png">
     <link rel="manifest" href="manifest.webmanifest">
-    <!-- Apply saved / preferred theme before first paint (no flash) -->
-    <script>
-        try {
-            var savedTheme = localStorage.getItem("tailless_fox_theme_v1");
-            if (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches) savedTheme = "dark";
-            if (savedTheme === "dark") document.documentElement.setAttribute("data-theme", "dark");
-        } catch (e) {}
-    </script>
+    <script src="assets/theme-init.js"></script>
     <!-- Fonts: Inter (body) + JetBrains Mono (codes) — full Turkish (latin-ext) support -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        /* ==================== FIXED PURPLE SCP-WIKI THEME ==================== */
-        :root {
-            --accent: #5b21b6;
-            --accent-hover: #4c1d95;
-            --accent-dark: #3b0764;
-            --accent-light: #f3e8ff;
-            --bg-page: #f6f4f9;
-            --bg-paper: #ffffff;
-            --bg-subtle: #faf8fc;
-            --bg-notice: #f5effb;
-            --border-main: #d8cde8;
-            --border-side: #5b21b6;
-            --text-main: #241b30;
-            --text-muted: #5e5270;
-            --text-heading: #3b0764;
-            --link-color: #5b21b6;
-            --footer-bg: #ebe5f5;
-        }
-
-        :root { color-scheme: light; }
-
-        /* ==================== DARK THEME ==================== */
-        html[data-theme="dark"] {
-            color-scheme: dark;
-            --accent: #8b5cf6;
-            --accent-hover: #7c3aed;
-            --accent-dark: #2e1065;
-            --accent-light: #2e1065;
-            --bg-page: #12051f;
-            --bg-paper: #211238;
-            --bg-subtle: #2a1845;
-            --bg-notice: #2a1845;
-            --border-main: #4c3a69;
-            --border-side: #7c3aed;
-            --text-main: #ede9f5;
-            --text-muted: #b3a6c9;
-            --text-heading: #d8b4fe;
-            --link-color: #c4b5fd;
-            --footer-bg: #1e0f33;
-        }
-
-        html[data-theme="dark"] .scp-card:hover { background-color: var(--bg-subtle); }
-        html[data-theme="dark"] .scp-input { background-color: #170a2b; }
-        html[data-theme="dark"] #searchInput {
-            background-color: #170a2b !important;
-            color: var(--text-main) !important;
-            border-color: rgba(255, 255, 255, 0.25) !important;
-        }
-        html[data-theme="dark"] #searchInput::placeholder { color: var(--text-muted); }
-        html[data-theme="dark"] .badge-safe { background-color: rgba(22, 101, 52, 0.35); color: #86efac; border-color: #15803d; }
-        html[data-theme="dark"] .badge-euclid { background-color: rgba(146, 64, 14, 0.35); color: #fcd34d; border-color: #b45309; }
-        html[data-theme="dark"] .badge-keter { background-color: rgba(153, 27, 27, 0.35); color: #fca5a5; border-color: #b91c1c; }
-
-        body {
-            background-color: var(--bg-page);
-            color: var(--text-main);
-            font-family: "Inter", "Segoe UI", Arial, sans-serif;
-            font-size: 15px;
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
-            text-rendering: optimizeLegibility;
-            margin: 0;
-            padding: 0;
-            overflow-x: hidden;
-        }
-
-        .mono-font {
-            font-family: "JetBrains Mono", "Courier New", monospace;
-        }
-
-        /* Readability: keyboard focus visibility */
-        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-            outline: 2px solid var(--accent);
-            outline-offset: 2px;
-        }
-
-        /* Deep Dark Purple SCP Grid Header Banner */
-        .scp-header {
-            background:
-                linear-gradient(180deg, rgba(42, 16, 64, 0.94) 0%, rgba(22, 7, 38, 0.97) 100%),
-                repeating-linear-gradient(0deg, transparent, transparent 19px, rgba(255, 255, 255, 0.04) 20px),
-                repeating-linear-gradient(90deg, transparent, transparent 19px, rgba(255, 255, 255, 0.04) 20px);
-            background-color: #160726;
-            border-bottom: 3px solid #3b0764;
-            box-shadow: 0 3px 10px rgba(22, 7, 38, 0.35);
-        }
-
-        .scp-title {
-            font-family: "Inter", "Segoe UI", Arial, sans-serif;
-            font-weight: 800;
-            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.85);
-            letter-spacing: 0.5px;
-        }
-
-        .scp-subtitle {
-            font-family: "JetBrains Mono", "Courier New", monospace;
-            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.85);
-            letter-spacing: 1.2px;
-        }
-
-        /* Horizontal Purple Navigation Bar */
-        .scp-navbar {
-            background: linear-gradient(to bottom, #4c1d95, #2e1065);
-            border-top: 1px solid rgba(255, 255, 255, 0.14);
-            border-bottom: 1px solid #160726;
-        }
-
-        .scp-nav-btn {
-            color: #f3e8ff;
-            font-size: 13px;
-            font-weight: bold;
-            transition: background-color 0.15s ease, color 0.15s ease;
-        }
-
-        .scp-nav-btn:hover {
-            background-color: rgba(255, 255, 255, 0.14);
-            color: #ffffff;
-        }
-
-        /* Classic Bordered SCP Sidebar Boxes */
-        .scp-side-block {
-            background-color: var(--bg-paper);
-            border: 1px solid var(--border-side);
-            border-radius: 6px;
-            box-shadow: 0 2px 6px rgba(59, 7, 100, 0.07);
-            margin-bottom: 14px;
-            padding: 11px 12px;
-        }
-
-        .scp-side-heading {
-            color: var(--text-heading);
-            border-bottom: 1px solid var(--border-side);
-            font-size: 12px;
-            font-weight: bold;
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-            padding-bottom: 4px;
-            margin-bottom: 8px;
-        }
-
-        /* Main Paper Container */
-        .scp-paper {
-            background-color: var(--bg-paper);
-            border: 1px solid var(--border-main);
-            box-shadow: 0 2px 8px rgba(59, 7, 100, 0.06);
-            border-radius: 6px;
-        }
-
-        .scp-doc-title {
-            font-family: "Inter", "Segoe UI", Arial, sans-serif;
-            font-weight: 700;
-            color: var(--text-heading);
-            border-bottom: 1px solid var(--border-main);
-        }
-
-        .scp-notice {
-            background-color: var(--bg-notice);
-            border: 1px solid var(--border-main);
-            border-left: 5px solid var(--accent);
-        }
-
-        .scp-card {
-            background-color: var(--bg-paper);
-            border: 1px solid var(--border-main);
-            transition: border-color 0.15s ease, background-color 0.15s ease;
-        }
-
-        .scp-card:hover {
-            border-color: var(--accent);
-            background-color: var(--bg-subtle);
-        }
-
-        .scp-link {
-            color: var(--link-color);
-            text-decoration: none;
-        }
-
-        .scp-link:hover {
-            text-decoration: underline;
-        }
-
-        #searchInput { font-size: 13px; }
-
-        .scp-input {
-            background-color: var(--bg-paper);
-            color: var(--text-main);
-            font-size: 14px;
-            border: 1px solid var(--border-main);
-        }
-
-        .scp-input:focus {
-            outline: none;
-            border-color: var(--accent);
-            box-shadow: 0 0 0 2px rgba(91, 33, 182, 0.18);
-        }
-
-        /* Interactive [REDACTED] Censor Bars */
-        .redacted {
-            background-color: #111111;
-            color: #111111;
-            padding: 0 6px;
-            border-radius: 2px;
-            cursor: pointer;
-            user-select: none;
-            transition: background-color 0.2s ease, color 0.2s ease;
-            font-family: "JetBrains Mono", "Courier New", monospace;
-            font-weight: bold;
-            display: inline-block;
-        }
-
-        .redacted:hover,
-        .redacted.revealed {
-            background-color: #3b0764;
-            color: #f3e8ff;
-        }
-
-        /* Object Class Badges */
-        .badge-safe {
-            background-color: #ecfdf5;
-            color: #15803d;
-            border: 1px solid #86efac;
-        }
-
-        .badge-euclid {
-            background-color: #fffbeb;
-            color: #b45309;
-            border: 1px solid #fcd34d;
-        }
-
-        .badge-keter {
-            background-color: #fef2f2;
-            color: #b91c1c;
-            border: 1px solid #fca5a5;
-        }
-    </style>
+    <link rel="stylesheet" href="assets/app.css">
 </head>
 <body class="min-h-screen flex flex-col">
+    <a href="#mainContent" id="skipLink" class="skip-link">Skip to main content</a>
 
     <!-- ==================== 1. TOP UTILITY BAR (ONLY EN | TR) ==================== -->
     <div class="bg-[#12051f] border-b border-white/10">
         <div class="max-w-6xl mx-auto px-4 py-1.5 flex items-center justify-end gap-2 text-[11px] mono-font">
-            <button id="themeToggleBtn" onclick="toggleTheme()" aria-pressed="false" aria-label="Dark theme" class="px-2.5 py-0.5 font-bold text-white bg-black/40 rounded border border-white/20 hover:bg-[#5b21b6] transition-colors">🌙 Dark</button>
+            <button id="themeToggleBtn"  aria-pressed="false" aria-label="Dark theme" class="px-2.5 py-0.5 font-bold text-white bg-black/40 rounded border border-white/20 hover:bg-[#5b21b6] transition-colors">🌙 Dark</button>
             <div class="flex items-center bg-black/40 rounded border border-white/20 overflow-hidden">
-                <button id="langBtnEn" onclick="setLanguage('en')" class="px-2.5 py-0.5 font-bold text-white transition-colors">EN</button>
+                <button id="langBtnEn" data-action="lang" data-lang="en" class="px-2.5 py-0.5 font-bold text-white transition-colors">EN</button>
                 <span class="text-white/30">|</span>
-                <button id="langBtnTr" onclick="setLanguage('tr')" class="px-2.5 py-0.5 font-bold text-white transition-colors">TR</button>
+                <button id="langBtnTr" data-action="lang" data-lang="tr" class="px-2.5 py-0.5 font-bold text-white transition-colors">TR</button>
             </div>
         </div>
     </div>
@@ -288,7 +68,7 @@
     <!-- ==================== 2. HEADER BANNER ==================== -->
     <header class="scp-header text-white">
         <div class="max-w-6xl mx-auto px-4 py-5 flex items-center justify-between gap-4">
-            <div class="flex items-center gap-4 cursor-pointer" onclick="resetFiltersAndHome()">
+            <div class="flex items-center gap-4 cursor-pointer" data-action="home" tabindex="0" role="button">
                 <!-- Minimalist Geometric Tailless Fox SVG Emblem -->
                 <div class="w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 flex items-center justify-center">
                     <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-lg" xmlns="http://www.w3.org/2000/svg" aria-label="Tailless Fox Emblem">
@@ -328,7 +108,7 @@
 
             <!-- Mobile Sidebar Toggle -->
             <button
-                onclick="toggleMobileSidebar()"
+                data-action="menu"
                 class="md:hidden px-3 py-1.5 bg-black/40 border border-white/30 rounded text-xs font-bold text-white"
                 data-i18n="menuBtn"
             >
@@ -341,11 +121,11 @@
             <div class="max-w-6xl mx-auto px-4 py-1.5 flex flex-wrap items-center justify-between gap-2">
                 <!-- Category Quick-Links -->
                 <div class="flex flex-wrap items-center">
-                    <button onclick="filterByCategory('All')" class="scp-nav-btn px-3 py-1.5 rounded-sm" data-i18n="catAll">All</button>
-                    <button onclick="filterByCategory('Software')" class="scp-nav-btn px-3 py-1.5 rounded-sm" data-i18n="catSoftware">Software</button>
-                    <button onclick="filterByCategory('Web Apps')" class="scp-nav-btn px-3 py-1.5 rounded-sm" data-i18n="catWebApps">Web Apps</button>
-                    <button onclick="filterByCategory('Tools & Scripts')" class="scp-nav-btn px-3 py-1.5 rounded-sm" data-i18n="catTools">Tools &amp; Scripts</button>
-                    <button onclick="filterByCategory('Games')" class="scp-nav-btn px-3 py-1.5 rounded-sm" data-i18n="catGames">Games</button>
+                    <button data-action="cat" data-cat="All" class="scp-nav-btn px-3 py-1.5 rounded-sm" data-i18n="catAll">All</button>
+                    <button data-action="cat" data-cat="Software" class="scp-nav-btn px-3 py-1.5 rounded-sm" data-i18n="catSoftware">Software</button>
+                    <button data-action="cat" data-cat="Web Apps" class="scp-nav-btn px-3 py-1.5 rounded-sm" data-i18n="catWebApps">Web Apps</button>
+                    <button data-action="cat" data-cat="Tools & Scripts" class="scp-nav-btn px-3 py-1.5 rounded-sm" data-i18n="catTools">Tools &amp; Scripts</button>
+                    <button data-action="cat" data-cat="Games" class="scp-nav-btn px-3 py-1.5 rounded-sm" data-i18n="catGames">Games</button>
                 </div>
 
                 <!-- Search Input + Publish Button -->
@@ -356,15 +136,9 @@
                             id="searchInput"
                             placeholder="Search archive (TF-001, Pano...)"
                             class="w-full px-2.5 py-1.5 text-xs text-gray-900 bg-white/95 border border-black/40 rounded focus:outline-none focus:ring-2 focus:ring-purple-400"
-                            oninput="renderProjects()"
+                            
                         >
                     </div>
-                    <button
-                        onclick="openPublishModal()"
-                        class="px-3.5 py-1.5 bg-[#7c3aed] hover:bg-[#6d28d9] text-white font-bold text-xs rounded border border-purple-300/30 shadow-sm transition-colors flex items-center gap-1"
-                    >
-                        <span>+</span> <span data-i18n="btnPublish">Publish Project</span>
-                    </button>
                 </div>
             </div>
         </nav>
@@ -380,7 +154,7 @@
             <div class="scp-side-block">
                 <div class="scp-side-heading" data-i18n="sideDevTitle">Developer</div>
                 <div class="flex items-center gap-2.5 mb-2">
-                    <img src="profile.png" alt="Rot" width="44" height="44" class="w-11 h-11 rounded-full object-cover flex-shrink-0 shadow-sm" style="border: 2px solid var(--accent); background: #000;">
+                    <img src="profile.webp" alt="Rot" width="44" height="44" class="w-11 h-11 rounded-full object-cover flex-shrink-0 shadow-sm" style="border: 2px solid var(--accent); background: #000;">
                     <div class="font-bold text-sm" style="color: var(--text-heading);" data-i18n="sideDevName">Developer: Rot</div>
                 </div>
                 <p class="text-[11px] leading-relaxed mb-2" style="color: var(--text-muted);" data-i18n="sideDevBio">
@@ -396,11 +170,11 @@
             <div class="scp-side-block">
                 <div class="scp-side-heading" data-i18n="sideCategories">Categories</div>
                 <ul class="space-y-1 text-xs">
-                    <li><button onclick="filterByCategory('All')" data-cat="All" class="cat-btn w-full text-left px-2 py-1 rounded scp-link font-bold">• <span data-i18n="catAll">All</span></button></li>
-                    <li><button onclick="filterByCategory('Software')" data-cat="Software" class="cat-btn w-full text-left px-2 py-1 rounded scp-link">• <span data-i18n="catSoftware">Software</span></button></li>
-                    <li><button onclick="filterByCategory('Web Apps')" data-cat="Web Apps" class="cat-btn w-full text-left px-2 py-1 rounded scp-link">• <span data-i18n="catWebApps">Web Apps</span></button></li>
-                    <li><button onclick="filterByCategory('Tools & Scripts')" data-cat="Tools & Scripts" class="cat-btn w-full text-left px-2 py-1 rounded scp-link">• <span data-i18n="catTools">Tools &amp; Scripts</span></button></li>
-                    <li><button onclick="filterByCategory('Games')" data-cat="Games" class="cat-btn w-full text-left px-2 py-1 rounded scp-link">• <span data-i18n="catGames">Games</span></button></li>
+                    <li><button data-action="cat" data-cat="All" data-cat="All" class="cat-btn w-full text-left px-2 py-1 rounded scp-link font-bold">• <span data-i18n="catAll">All</span></button></li>
+                    <li><button data-action="cat" data-cat="Software" data-cat="Software" class="cat-btn w-full text-left px-2 py-1 rounded scp-link">• <span data-i18n="catSoftware">Software</span></button></li>
+                    <li><button data-action="cat" data-cat="Web Apps" data-cat="Web Apps" class="cat-btn w-full text-left px-2 py-1 rounded scp-link">• <span data-i18n="catWebApps">Web Apps</span></button></li>
+                    <li><button data-action="cat" data-cat="Tools & Scripts" data-cat="Tools & Scripts" class="cat-btn w-full text-left px-2 py-1 rounded scp-link">• <span data-i18n="catTools">Tools &amp; Scripts</span></button></li>
+                    <li><button data-action="cat" data-cat="Games" data-cat="Games" class="cat-btn w-full text-left px-2 py-1 rounded scp-link">• <span data-i18n="catGames">Games</span></button></li>
                 </ul>
             </div>
 
@@ -409,24 +183,24 @@
                 <div class="scp-side-heading" data-i18n="sideClassFilter">Object Class</div>
                 <ul class="space-y-1 text-xs">
                     <li>
-                        <button onclick="filterByClass('All')" data-cls="All" class="cls-btn w-full text-left px-2 py-1 rounded scp-link font-bold flex items-center justify-between">
+                        <button data-action="cls" data-cls="All" data-cls="All" class="cls-btn w-full text-left px-2 py-1 rounded scp-link font-bold flex items-center justify-between">
                             <span>• <span data-i18n="classAll">All</span></span>
                         </button>
                     </li>
                     <li>
-                        <button onclick="filterByClass('Safe')" data-cls="Safe" class="cls-btn w-full text-left px-2 py-1 rounded scp-link flex items-center justify-between">
+                        <button data-action="cls" data-cls="Safe" data-cls="Safe" class="cls-btn w-full text-left px-2 py-1 rounded scp-link flex items-center justify-between">
                             <span>• Safe</span>
                             <span class="badge-safe text-[10px] font-bold px-1.5 py-0.2 rounded">SAFE</span>
                         </button>
                     </li>
                     <li>
-                        <button onclick="filterByClass('Euclid')" data-cls="Euclid" class="cls-btn w-full text-left px-2 py-1 rounded scp-link flex items-center justify-between">
+                        <button data-action="cls" data-cls="Euclid" data-cls="Euclid" class="cls-btn w-full text-left px-2 py-1 rounded scp-link flex items-center justify-between">
                             <span>• Euclid</span>
                             <span class="badge-euclid text-[10px] font-bold px-1.5 py-0.2 rounded">EUCLID</span>
                         </button>
                     </li>
                     <li>
-                        <button onclick="filterByClass('Keter')" data-cls="Keter" class="cls-btn w-full text-left px-2 py-1 rounded scp-link flex items-center justify-between">
+                        <button data-action="cls" data-cls="Keter" data-cls="Keter" class="cls-btn w-full text-left px-2 py-1 rounded scp-link flex items-center justify-between">
                             <span>• Keter</span>
                             <span class="badge-keter text-[10px] font-bold px-1.5 py-0.2 rounded">KETER</span>
                         </button>
@@ -455,24 +229,12 @@
                         <span id="statKeter" class="font-bold">0</span>
                     </div>
                 </div>
-                <!-- Reset to Defaults (Two-step confirmation) -->
-                <div class="mt-3 pt-2.5 border-t" style="border-color: var(--border-main);">
-                    <button
-                        id="resetDefaultsBtn"
-                        onclick="handleResetDefaults()"
-                        class="w-full py-1 px-2 text-[11px] mono-font rounded border transition-colors text-center"
-                        style="border-color: var(--border-main); color: var(--text-muted);"
-                        data-i18n="btnResetDefaults"
-                    >
-                        Reset Default Archive
-                    </button>
-                </div>
             </div>
 
         </aside>
 
         <!-- ==================== 5. MAIN CONTENT AREA ==================== -->
-        <main class="flex-1 min-w-0">
+        <main id="mainContent" tabindex="-1" class="flex-1 min-w-0">
             <div class="scp-paper p-5 sm:p-7">
 
                 <!-- Page Heading -->
@@ -489,7 +251,7 @@
                         NOTICE: TAILLESS FOX ARCHIVE ACCESS
                     </div>
                     <p data-i18n="noticeBody">
-                        This repository catalogs software, web applications, tools, and games developed by Rot. Click any item to open its full dossier. Blackened [REDACTED] blocks can be clicked or hovered to reveal hidden notes.
+                        This archive lists the projects developed by Rot. Click any item to open its full dossier. Blackened [REDACTED] blocks can be clicked or hovered to reveal hidden notes.
                     </p>
                 </div>
 
@@ -499,6 +261,7 @@
                     <span id="projectCountLabel" class="mono-font">0 files</span>
                 </div>
 
+                <noscript><div class="scp-notice p-3.5 rounded mb-5 text-xs">This archive requires JavaScript. / Bu arşiv JavaScript gerektirir.</div></noscript>
                 <!-- Project Archive List -->
                 <div id="projectList" class="grid grid-cols-1 gap-3.5">
                     <!-- Rendered dynamically -->
@@ -518,7 +281,7 @@
                 Personal Software &amp; Project Repository — Rot &copy; 2026
             </div>
             <div class="mono-font">
-                <a href="https://github.com/OldRot" target="_blank" rel="noopener" class="scp-link font-bold">GitHub: @OldRot ↗</a>
+                <a href="https://github.com/OldRot" target="_blank" rel="noopener" class="scp-link font-bold">GitHub: @OldRot ↗</a> · <a href="privacy.html" class="scp-link font-bold">Privacy / Gizlilik</a>
             </div>
         </div>
     </footer>
@@ -532,7 +295,7 @@
                     <span class="mono-font text-xs bg-black/40 px-2 py-0.5 rounded border border-white/25 flex-shrink-0" id="modalCode">TF-000</span>
                     <h3 class="font-bold text-sm sm:text-base truncate" id="modalTitle">Project File</h3>
                 </div>
-                <button onclick="closeDossierModal()" class="text-white/80 hover:text-white font-bold text-xl px-2 leading-none" aria-label="Close">&times;</button>
+                <button data-action="close-dossier" id="dossierCloseBtn" class="text-white/80 hover:text-white font-bold text-xl px-2 leading-none" aria-label="Close">&times;</button>
             </div>
 
             <!-- Modal Body -->
@@ -540,797 +303,16 @@
 
             <!-- Modal Footer -->
             <div class="px-4 py-3 border-t flex flex-wrap items-center justify-between gap-2" style="background: var(--bg-subtle); border-color: var(--border-main);">
-                <div id="modalDeleteContainer"></div>
-                <button onclick="closeDossierModal()" class="px-4 py-1.5 text-white text-xs font-bold rounded" style="background: var(--accent-dark);" data-i18n="btnCloseFile">
+                <button data-action="close-dossier" class="px-4 py-1.5 text-white text-xs font-bold rounded" style="background: var(--accent-dark);" data-i18n="btnCloseFile">
                     Close File
                 </button>
             </div>
         </div>
     </div>
-
-    <!-- ==================== 7. PUBLISH PROJECT MODAL ==================== -->
-    <div id="publishModal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-3 sm:p-5 overflow-y-auto">
-        <div class="scp-paper border-2 rounded shadow-2xl max-w-2xl w-full max-h-[92vh] flex flex-col overflow-hidden my-auto" style="border-color: var(--accent-dark);">
-            <div class="text-white px-4 py-3 flex items-center justify-between" style="background: var(--accent-dark);">
-                <div>
-                    <h3 class="font-bold text-sm sm:text-base" data-i18n="pubModalTitle">Publish Project</h3>
-                    <p class="text-[10px] mono-font text-purple-200" data-i18n="pubModalSub">TAILLESS FOX ARCHIVE // NEW ENTRY</p>
-                </div>
-                <button onclick="closePublishModal()" class="text-white/80 hover:text-white font-bold text-xl px-2 leading-none" aria-label="Close">&times;</button>
-            </div>
-
-            <form id="publishForm" onsubmit="handlePublishSubmit(event)" class="p-5 overflow-y-auto space-y-3 text-xs">
-                <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
-                    <div>
-                        <label class="block font-bold mb-1" data-i18n="fCode">Item Code *</label>
-                        <input type="text" id="formCode" required class="scp-input w-full px-2.5 py-1.5 rounded mono-font">
-                    </div>
-                    <div class="sm:col-span-2">
-                        <label class="block font-bold mb-1" data-i18n="fTitle">Title *</label>
-                        <input type="text" id="formTitle" required class="scp-input w-full px-2.5 py-1.5 rounded">
-                    </div>
-                    <div>
-                        <label class="block font-bold mb-1" data-i18n="fVersion">Version *</label>
-                        <input type="text" id="formVersion" required value="v1.0.0" class="scp-input w-full px-2.5 py-1.5 rounded mono-font">
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block font-bold mb-1" data-i18n="fCategory">Category *</label>
-                        <select id="formCategory" class="scp-input w-full px-2.5 py-1.5 rounded">
-                            <option value="Software" data-i18n="catSoftware">Software</option>
-                            <option value="Web Apps" data-i18n="catWebApps">Web Apps</option>
-                            <option value="Tools & Scripts" data-i18n="catTools">Tools &amp; Scripts</option>
-                            <option value="Games" data-i18n="catGames">Games</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block font-bold mb-1" data-i18n="fClass">Object Class *</label>
-                        <select id="formClass" class="scp-input w-full px-2.5 py-1.5 rounded">
-                            <option value="Safe">Safe</option>
-                            <option value="Euclid">Euclid</option>
-                            <option value="Keter">Keter</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block font-bold mb-1" data-i18n="fTech">Tech Stack (comma-separated) *</label>
-                    <input type="text" id="formTech" required placeholder="Rust, TypeScript, Python, SQLite" class="scp-input w-full px-2.5 py-1.5 rounded">
-                </div>
-
-                <div>
-                    <label class="block font-bold mb-1" data-i18n="fDesc">Description *</label>
-                    <textarea id="formDesc" rows="3" required class="scp-input w-full px-2.5 py-1.5 rounded"></textarea>
-                    <p class="text-[11px] mt-1" style="color: var(--text-muted);" data-i18n="fDescHint">
-                        Tip: Use [REDACTED: hidden text] to create an interactive censor bar.
-                    </p>
-                </div>
-
-                <div>
-                    <label class="block font-bold mb-1" data-i18n="fUrl">Project / Download / Repo URL</label>
-                    <input type="url" id="formUrl" placeholder="https://github.com/..." class="scp-input w-full px-2.5 py-1.5 rounded">
-                </div>
-
-                <div>
-                    <label class="block font-bold mb-1" data-i18n="fNotes">Developer Notes (Optional)</label>
-                    <textarea id="formNotes" rows="2" class="scp-input w-full px-2.5 py-1.5 rounded mono-font"></textarea>
-                </div>
-
-                <div class="pt-3 border-t flex justify-end gap-2" style="border-color: var(--border-main);">
-                    <button type="button" onclick="closePublishModal()" class="px-4 py-1.5 rounded font-bold border" style="border-color: var(--border-main);" data-i18n="btnCancel">
-                        Cancel
-                    </button>
-                    <button type="submit" class="px-4 py-1.5 text-white font-bold rounded shadow-sm" style="background: var(--accent);" data-i18n="btnSubmit">
-                        Publish to Archive
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
-
     <!-- ==================== TOAST NOTIFICATION ==================== -->
     <div id="toast" class="fixed bottom-5 right-5 text-white text-xs mono-font px-4 py-2.5 rounded border-l-4 shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50" style="background: #2e1065; border-color: #a855f7;"></div>
 
     <!-- ==================== APPLICATION LOGIC ==================== -->
-    <script>
-        /* ==================== BILINGUAL DICTIONARY (EN DEFAULT / TR) ==================== */
-        const I18N = {
-            en: {
-                siteTitle: "TAILLESS FOX",
-                siteSubtitle: "Software, Apps & Project Archive",
-                menuBtn: "☰ Menu",
-                themeDark: "Dark",
-                themeLight: "Light",
-                searchPlaceholder: "Search archive (TF-001, Pano...)",
-                btnPublish: "Publish Project",
-                sideDevTitle: "Developer",
-                sideDevName: "Developer: Rot",
-                sideDevBio: "Independent software developer building desktop utilities, web applications, and experimental tools.",
-                sideCategories: "Categories",
-                catAll: "All",
-                catSoftware: "Software",
-                catWebApps: "Web Apps",
-                catTools: "Tools & Scripts",
-                catGames: "Games",
-                sideClassFilter: "Object Class",
-                classAll: "All",
-                sideOverview: "Archive Overview",
-                statTotal: "Total Projects:",
-                btnResetDefaults: "Reset Default Archive",
-                btnResetConfirm: "Click again to confirm reset",
-                mainHeading: "Software & Project Archive",
-                mainSubCode: "ARCHIVE INDEX: TF-MAIN // STATUS: ACTIVE",
-                noticeTitle: "NOTICE: TAILLESS FOX ARCHIVE ACCESS",
-                noticeBody: "This repository catalogs software, web applications, tools, and games developed by Rot. Click any item to open its full dossier. Blackened [REDACTED] blocks can be clicked or hovered to reveal hidden notes.",
-                showingPrefix: "Showing:",
-                filesCount: "files",
-                openFile: "Open File »",
-                noResults: "[NO RECORDS FOUND] — No projects match your current filter or search query.",
-                footerTitle: "TAILLESS FOX ARCHIVE",
-                footerCopy: "Personal Software & Project Repository — Rot © 2026",
-                btnCloseFile: "Close File",
-                dossierItem: "Item #:",
-                dossierClass: "Object Class:",
-                dossierCategory: "Category:",
-                dossierVersion: "Version:",
-                dossierDesc: "Description:",
-                dossierTech: "Tech Stack:",
-                dossierLink: "Download / Repo Link:",
-                dossierLinkBtn: "Open Project Link ↗",
-                noLink: "No external link provided.",
-                dossierNotes: "Developer Notes:",
-                btnDelete: "Delete Project",
-                btnDeleteConfirm: "Confirm Delete?",
-                pubModalTitle: "Publish Project",
-                pubModalSub: "TAILLESS FOX ARCHIVE // NEW ENTRY",
-                fCode: "Item Code *",
-                fTitle: "Title *",
-                fVersion: "Version *",
-                fCategory: "Category *",
-                fClass: "Object Class *",
-                fTech: "Tech Stack (comma-separated) *",
-                fDesc: "Description *",
-                fDescHint: "Tip: Use [REDACTED: hidden text] to create an interactive censor bar.",
-                fUrl: "Project / Download / Repo URL",
-                fNotes: "Developer Notes (Optional)",
-                btnCancel: "Cancel",
-                btnSubmit: "Publish to Archive",
-                toastPublished: "archived successfully.",
-                toastDeleted: "removed from archive.",
-                toastReset: "Archive restored to default projects."
-            },
-            tr: {
-                siteTitle: "KUYRUKSUZ TİLKİ",
-                siteSubtitle: "Yazılım, Uygulama ve Proje Arşivi",
-                menuBtn: "☰ Menü",
-                themeDark: "Koyu",
-                themeLight: "Açık",
-                searchPlaceholder: "Arşivde ara (TF-001, Pano...)",
-                btnPublish: "Yeni Proje Yayınla",
-                sideDevTitle: "Geliştirici",
-                sideDevName: "Geliştirici: Rot",
-                sideDevBio: "Masaüstü araçları, web uygulamaları ve deneysel yazılımlar geliştiren bağımsız yazılım geliştiricisi.",
-                sideCategories: "Kategoriler",
-                catAll: "Tümü",
-                catSoftware: "Yazılım",
-                catWebApps: "Web Uygulamaları",
-                catTools: "Araçlar & Betikler",
-                catGames: "Oyunlar",
-                sideClassFilter: "Nesne Sınıfı",
-                classAll: "Tümü",
-                sideOverview: "Arşiv Özeti",
-                statTotal: "Toplam Proje:",
-                btnResetDefaults: "Varsayılan Arşivi Sıfırla",
-                btnResetConfirm: "Sıfırlamak için tekrar tıklayın",
-                mainHeading: "Yazılım ve Proje Arşivi",
-                mainSubCode: "ARŞİV DİZİNİ: TF-ANA // DURUM: AKTİF",
-                noticeTitle: "BİLGİ: KUYRUKSUZ TİLKİ ARŞİV ERİŞİMİ",
-                noticeBody: "Bu arşiv, Rot tarafından geliştirilen yazılımları, web uygulamalarını, araçları ve oyunları listeler. Detaylı dosyayı açmak için herhangi bir kayda tıklayın. Siyah [REDACTED] sansür çubuklarına tıklayarak veya üzerine gelerek gizli metni görebilirsiniz.",
-                showingPrefix: "Gösterilen:",
-                filesCount: "kayıt",
-                openFile: "Dosyayı Aç »",
-                noResults: "[KAYIT BULUNAMADI] — Mevcut filtre veya arama kriterinize uygun proje yok.",
-                footerTitle: "KUYRUKSUZ TİLKİ ARŞİVİ",
-                footerCopy: "Kişisel Yazılım ve Proje Arşivi — Rot © 2026",
-                btnCloseFile: "Dosyayı Kapat",
-                dossierItem: "Öğe #:",
-                dossierClass: "Nesne Sınıfı:",
-                dossierCategory: "Kategori:",
-                dossierVersion: "Sürüm:",
-                dossierDesc: "Açıklama:",
-                dossierTech: "Teknolojiler:",
-                dossierLink: "İndirme / Repo Bağlantısı:",
-                dossierLinkBtn: "Proje Bağlantısını Aç ↗",
-                noLink: "Harici bağlantı eklenmemiş.",
-                dossierNotes: "Geliştirici Notları:",
-                btnDelete: "Projeyi Sil",
-                btnDeleteConfirm: "Silmeyi Onayla?",
-                pubModalTitle: "Yeni Proje Yayınla",
-                pubModalSub: "KUYRUKSUZ TİLKİ ARŞİVİ // YENİ KAYIT",
-                fCode: "Öğe Kodu *",
-                fTitle: "Proje Adı *",
-                fVersion: "Sürüm *",
-                fCategory: "Kategori *",
-                fClass: "Nesne Sınıfı *",
-                fTech: "Teknolojiler (virgülle ayırın) *",
-                fDesc: "Açıklama *",
-                fDescHint: "İpucu: Etkileşimli sansür çubuğu eklemek için [REDACTED: gizli metin] yazabilirsiniz.",
-                fUrl: "Proje / İndirme / Repo Bağlantısı",
-                fNotes: "Geliştirici Notları (İsteğe Bağlı)",
-                btnCancel: "İptal",
-                btnSubmit: "Arşive Yayınla",
-                toastPublished: "başarıyla arşivlendi.",
-                toastDeleted: "arşivden silindi.",
-                toastReset: "Arşiv varsayılan projelere sıfırlandı."
-            }
-        };
-
-        /* ==================== REAL PROJECTS (BILINGUAL) ==================== */
-        const DEFAULT_PROJECTS = [
-            {
-                id: "TF-001",
-                objectClass: "Safe",
-                category: "Web Apps",
-                version: "v1.0.0",
-                tech: ["Node.js", "JavaScript", "PWA"],
-                title: {
-                    en: "İkinci His — Two-Person Compatibility Test",
-                    tr: "İkinci His — İki Kişilik Uyum Testi"
-                },
-                description: {
-                    en: "İkinci His is a compatibility test designed for two participants, including couples and close friends. One participant creates a room and shares the six-digit code or invitation link; the other participant joins from a separate device, allowing the test to be completed side by side or from different cities. Answers are entered privately and remain stored on the server until both participants have finished. The results, compatibility percentage and a surprise letter are then revealed to both participants simultaneously.",
-                    tr: "İkinci His, çiftler ve yakın arkadaşlar dahil olmak üzere iki katılımcı için tasarlanmış bir uyum testidir. Katılımcılardan biri oda oluşturur ve altı haneli kodu ya da davet bağlantısını paylaşır; diğer katılımcı kendi cihazından katılır. Böylece test yan yana veya farklı şehirlerden tamamlanabilir. Cevaplar gizli olarak girilir ve iki katılımcı da testi bitirene kadar sunucuda saklanır. Sonuçlar, uyum yüzdesi ve sürpriz bir mektup daha sonra her iki katılımcıya eş zamanlı olarak gösterilir."
-                },
-                url: "https://ikinci-his.onrender.com",
-                notes: {
-                    en: "Published on Render. Tests may contain 10, 16 or 20 questions selected from mixed, relationship and communication, daily life and future, or custom question sets. Rooms remain active for 24 hours. Results may be shared, copied or downloaded as a card.",
-                    tr: "Render üzerinde yayınlanmaktadır. Testlerde karma, duygusal ve iletişim, günlük hayat ve gelecek veya özel soru paketlerinden 10, 16 ya da 20 soru kullanılabilir. Odalar 24 saat boyunca aktif kalır. Sonuçlar paylaşılabilir, kopyalanabilir veya kart olarak indirilebilir."
-                }
-            },
-            {
-                id: "TF-002",
-                objectClass: "Safe",
-                category: "Web Apps",
-                version: "v1.0.0",
-                tech: ["TypeScript", "Vite", "Express", "PWA"],
-                title: {
-                    en: "Pano — Personal Nutrition Tracking Application",
-                    tr: "Pano — Kişisel Beslenme Takip Uygulaması"
-                },
-                description: {
-                    en: "Pano is a mobile-first personal nutrition tracking application designed for Apple devices. Meals can be added by photograph or by text. When available, an artificial intelligence model estimates calories and macronutrients; otherwise, a local food catalogue and USDA FoodData Central are used. Macronutrients can also be entered manually. Daily goals are configured through ready-made templates or a Mifflin–St Jeor calculator. Remaining calories and macronutrients, meal history, a seven-day chart and daily water intake are tracked on a single dashboard. Photographs are not stored as files on the server, and the application contains no advertising or third-party tracking.",
-                    tr: "Pano, Apple cihazları için tasarlanmış mobil öncelikli bir kişisel beslenme takip uygulamasıdır. Öğünler fotoğraf veya metin yoluyla eklenebilir. Kullanılabilir olduğunda yapay zekâ modeli kalori ve makro besinleri tahmin eder; aksi durumda yerel gıda kataloğu ve USDA FoodData Central kullanılır. Makro besinler manuel olarak da girilebilir. Günlük hedefler, hazır şablonlarla veya Mifflin–St Jeor hesaplayıcısıyla belirlenir. Kalan kalori ve makro besinler, öğün geçmişi, yedi günlük grafik ve günlük su tüketimi tek bir panelden takip edilir. Fotoğraflar sunucuda dosya olarak saklanmaz; uygulamada reklam veya üçüncü taraf izleme bulunmaz."
-                },
-                url: "https://nutrition-pwa.onrender.com",
-                notes: {
-                    en: "Published on Render. Users may sign in with e-mail or Google to synchronize their data across devices. The application includes a monthly calendar view, one-tap repetition of previous meals, record editing, and JSON backup (export and import).",
-                    tr: "Render üzerinde yayınlanmaktadır. Kullanıcılar, verilerini cihazlar arasında senkronize etmek için e-posta veya Google ile giriş yapabilir. Uygulama; aylık takvim görünümü, önceki öğünlerin tek dokunuşla tekrarı, kayıt düzenleme ve JSON yedeği (dışa aktarma ve içe aktarma) işlevlerini içerir."
-                }
-            }
-        ];
-
-        /* ==================== STATE & STORAGE ==================== */
-        const STORAGE_PROJECTS = "tailless_fox_archive_v6";
-        const STORAGE_PROJECTS_V5 = "tailless_fox_archive_v5";
-        const STORAGE_PROJECTS_V4 = "tailless_fox_archive_v4";
-        const STORAGE_PROJECTS_V3 = "tailless_fox_archive_v3";
-        const STORAGE_PROJECTS_V2 = "tailless_fox_archive_v2";
-        const STORAGE_LANG = "tailless_fox_lang_v2";
-        const STORAGE_THEME = "tailless_fox_theme_v1";
-
-        let currentLang = "en";
-        let projects = [];
-        let activeCategory = "All";
-        let activeClass = "All";
-        let currentModalProject = null;
-        let pendingDeleteId = null;
-        let pendingResetConfirm = false;
-
-        function t(key) {
-            return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
-        }
-
-        function getLocalized(field) {
-            if (typeof field === "string") return field;
-            if (field && typeof field === "object") {
-                return field[currentLang] || field.en || field.tr || "";
-            }
-            return "";
-        }
-
-        /* ==================== LANGUAGE SWITCHING ==================== */
-        function setLanguage(lang) {
-            currentLang = lang;
-            document.documentElement.lang = lang;
-            try { localStorage.setItem(STORAGE_LANG, lang); } catch (e) {}
-
-            document.getElementById("langBtnEn").style.background = (lang === "en") ? "#5b21b6" : "transparent";
-            document.getElementById("langBtnTr").style.background = (lang === "tr") ? "#5b21b6" : "transparent";
-
-            document.title = `${t("siteTitle")} — ${t("siteSubtitle")}`;
-            document.getElementById("siteTitle").textContent = t("siteTitle");
-            document.getElementById("siteSubtitle").textContent = t("siteSubtitle");
-            document.getElementById("searchInput").placeholder = t("searchPlaceholder");
-
-            document.querySelectorAll("[data-i18n]").forEach(el => {
-                const key = el.getAttribute("data-i18n");
-                if (I18N[lang][key]) {
-                    el.textContent = I18N[lang][key];
-                }
-            });
-
-            pendingResetConfirm = false;
-            updateThemeToggleBtn();
-            renderProjects();
-
-            if (currentModalProject && !document.getElementById("dossierModal").classList.contains("hidden")) {
-                openDossierModal(currentModalProject.id);
-            }
-        }
-
-        /* ==================== THEME (LIGHT / DARK) ==================== */
-        function isDarkTheme() {
-            return document.documentElement.getAttribute("data-theme") === "dark";
-        }
-
-        function updateThemeToggleBtn() {
-            const btn = document.getElementById("themeToggleBtn");
-            if (!btn) return;
-            const dark = isDarkTheme();
-            btn.textContent = dark ? `☀️ ${t("themeLight")}` : `🌙 ${t("themeDark")}`;
-            btn.setAttribute("aria-pressed", dark ? "true" : "false");
-            btn.setAttribute("aria-label", dark ? t("themeLight") : t("themeDark"));
-        }
-
-        function toggleTheme() {
-            const dark = !isDarkTheme();
-            if (dark) {
-                document.documentElement.setAttribute("data-theme", "dark");
-            } else {
-                document.documentElement.removeAttribute("data-theme");
-            }
-            try { localStorage.setItem(STORAGE_THEME, dark ? "dark" : "light"); } catch (e) {}
-            updateThemeToggleBtn();
-        }
-
-        /* ==================== STORAGE ==================== */
-        function loadProjects() {
-            try {
-                const saved = localStorage.getItem(STORAGE_PROJECTS);
-                if (saved) {
-                    const parsed = JSON.parse(saved);
-                    if (Array.isArray(parsed)) {
-                        projects = parsed;
-                        return;
-                    }
-                }
-                // One-time migration from v5/v4/v3/v2: drop the fake sample projects (github.com/rot/*),
-                // renumber the real ones (old TF-005 -> TF-001, old TF-006 -> TF-002), refresh the
-                // real projects (TF-001 / TF-002) with the current formal titles and descriptions,
-                // keep any user-added entries, and add any missing defaults.
-                const savedPrev = localStorage.getItem(STORAGE_PROJECTS_V5) || localStorage.getItem(STORAGE_PROJECTS_V4) || localStorage.getItem(STORAGE_PROJECTS_V3) || localStorage.getItem(STORAGE_PROJECTS_V2);
-                if (savedPrev) {
-                    const parsedPrev = JSON.parse(savedPrev);
-                    if (Array.isArray(parsedPrev)) {
-                        const realPrev = parsedPrev.filter(p => !(p.url && p.url.includes("github.com/rot/")));
-                        const takenIds = new Set(realPrev.map(p => p.id));
-                        const renumber = { "TF-005": "TF-001", "TF-006": "TF-002" };
-                        projects = realPrev.map(p => {
-                            const newId = renumber[p.id];
-                            if (newId && !takenIds.has(newId)) {
-                                const def = DEFAULT_PROJECTS.find(d => d.id === newId);
-                                if (def) return JSON.parse(JSON.stringify(def));
-                            }
-                            return p;
-                        });
-                        // Refresh real projects in place if they still have older titles/descriptions
-                        projects = projects.map(p => {
-                            if ((p.id === "TF-001" || p.id === "TF-002") && p.url && p.url.includes("onrender.com")) {
-                                const def = DEFAULT_PROJECTS.find(d => d.id === p.id);
-                                if (def) return JSON.parse(JSON.stringify(def));
-                            }
-                            return p;
-                        });
-                        const seenIds = new Set();
-                        projects = projects.filter(p => {
-                            if (seenIds.has(p.id)) return false;
-                            seenIds.add(p.id);
-                            return true;
-                        });
-                        DEFAULT_PROJECTS.forEach(def => {
-                            if (!seenIds.has(def.id)) projects.push(JSON.parse(JSON.stringify(def)));
-                        });
-                        saveProjects();
-                        return;
-                    }
-                }
-            } catch (e) {
-                console.error("Failed to load projects:", e);
-            }
-            projects = JSON.parse(JSON.stringify(DEFAULT_PROJECTS));
-            saveProjects();
-        }
-
-        function saveProjects() {
-            try {
-                localStorage.setItem(STORAGE_PROJECTS, JSON.stringify(projects));
-            } catch (e) {
-                console.error("Failed to save projects:", e);
-            }
-        }
-
-        function handleResetDefaults() {
-            const btn = document.getElementById("resetDefaultsBtn");
-            if (!pendingResetConfirm) {
-                pendingResetConfirm = true;
-                btn.textContent = t("btnResetConfirm");
-                btn.style.borderColor = "#b91c1c";
-                btn.style.color = "#b91c1c";
-                setTimeout(() => {
-                    if (pendingResetConfirm) {
-                        pendingResetConfirm = false;
-                        btn.textContent = t("btnResetDefaults");
-                        btn.style.borderColor = "var(--border-main)";
-                        btn.style.color = "var(--text-muted)";
-                    }
-                }, 4000);
-                return;
-            }
-            pendingResetConfirm = false;
-            btn.textContent = t("btnResetDefaults");
-            btn.style.borderColor = "var(--border-main)";
-            btn.style.color = "var(--text-muted)";
-            projects = JSON.parse(JSON.stringify(DEFAULT_PROJECTS));
-            saveProjects();
-            resetFiltersAndHome();
-            showToast(t("toastReset"));
-        }
-
-        /* ==================== RENDERING & FILTERS ==================== */
-        function getClassBadge(objClass) {
-            switch (objClass) {
-                case "Safe": return "badge-safe";
-                case "Euclid": return "badge-euclid";
-                case "Keter": return "badge-keter";
-                default: return "badge-safe";
-            }
-        }
-
-        function getCategoryLabel(cat) {
-            const map = {
-                "All": t("catAll"),
-                "Software": t("catSoftware"),
-                "Web Apps": t("catWebApps"),
-                "Tools & Scripts": t("catTools"),
-                "Games": t("catGames")
-            };
-            return map[cat] || cat;
-        }
-
-        function updateOverviewStats() {
-            document.getElementById("statTotal").textContent = projects.length;
-            document.getElementById("statSafe").textContent = projects.filter(p => p.objectClass === "Safe").length;
-            document.getElementById("statEuclid").textContent = projects.filter(p => p.objectClass === "Euclid").length;
-            document.getElementById("statKeter").textContent = projects.filter(p => p.objectClass === "Keter").length;
-        }
-
-        function renderProjects() {
-            updateOverviewStats();
-
-            const listEl = document.getElementById("projectList");
-            const searchVal = document.getElementById("searchInput").value.trim().toLowerCase();
-
-            const filtered = projects.filter(p => {
-                const matchCat = activeCategory === "All" || p.category === activeCategory;
-                const matchClass = activeClass === "All" || p.objectClass === activeClass;
-                const titleStr = getLocalized(p.title).toLowerCase();
-                const descStr = getLocalized(p.description).toLowerCase();
-                const matchSearch = !searchVal ||
-                    p.id.toLowerCase().includes(searchVal) ||
-                    titleStr.includes(searchVal) ||
-                    descStr.includes(searchVal) ||
-                    p.tech.join(" ").toLowerCase().includes(searchVal);
-                return matchCat && matchClass && matchSearch;
-            });
-
-            document.getElementById("activeFilterLabel").textContent =
-                `${t("showingPrefix")} ${getCategoryLabel(activeCategory)}` + (activeClass !== "All" ? ` / ${activeClass}` : "");
-            document.getElementById("projectCountLabel").textContent = `${filtered.length} ${t("filesCount")}`;
-
-            if (filtered.length === 0) {
-                listEl.innerHTML = `
-                    <div class="border border-dashed rounded p-6 text-center mono-font text-xs" style="border-color: var(--border-main); color: var(--text-muted);">
-                        ${escapeHtml(t("noResults"))}
-                    </div>
-                `;
-                return;
-            }
-
-            listEl.innerHTML = filtered.map(p => {
-                const descRaw = getLocalized(p.description);
-                const descPreview = descRaw.length > 165 ? descRaw.slice(0, 165) + "..." : descRaw;
-
-                return `
-                <article class="scp-card rounded p-4">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                        <div class="flex items-center gap-2 flex-wrap">
-                            <span class="mono-font font-bold text-xs px-2 py-0.5 rounded border" style="background: var(--accent-light); color: var(--text-heading); border-color: var(--border-main);">
-                                ${escapeHtml(p.id)}
-                            </span>
-                            <h3 onclick="openDossierModal('${escapeHtml(p.id)}')" class="font-bold text-sm sm:text-base cursor-pointer hover:underline" style="color: var(--text-heading);">
-                                ${escapeHtml(getLocalized(p.title))}
-                            </h3>
-                            <span class="mono-font text-[11px]" style="color: var(--text-muted);">${escapeHtml(p.version)}</span>
-                        </div>
-                        <div class="flex items-center gap-1.5">
-                            <span class="text-[10px] font-bold px-2 py-0.5 rounded uppercase ${getClassBadge(p.objectClass)}">
-                                ${escapeHtml(p.objectClass)}
-                            </span>
-                            <span class="text-[10px] px-2 py-0.5 rounded border" style="background: var(--bg-subtle); border-color: var(--border-main); color: var(--text-muted);">
-                                ${escapeHtml(getCategoryLabel(p.category))}
-                            </span>
-                        </div>
-                    </div>
-
-                    <p class="text-xs mb-3 leading-relaxed" style="color: var(--text-muted);">
-                        ${parseRedactedText(descPreview)}
-                    </p>
-
-                    <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t" style="border-color: var(--border-main);">
-                        <div class="flex flex-wrap gap-1">
-                            ${p.tech.map(tk => `<span class="mono-font text-[10px] px-1.5 py-0.5 rounded border" style="background: var(--bg-subtle); border-color: var(--border-main);">${escapeHtml(tk)}</span>`).join("")}
-                        </div>
-                        <button onclick="openDossierModal('${escapeHtml(p.id)}')" class="text-xs scp-link font-bold">
-                            ${escapeHtml(t("openFile"))}
-                        </button>
-                    </div>
-                </article>
-                `;
-            }).join("");
-        }
-
-        function filterByCategory(cat) {
-            activeCategory = cat;
-            document.querySelectorAll(".cat-btn").forEach(btn => {
-                if (btn.dataset.cat === cat) {
-                    btn.classList.add("font-bold");
-                    btn.style.background = "var(--accent-light)";
-                } else {
-                    btn.classList.remove("font-bold");
-                    btn.style.background = "transparent";
-                }
-            });
-            renderProjects();
-            if (window.innerWidth < 768) {
-                document.getElementById("sidebar").classList.add("hidden");
-            }
-        }
-
-        function filterByClass(cls) {
-            activeClass = cls;
-            document.querySelectorAll(".cls-btn").forEach(btn => {
-                if (btn.dataset.cls === cls) {
-                    btn.classList.add("font-bold");
-                    btn.style.background = "var(--accent-light)";
-                } else {
-                    btn.classList.remove("font-bold");
-                    btn.style.background = "transparent";
-                }
-            });
-            renderProjects();
-            if (window.innerWidth < 768) {
-                document.getElementById("sidebar").classList.add("hidden");
-            }
-        }
-
-        function resetFiltersAndHome() {
-            document.getElementById("searchInput").value = "";
-            filterByClass("All");
-            filterByCategory("All");
-            window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-
-        function toggleMobileSidebar() {
-            document.getElementById("sidebar").classList.toggle("hidden");
-        }
-
-        /* ==================== PROJECT FILE MODAL ==================== */
-        function parseRedactedText(rawText) {
-            const escaped = escapeHtml(rawText);
-            return escaped.replace(/\[REDACTED:\s*([^\]]+)\]/gi, (_, hidden) => {
-                return `<span class="redacted" onclick="event.stopPropagation(); this.classList.toggle('revealed')" title="Click or hover to reveal">${hidden}</span>`;
-            });
-        }
-
-        function openDossierModal(projectId) {
-            const p = projects.find(item => item.id === projectId);
-            if (!p) return;
-
-            currentModalProject = p;
-            pendingDeleteId = null;
-
-            document.getElementById("modalCode").textContent = p.id;
-            document.getElementById("modalTitle").textContent = getLocalized(p.title);
-
-            const notesText = getLocalized(p.notes);
-            const bodyEl = document.getElementById("dossierBody");
-
-            bodyEl.innerHTML = `
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-3.5 rounded border" style="background: var(--bg-subtle); border-color: var(--border-main);">
-                    <div><strong>${escapeHtml(t("dossierItem"))}</strong> <span class="mono-font font-bold" style="color: var(--text-heading);">${escapeHtml(p.id)}</span></div>
-                    <div>
-                        <strong>${escapeHtml(t("dossierClass"))}</strong>
-                        <span class="text-[11px] font-bold px-2 py-0.5 rounded uppercase ${getClassBadge(p.objectClass)}">${escapeHtml(p.objectClass)}</span>
-                    </div>
-                    <div><strong>${escapeHtml(t("dossierCategory"))}</strong> ${escapeHtml(getCategoryLabel(p.category))}</div>
-                    <div><strong>${escapeHtml(t("dossierVersion"))}</strong> <span class="mono-font">${escapeHtml(p.version)}</span></div>
-                </div>
-
-                <div>
-                    <h4 class="font-bold border-b pb-1 mb-1.5" style="color: var(--text-heading); border-color: var(--border-main);">${escapeHtml(t("dossierDesc"))}</h4>
-                    <p class="whitespace-pre-line">${parseRedactedText(getLocalized(p.description))}</p>
-                </div>
-
-                <div>
-                    <h4 class="font-bold border-b pb-1 mb-2" style="color: var(--text-heading); border-color: var(--border-main);">${escapeHtml(t("dossierTech"))}</h4>
-                    <div class="flex flex-wrap gap-1.5">
-                        ${p.tech.map(tk => `<span class="mono-font px-2 py-0.5 rounded text-xs border" style="background: var(--bg-subtle); border-color: var(--border-main);">${escapeHtml(tk)}</span>`).join("")}
-                    </div>
-                </div>
-
-                <div>
-                    <h4 class="font-bold border-b pb-1 mb-2" style="color: var(--text-heading); border-color: var(--border-main);">${escapeHtml(t("dossierLink"))}</h4>
-                    ${p.url
-                        ? `<a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" class="inline-block px-3.5 py-1.5 text-white font-bold rounded text-xs" style="background: var(--accent);">${escapeHtml(t("dossierLinkBtn"))}</a>`
-                        : `<span class="italic text-xs" style="color: var(--text-muted);">${escapeHtml(t("noLink"))}</span>`
-                    }
-                </div>
-
-                ${notesText ? `
-                <div class="p-3.5 rounded border" style="background: #f9f7fc; border-color: var(--border-main); border-left: 4px solid var(--accent);">
-                    <h4 class="mono-font font-bold text-xs mb-1.5" style="color: var(--text-heading);">${escapeHtml(t("dossierNotes"))}</h4>
-                    <p class="mono-font text-xs whitespace-pre-line" style="color: var(--text-main);">${escapeHtml(notesText)}</p>
-                </div>
-                ` : ""}
-            `;
-
-            renderModalDeleteButton(p.id);
-
-            const modal = document.getElementById("dossierModal");
-            modal.classList.remove("hidden");
-            modal.classList.add("flex");
-        }
-
-        function renderModalDeleteButton(projectId) {
-            const container = document.getElementById("modalDeleteContainer");
-            if (pendingDeleteId === projectId) {
-                container.innerHTML = `
-                    <button onclick="confirmDeleteProject('${escapeHtml(projectId)}')" class="px-3 py-1.5 bg-red-700 hover:bg-red-800 text-white text-xs font-bold rounded transition-colors">
-                        ${escapeHtml(t("btnDeleteConfirm"))}
-                    </button>
-                `;
-            } else {
-                container.innerHTML = `
-                    <button onclick="requestDeleteProject('${escapeHtml(projectId)}')" class="px-3 py-1.5 bg-red-50 hover:bg-red-700 text-red-700 hover:text-white border border-red-300 text-xs font-bold rounded transition-colors">
-                        ${escapeHtml(t("btnDelete"))}
-                    </button>
-                `;
-            }
-        }
-
-        function requestDeleteProject(projectId) {
-            pendingDeleteId = projectId;
-            renderModalDeleteButton(projectId);
-        }
-
-        function confirmDeleteProject(projectId) {
-            projects = projects.filter(p => p.id !== projectId);
-            saveProjects();
-            closeDossierModal();
-            renderProjects();
-            showToast(`${projectId} ${t("toastDeleted")}`);
-        }
-
-        function closeDossierModal() {
-            pendingDeleteId = null;
-            const modal = document.getElementById("dossierModal");
-            modal.classList.add("hidden");
-            modal.classList.remove("flex");
-        }
-
-        /* ==================== PUBLISH PROJECT MODAL ==================== */
-        function suggestNextCode() {
-            const nextNum = projects.length + 1;
-            return `TF-${String(nextNum).padStart(3, "0")}`;
-        }
-
-        function openPublishModal() {
-            document.getElementById("publishForm").reset();
-            document.getElementById("formCode").value = suggestNextCode();
-            document.getElementById("formVersion").value = "v1.0.0";
-            const modal = document.getElementById("publishModal");
-            modal.classList.remove("hidden");
-            modal.classList.add("flex");
-        }
-
-        function closePublishModal() {
-            const modal = document.getElementById("publishModal");
-            modal.classList.add("hidden");
-            modal.classList.remove("flex");
-        }
-
-        function handlePublishSubmit(e) {
-            e.preventDefault();
-            const code = document.getElementById("formCode").value.trim().toUpperCase() || suggestNextCode();
-            const title = document.getElementById("formTitle").value.trim();
-            const version = document.getElementById("formVersion").value.trim() || "v1.0.0";
-            const category = document.getElementById("formCategory").value;
-            const objectClass = document.getElementById("formClass").value;
-            const tech = document.getElementById("formTech").value.split(",").map(s => s.trim()).filter(Boolean);
-            const description = document.getElementById("formDesc").value.trim();
-            const url = document.getElementById("formUrl").value.trim();
-            const notes = document.getElementById("formNotes").value.trim();
-
-            const newProject = {
-                id: code,
-                objectClass,
-                category,
-                version,
-                tech: tech.length ? tech : ["General"],
-                title,
-                description,
-                url,
-                notes
-            };
-
-            projects.unshift(newProject);
-            saveProjects();
-            closePublishModal();
-            filterByCategory("All");
-            showToast(`${newProject.id} ${t("toastPublished")}`);
-        }
-
-        /* ==================== HELPERS ==================== */
-        function escapeHtml(str) {
-            if (!str) return "";
-            return String(str)
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;")
-                .replace(/'/g, "&#039;");
-        }
-
-        let toastTimer = null;
-        function showToast(msg) {
-            const toast = document.getElementById("toast");
-            toast.textContent = msg;
-            toast.classList.remove("translate-y-20", "opacity-0");
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toast.classList.add("translate-y-20", "opacity-0");
-            }, 3000);
-        }
-
-        window.addEventListener("click", (e) => {
-            if (e.target === document.getElementById("dossierModal")) closeDossierModal();
-            if (e.target === document.getElementById("publishModal")) closePublishModal();
-        });
-
-        /* ==================== INITIALIZE ==================== */
-        window.onload = function () {
-            loadProjects();
-            let savedLang = "en";
-            try {
-                savedLang = localStorage.getItem(STORAGE_LANG) || "en";
-            } catch (e) {}
-
-            setLanguage(savedLang);
-            filterByClass("All");
-            filterByCategory("All");
-        };
-    </script>
+    <script src="assets/app.js" defer></script>
 </body>
 </html>

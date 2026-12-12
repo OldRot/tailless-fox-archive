@@ -1,0 +1,12 @@
+{
+  "name": "tailless-fox-archive",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TAILLESS FOX — Software, Apps & Project Archive (static site)",
+  "scripts": {
+    "build:css": "tailwindcss -i assets/main.css -o assets/app.css"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

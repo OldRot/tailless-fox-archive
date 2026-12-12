@@ -1,0 +1,247 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+        /* ==================== FIXED PURPLE SCP-WIKI THEME ==================== */
+        :root {
+            --accent: #5b21b6;
+            --accent-hover: #4c1d95;
+            --accent-dark: #3b0764;
+            --accent-light: #f3e8ff;
+            --bg-page: #f6f4f9;
+            --bg-paper: #ffffff;
+            --bg-subtle: #faf8fc;
+            --bg-notice: #f5effb;
+            --border-main: #d8cde8;
+            --border-side: #5b21b6;
+            --text-main: #241b30;
+            --text-muted: #5e5270;
+            --text-heading: #3b0764;
+            --link-color: #5b21b6;
+            --footer-bg: #ebe5f5;
+        }
+
+        :root { color-scheme: light; }
+
+        /* ==================== DARK THEME ==================== */
+        html[data-theme="dark"] {
+            color-scheme: dark;
+            --accent: #8b5cf6;
+            --accent-hover: #7c3aed;
+            --accent-dark: #2e1065;
+            --accent-light: #2e1065;
+            --bg-page: #12051f;
+            --bg-paper: #211238;
+            --bg-subtle: #2a1845;
+            --bg-notice: #2a1845;
+            --border-main: #4c3a69;
+            --border-side: #7c3aed;
+            --text-main: #ede9f5;
+            --text-muted: #b3a6c9;
+            --text-heading: #d8b4fe;
+            --link-color: #c4b5fd;
+            --footer-bg: #1e0f33;
+        }
+
+        html[data-theme="dark"] .scp-card:hover { background-color: var(--bg-subtle); }
+        html[data-theme="dark"] .scp-input { background-color: #170a2b; }
+        html[data-theme="dark"] #searchInput {
+            background-color: #170a2b !important;
+            color: var(--text-main) !important;
+            border-color: rgba(255, 255, 255, 0.25) !important;
+        }
+        html[data-theme="dark"] #searchInput::placeholder { color: var(--text-muted); }
+        html[data-theme="dark"] .badge-safe { background-color: rgba(22, 101, 52, 0.35); color: #86efac; border-color: #15803d; }
+        html[data-theme="dark"] .badge-euclid { background-color: rgba(146, 64, 14, 0.35); color: #fcd34d; border-color: #b45309; }
+        html[data-theme="dark"] .badge-keter { background-color: rgba(153, 27, 27, 0.35); color: #fca5a5; border-color: #b91c1c; }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            font-family: "Inter", "Segoe UI", Arial, sans-serif;
+            font-size: 15px;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .mono-font {
+            font-family: "JetBrains Mono", "Courier New", monospace;
+        }
+
+        /* Readability: keyboard focus visibility */
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        /* Deep Dark Purple SCP Grid Header Banner */
+        .scp-header {
+            background:
+                linear-gradient(180deg, rgba(42, 16, 64, 0.94) 0%, rgba(22, 7, 38, 0.97) 100%),
+                repeating-linear-gradient(0deg, transparent, transparent 19px, rgba(255, 255, 255, 0.04) 20px),
+                repeating-linear-gradient(90deg, transparent, transparent 19px, rgba(255, 255, 255, 0.04) 20px);
+            background-color: #160726;
+            border-bottom: 3px solid #3b0764;
+            box-shadow: 0 3px 10px rgba(22, 7, 38, 0.35);
+        }
+
+        .scp-title {
+            font-family: "Inter", "Segoe UI", Arial, sans-serif;
+            font-weight: 800;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.85);
+            letter-spacing: 0.5px;
+        }
+
+        .scp-subtitle {
+            font-family: "JetBrains Mono", "Courier New", monospace;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.85);
+            letter-spacing: 1.2px;
+        }
+
+        /* Horizontal Purple Navigation Bar */
+        .scp-navbar {
+            background: linear-gradient(to bottom, #4c1d95, #2e1065);
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+            border-bottom: 1px solid #160726;
+        }
+
+        .scp-nav-btn {
+            color: #f3e8ff;
+            font-size: 13px;
+            font-weight: bold;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .scp-nav-btn:hover {
+            background-color: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+        }
+
+        /* Classic Bordered SCP Sidebar Boxes */
+        .scp-side-block {
+            background-color: var(--bg-paper);
+            border: 1px solid var(--border-side);
+            border-radius: 6px;
+            box-shadow: 0 2px 6px rgba(59, 7, 100, 0.07);
+            margin-bottom: 14px;
+            padding: 11px 12px;
+        }
+
+        .scp-side-heading {
+            color: var(--text-heading);
+            border-bottom: 1px solid var(--border-side);
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            padding-bottom: 4px;
+            margin-bottom: 8px;
+        }
+
+        /* Main Paper Container */
+        .scp-paper {
+            background-color: var(--bg-paper);
+            border: 1px solid var(--border-main);
+            box-shadow: 0 2px 8px rgba(59, 7, 100, 0.06);
+            border-radius: 6px;
+        }
+
+        .scp-doc-title {
+            font-family: "Inter", "Segoe UI", Arial, sans-serif;
+            font-weight: 700;
+            color: var(--text-heading);
+            border-bottom: 1px solid var(--border-main);
+        }
+
+        .scp-notice {
+            background-color: var(--bg-notice);
+            border: 1px solid var(--border-main);
+            border-left: 5px solid var(--accent);
+        }
+
+        .scp-card {
+            background-color: var(--bg-paper);
+            border: 1px solid var(--border-main);
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .scp-card:hover {
+            border-color: var(--accent);
+            background-color: var(--bg-subtle);
+        }
+
+        .scp-link {
+            color: var(--link-color);
+            text-decoration: none;
+        }
+
+        .scp-link:hover {
+            text-decoration: underline;
+        }
+
+        #searchInput { font-size: 13px; }
+
+        .scp-input {
+            background-color: var(--bg-paper);
+            color: var(--text-main);
+            font-size: 14px;
+            border: 1px solid var(--border-main);
+        }
+
+        .scp-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(91, 33, 182, 0.18);
+        }
+
+        /* Interactive [REDACTED] Censor Bars */
+        .redacted {
+            background-color: #111111;
+            color: #111111;
+            padding: 0 6px;
+            border-radius: 2px;
+            cursor: pointer;
+            user-select: none;
+            transition: background-color 0.2s ease, color 0.2s ease;
+            font-family: "JetBrains Mono", "Courier New", monospace;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .redacted:hover,
+        .redacted.revealed {
+            background-color: #3b0764;
+            color: #f3e8ff;
+        }
+
+        /* Object Class Badges */
+        .badge-safe {
+            background-color: #ecfdf5;
+            color: #15803d;
+            border: 1px solid #86efac;
+        }
+
+        .badge-euclid {
+            background-color: #fffbeb;
+            color: #b45309;
+            border: 1px solid #fcd34d;
+        }
+
+        .badge-keter {
+            background-color: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fca5a5;
+        }
+    
+
+        /* Skip link (accessibility) */
+        .skip-link { position: absolute; left: -9999px; top: 0; background: var(--accent-dark); color: #ffffff; padding: 9px 16px; z-index: 100; border-radius: 0 0 6px 0; font-weight: bold; font-size: 13px; }
+        .skip-link:focus { left: 0; }
+
+        /* Project artwork */
+        .project-thumb { width: 100%; height: 190px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border-main); background: var(--bg-subtle); cursor: pointer; display: block; }
+        .modal-project-image { width: 100%; max-height: 320px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border-main); display: block; }
