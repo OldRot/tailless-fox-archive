@@ -613,7 +613,9 @@ window.addEventListener("load", async () => {
 
     let savedLang = "en";
     try {
-        savedLang = localStorage.getItem(STORAGE_LANG) || "en";
+        // URL parameter wins over the stored preference (e.g. ?lang=tr shared links)
+        const urlLang = new URLSearchParams(location.search).get("lang");
+        savedLang = (urlLang === "tr" || urlLang === "en") ? urlLang : (localStorage.getItem(STORAGE_LANG) || "en");
     } catch (e) {}
 
     const themeBtn = document.getElementById("themeToggleBtn");
