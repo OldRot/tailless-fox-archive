@@ -4,6 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TAILLESS FOX — Software, Apps &amp; Project Archive</title>
+    <meta name="description" content="TAILLESS FOX — personal software and project archive by Rot. İkinci His compatibility test and Pano nutrition tracker. / Rot'un kişisel yazılım ve proje arşivi.">
+    <meta name="author" content="Rot (OldRot)">
+    <meta name="theme-color" content="#12051f">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="TAILLESS FOX">
+    <meta property="og:title" content="TAILLESS FOX — Software, Apps &amp; Project Archive">
+    <meta property="og:description" content="Personal software and project archive by Rot — İkinci His and Pano. / Rot'un kişisel yazılım ve proje arşivi.">
+    <meta property="og:url" content="https://tailless-fox-archive.onrender.com/">
+    <meta property="og:image" content="https://tailless-fox-archive.onrender.com/profile.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="TAILLESS FOX — Software, Apps &amp; Project Archive">
+    <meta name="twitter:description" content="Personal software and project archive by Rot. / Rot'un kişisel yazılım ve proje arşivi.">
+    <meta name="twitter:image" content="https://tailless-fox-archive.onrender.com/profile.png">
+    <link rel="icon" type="image/png" href="profile.png">
+    <link rel="apple-touch-icon" href="profile.png">
+    <link rel="manifest" href="manifest.webmanifest">
     <!-- Apply saved / preferred theme before first paint (no flash) -->
     <script>
         try {
@@ -321,7 +337,7 @@
                         <input
                             type="text"
                             id="searchInput"
-                            placeholder="Search archive (TF-001, Rust...)"
+                            placeholder="Search archive (TF-001, Pano...)"
                             class="w-full px-2.5 py-1.5 text-xs text-gray-900 bg-white/95 border border-black/40 rounded focus:outline-none focus:ring-2 focus:ring-purple-400"
                             oninput="renderProjects()"
                         >
@@ -347,14 +363,16 @@
             <div class="scp-side-block">
                 <div class="scp-side-heading" data-i18n="sideDevTitle">Developer</div>
                 <div class="flex items-center gap-2.5 mb-2">
-                    <div class="w-9 h-9 rounded-full flex items-center justify-center font-bold text-white mono-font text-xs shadow-sm" style="background: var(--accent-dark);">
-                        ROT
-                    </div>
+                    <img src="profile.png" alt="Rot" width="44" height="44" class="w-11 h-11 rounded-full object-cover flex-shrink-0 shadow-sm" style="border: 2px solid var(--accent); background: #000;">
                     <div class="font-bold text-sm" style="color: var(--text-heading);" data-i18n="sideDevName">Developer: Rot</div>
                 </div>
-                <p class="text-[11px] leading-relaxed" style="color: var(--text-muted);" data-i18n="sideDevBio">
+                <p class="text-[11px] leading-relaxed mb-2" style="color: var(--text-muted);" data-i18n="sideDevBio">
                     Independent software developer building desktop utilities, web applications, and experimental tools.
                 </p>
+                <div class="text-[11px] mono-font space-y-1">
+                    <div><a href="https://github.com/OldRot" target="_blank" rel="noopener" class="scp-link font-bold">GitHub: @OldRot ↗</a></div>
+                    <div><a href="https://ikinci-his.onrender.com" target="_blank" rel="noopener" class="scp-link">İkinci His ↗</a> · <a href="https://nutrition-pwa.onrender.com" target="_blank" rel="noopener" class="scp-link">Pano ↗</a></div>
+                </div>
             </div>
 
             <!-- Categories Filter -->
@@ -482,6 +500,9 @@
             <div data-i18n="footerCopy">
                 Personal Software &amp; Project Repository — Rot &copy; 2026
             </div>
+            <div class="mono-font">
+                <a href="https://github.com/OldRot" target="_blank" rel="noopener" class="scp-link font-bold">GitHub: @OldRot ↗</a>
+            </div>
         </div>
     </footer>
 
@@ -605,7 +626,7 @@
                 menuBtn: "☰ Menu",
                 themeDark: "Dark",
                 themeLight: "Light",
-                searchPlaceholder: "Search archive (TF-001, Rust...)",
+                searchPlaceholder: "Search archive (TF-001, Pano...)",
                 btnPublish: "Publish Project",
                 sideDevTitle: "Developer",
                 sideDevName: "Developer: Rot",
@@ -669,7 +690,7 @@
                 menuBtn: "☰ Menü",
                 themeDark: "Koyu",
                 themeLight: "Açık",
-                searchPlaceholder: "Arşivde ara (TF-001, Rust...)",
+                searchPlaceholder: "Arşivde ara (TF-001, Pano...)",
                 btnPublish: "Yeni Proje Yayınla",
                 sideDevTitle: "Geliştirici",
                 sideDevName: "Geliştirici: Rot",
@@ -729,90 +750,10 @@
             }
         };
 
-        /* ==================== 4 PRE-LOADED BILINGUAL SAMPLE PROJECTS ==================== */
+        /* ==================== REAL PROJECTS (BILINGUAL) ==================== */
         const DEFAULT_PROJECTS = [
             {
                 id: "TF-001",
-                objectClass: "Safe",
-                category: "Software",
-                version: "v2.4.1",
-                tech: ["Rust", "Tauri", "SQLite"],
-                title: {
-                    en: "Vulpes Vault",
-                    tr: "Vulpes Kasa"
-                },
-                description: {
-                    en: "Offline-first encrypted desktop notes and code snippet vault built for fast local search. During early testing, [REDACTED: Rot locked himself out for 3 hours before adding a recovery key] which shaped the current dual-key design.",
-                    tr: "Hızlı yerel arama için tasarlanmış çevrimdışı şifreli masaüstü not ve kod parçacığı kasası. İlk testlerde [REDACTED: Rot kurtarma anahtarı eklemeden önce kendini 3 saat dışarıda kilitledi] ve bu olay mevcut çift anahtarlı mimariyi şekillendirdi."
-                },
-                url: "https://github.com/rot/vulpes-vault",
-                notes: {
-                    en: "Compiled binary size stays under 6 MB. Supports AES-256-GCM encryption and instant markdown export.",
-                    tr: "Derlenmiş dosya boyutu 6 MB altındadır. AES-256-GCM şifreleme ve anlık markdown dışa aktarımını destekler."
-                }
-            },
-            {
-                id: "TF-002",
-                objectClass: "Euclid",
-                category: "Web Apps",
-                version: "v1.2.0",
-                tech: ["TypeScript", "Canvas API", "Tailwind"],
-                title: {
-                    en: "Amethyst Pathgrid",
-                    tr: "Ametist Yol Izgarası"
-                },
-                description: {
-                    en: "Browser-based procedural maze generator and A*/Dijkstra pathfinding visualizer with live heuristic controls. Classified as Euclid due to [REDACTED: unexpected recursive loops on 256x256 custom maps].",
-                    tr: "Canlı sezgisel kontrollerle çalışan tarayıcı tabanlı prosedürel labirent üreticisi ve A*/Dijkstra yol bulma görselleştiricisi. [REDACTED: 256x256 özel haritalarda oluşan beklenmedik özyinelemeli döngüler] nedeniyle Euclid sınıfındadır."
-                },
-                url: "https://github.com/rot/amethyst-pathgrid",
-                notes: {
-                    en: "Zero external dependencies for the pathfinding engine. Runs at a locked 60 FPS on modern browsers.",
-                    tr: "Yol bulma motoru sıfır harici bağımlılık içerir. Modern tarayıcılarda sabit 60 FPS hızında çalışır."
-                }
-            },
-            {
-                id: "TF-003",
-                objectClass: "Safe",
-                category: "Tools & Scripts",
-                version: "v0.8.5",
-                tech: ["Python", "CLI", "FFmpeg"],
-                title: {
-                    en: "Batch-Fox CLI",
-                    tr: "Batch-Fox Komut Satırı"
-                },
-                description: {
-                    en: "Lightweight command-line automation suite for batch-converting media files, stripping metadata, and organizing project directories. Includes a dry-run mode so [REDACTED: accidental recursive deletes never happen again].",
-                    tr: "Medya dosyalarını toplu dönüştürmek, üst verileri temizlemek ve proje klasörlerini düzenlemek için hafif komut satırı aracı. [REDACTED: yanlışlıkla toplu silme kazalarının bir daha yaşanmaması için] önizleme (dry-run) modu içerir."
-                },
-                url: "https://github.com/rot/batch-fox-cli",
-                notes: {
-                    en: "Works on Linux, macOS, and Windows. Configuration profiles are stored in a single TOML file.",
-                    tr: "Linux, macOS ve Windows üzerinde çalışır. Yapılandırma profilleri tek bir TOML dosyasında saklanır."
-                }
-            },
-            {
-                id: "TF-004",
-                objectClass: "Keter",
-                category: "Games",
-                version: "v0.5.0",
-                tech: ["JavaScript", "WebAudio", "HTML5"],
-                title: {
-                    en: "Hollow Signal",
-                    tr: "Boşluk Sinyali"
-                },
-                description: {
-                    en: "Minimalist top-down stealth and frequency-tuning puzzle game set inside an abandoned relay station. Classified as Keter because [REDACTED: playtesters refused to stop until beating the final nightmare sector].",
-                    tr: "Terk edilmiş bir aktarım istasyonunda geçen minimalist üstten görünümlü gizlilik ve frekans ayarlama bulmaca oyunu. [REDACTED: test oyuncuları son kabus sektörünü geçmeden bırakmayı reddettiği için] Keter sınıfındadır."
-                },
-                url: "https://github.com/rot/hollow-signal",
-                notes: {
-                    en: "All sound effects are synthesized procedurally in real time using the Web Audio API.",
-                    tr: "Tüm ses efektleri Web Audio API kullanılarak gerçek zamanlı ve prosedürel olarak sentezlenir."
-                }
-            },
-            {
-                id: "TF-005",
                 objectClass: "Safe",
                 category: "Web Apps",
                 version: "v1.0.0",
@@ -832,7 +773,7 @@
                 }
             },
             {
-                id: "TF-006",
+                id: "TF-002",
                 objectClass: "Safe",
                 category: "Web Apps",
                 version: "v1.0.0",
@@ -854,7 +795,8 @@
         ];
 
         /* ==================== STATE & STORAGE ==================== */
-        const STORAGE_PROJECTS = "tailless_fox_archive_v4";
+        const STORAGE_PROJECTS = "tailless_fox_archive_v5";
+        const STORAGE_PROJECTS_V4 = "tailless_fox_archive_v4";
         const STORAGE_PROJECTS_V3 = "tailless_fox_archive_v3";
         const STORAGE_PROJECTS_V2 = "tailless_fox_archive_v2";
         const STORAGE_LANG = "tailless_fox_lang_v2";
@@ -946,20 +888,32 @@
                         return;
                     }
                 }
-                // One-time migration from v3/v2: keep existing entries, add any new defaults,
-                // and refresh TF-005 / TF-006 with the current descriptions (in place, same order)
-                const savedPrev = localStorage.getItem(STORAGE_PROJECTS_V3) || localStorage.getItem(STORAGE_PROJECTS_V2);
+                // One-time migration from v4/v3/v2: drop the fake sample projects (github.com/rot/*),
+                // renumber the real ones (old TF-005 -> TF-001, old TF-006 -> TF-002) with fresh
+                // descriptions, keep any user-added entries, and add any missing defaults.
+                const savedPrev = localStorage.getItem(STORAGE_PROJECTS_V4) || localStorage.getItem(STORAGE_PROJECTS_V3) || localStorage.getItem(STORAGE_PROJECTS_V2);
                 if (savedPrev) {
                     const parsedPrev = JSON.parse(savedPrev);
                     if (Array.isArray(parsedPrev)) {
-                        const refreshedIds = new Set(["TF-005", "TF-006"]);
-                        projects = parsedPrev.map(p => {
-                            const def = DEFAULT_PROJECTS.find(d => d.id === p.id);
-                            return (def && refreshedIds.has(p.id)) ? JSON.parse(JSON.stringify(def)) : p;
+                        const realPrev = parsedPrev.filter(p => !(p.url && p.url.includes("github.com/rot/")));
+                        const takenIds = new Set(realPrev.map(p => p.id));
+                        const renumber = { "TF-005": "TF-001", "TF-006": "TF-002" };
+                        projects = realPrev.map(p => {
+                            const newId = renumber[p.id];
+                            if (newId && !takenIds.has(newId)) {
+                                const def = DEFAULT_PROJECTS.find(d => d.id === newId);
+                                if (def) return JSON.parse(JSON.stringify(def));
+                            }
+                            return p;
                         });
-                        const knownIds = new Set(projects.map(p => p.id));
+                        const seenIds = new Set();
+                        projects = projects.filter(p => {
+                            if (seenIds.has(p.id)) return false;
+                            seenIds.add(p.id);
+                            return true;
+                        });
                         DEFAULT_PROJECTS.forEach(def => {
-                            if (!knownIds.has(def.id)) projects.push(JSON.parse(JSON.stringify(def)));
+                            if (!seenIds.has(def.id)) projects.push(JSON.parse(JSON.stringify(def)));
                         });
                         saveProjects();
                         return;

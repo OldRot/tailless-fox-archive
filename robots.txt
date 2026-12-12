@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tailless-fox-archive.onrender.com/sitemap.xml
