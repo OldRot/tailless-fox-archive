@@ -55,62 +55,6 @@
         html[data-theme="dark"] .badge-euclid { background-color: transparent; color: #d4d4d4; border-color: #737373; border-style: dashed; }
         html[data-theme="dark"] .badge-keter { background-color: #f5f5f5; color: #0a0a0a; border-color: #f5f5f5; }
 
-        /* ==================== LIGHT PURPLE ACCENT THEME ==================== */
-        html[data-accent="purple"] {
-            --accent: #6d5aa8;
-            --accent-hover: #584690;
-            --accent-dark: #46336e;
-            --accent-light: #eae4f7;
-            --bg-page: #f5f2fa;
-            --bg-paper: #ffffff;
-            --bg-subtle: #efeaf8;
-            --bg-notice: #f1ebfa;
-            --border-main: #ddd3ee;
-            --border-side: #6d5aa8;
-            --text-main: #2a2138;
-            --text-muted: #6a5f80;
-            --text-heading: #46336e;
-            --link-color: #5b4690;
-            --footer-bg: #ece5f7;
-        }
-
-        html[data-theme="dark"][data-accent="purple"] {
-            --accent: #a78bca;
-            --accent-hover: #c0a8dd;
-            --accent-dark: #2a1e40;
-            --accent-light: #2e2145;
-            --bg-page: #140e1d;
-            --bg-paper: #1f1829;
-            --bg-subtle: #281d38;
-            --bg-notice: #281d38;
-            --border-main: #453258;
-            --border-side: #a78bca;
-            --text-main: #efe9f7;
-            --text-muted: #b3a4c9;
-            --text-heading: #dccdf2;
-            --link-color: #cdb8ec;
-            --footer-bg: #1a1326;
-        }
-
-        html[data-accent="purple"] .scp-header {
-            background:
-                linear-gradient(180deg, rgba(38, 28, 58, 0.94) 0%, rgba(52, 38, 78, 0.97) 100%),
-                repeating-linear-gradient(0deg, transparent, transparent 19px, rgba(255, 255, 255, 0.04) 20px),
-                repeating-linear-gradient(90deg, transparent, transparent 19px, rgba(255, 255, 255, 0.04) 20px);
-            background-color: #241a36;
-            border-bottom-color: #4a3676;
-        }
-
-        html[data-accent="purple"] .scp-navbar {
-            background: linear-gradient(to bottom, #5d4a86, #3b2d5e);
-            border-bottom-color: #241a36;
-        }
-
-        html[data-accent="purple"] .scp-nav-btn { color: #e6def5; }
-        html[data-accent="purple"] .redacted:hover,
-        html[data-accent="purple"] .redacted.revealed { background-color: #46336e; color: #f1ebfa; }
-        html[data-accent="purple"] .scp-side-block { box-shadow: 0 2px 6px rgba(90, 70, 140, 0.10); }
-        html[data-accent="purple"] .scp-paper { box-shadow: 0 2px 8px rgba(90, 70, 140, 0.09); }
 
         body {
             background-color: var(--bg-page);
@@ -133,6 +77,11 @@
         a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
             outline: 2px solid var(--accent);
             outline-offset: 2px;
+        }
+
+        /* Smooth light/dark theme transitions (class added briefly by toggleTheme) */
+        html.theme-animating, html.theme-animating *, html.theme-animating *::before, html.theme-animating *::after {
+            transition: background-color .35s ease, color .35s ease, border-color .35s ease, box-shadow .35s ease !important;
         }
 
         /* Monochrome grid header banner */

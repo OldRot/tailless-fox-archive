@@ -7,8 +7,6 @@ const I18N = {
                 menuBtn: "☰ Menu",
                 themeDark: "Dark",
                 themeLight: "Light",
-                accentMono: "Mono",
-                accentPurple: "Purple",
                 skipLink: "Skip to main content",
                 searchPlaceholder: "Search archive (TF-001, Pano...)",
                 btnPublish: "Publish Project",
@@ -74,8 +72,6 @@ const I18N = {
                 menuBtn: "☰ Menü",
                 themeDark: "Koyu",
                 themeLight: "Açık",
-                accentMono: "Mono",
-                accentPurple: "Mor",
                 skipLink: "Ana içeriğe atla",
                 searchPlaceholder: "Arşivde ara (TF-001, Pano...)",
                 btnPublish: "Yeni Proje Yayınla",
@@ -184,7 +180,6 @@ const FALLBACK_PROJECTS = [
 
 const STORAGE_LANG = "tailless_fox_lang_v2";
 const STORAGE_THEME = "tailless_fox_theme_v1";
-const STORAGE_ACCENT = "tailless_fox_accent_v1";
 
 let currentLang = "en";
 let projects = [];
@@ -229,6 +224,8 @@ function updateThemeToggleBtn() {
 }
 
 function toggleTheme() {
+    document.documentElement.classList.add("theme-animating");
+    setTimeout(() => document.documentElement.classList.remove("theme-animating"), 420);
     const dark = !isDarkTheme();
     if (dark) {
         document.documentElement.setAttribute("data-theme", "dark");
@@ -237,31 +234,6 @@ function toggleTheme() {
     }
     try { localStorage.setItem(STORAGE_THEME, dark ? "dark" : "light"); } catch (e) {}
     updateThemeToggleBtn();
-}
-
-/* ==================== ACCENT THEME (MONO / PURPLE) ==================== */
-function isPurpleAccent() {
-    return document.documentElement.getAttribute("data-accent") === "purple";
-}
-
-function updateAccentToggleBtn() {
-    const btn = document.getElementById("accentToggleBtn");
-    if (!btn) return;
-    const purple = isPurpleAccent();
-    btn.textContent = purple ? `⚪ ${t("accentMono")}` : `🟣 ${t("accentPurple")}`;
-    btn.setAttribute("aria-pressed", purple ? "true" : "false");
-    btn.setAttribute("aria-label", purple ? t("accentMono") : t("accentPurple"));
-}
-
-function toggleAccent() {
-    const purple = !isPurpleAccent();
-    if (purple) {
-        document.documentElement.setAttribute("data-accent", "purple");
-    } else {
-        document.documentElement.removeAttribute("data-accent");
-    }
-    try { localStorage.setItem(STORAGE_ACCENT, purple ? "purple" : "mono"); } catch (e) {}
-    updateAccentToggleBtn();
 }
 
 /* ==================== LANGUAGE ==================== */
@@ -289,7 +261,6 @@ function setLanguage(lang) {
     });
 
     updateThemeToggleBtn();
-    updateAccentToggleBtn();
     renderProjects();
 
     if (currentModalProject && !document.getElementById("dossierModal").classList.contains("hidden")) {
@@ -621,8 +592,6 @@ window.addEventListener("load", async () => {
     const themeBtn = document.getElementById("themeToggleBtn");
     if (themeBtn) themeBtn.addEventListener("click", toggleTheme);
 
-    const accentBtn = document.getElementById("accentToggleBtn");
-    if (accentBtn) accentBtn.addEventListener("click", toggleAccent);
 
     const searchInput = document.getElementById("searchInput");
     if (searchInput) searchInput.addEventListener("input", renderProjects);
