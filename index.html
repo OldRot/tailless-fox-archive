@@ -816,19 +816,19 @@
                 objectClass: "Safe",
                 category: "Web Apps",
                 version: "v1.0.0",
-                tech: ["Node.js", "JavaScript", "Supabase"],
+                tech: ["Node.js", "JavaScript", "PWA"],
                 title: {
-                    en: "İkinci His — Together Test",
+                    en: "İkinci His — A Test for Two",
                     tr: "İkinci His — Birlikte Test"
                 },
                 description: {
-                    en: "Two-player compatibility test for couples and friends: create a room, share the code or link, answer questions privately on separate devices, then reveal your match score and surprise letters together. Answers stay hidden on the server until both players finish.",
-                    tr: "Çiftler ve arkadaşlar için iki kişilik uyum testi: oda kur, kodu veya bağlantıyı paylaş, soruları ayrı cihazlarda gizlice cevapla; ardından uyum skorunuz ve sürpriz mektuplarınız birlikte açılsın. Cevaplar iki taraf da bitirene kadar sunucuda gizli kalır."
+                    en: "İkinci His is a two-player compatibility test for couples and close friends. One person creates a room and shares the 6-digit code or invitation link; the other joins from their own device, so it works side by side or across different cities. Each person answers in private, and the answers stay hidden on the server until both of you have finished — only then are they revealed together, along with your match percentage and a surprise letter. [REDACTED: neither side can peek at the other's answers early]",
+                    tr: "İkinci His, çiftler ve yakın arkadaşlar için iki kişilik bir uyum testidir. Bir kişi oda kurar ve 6 haneli kodu ya da davet bağlantısını paylaşır; diğeri kendi cihazından katılır, böylece test yan yana da farklı şehirlerden de yapılabilir. Herkes soruları gizlice cevaplar ve cevaplar iki taraf da bitirene kadar sunucuda gizli kalır — ancak o zaman uyum yüzdeniz ve sürpriz bir mektupla birlikte açılır. [REDACTED: iki taraftan hiçbiri diğerinin cevaplarına erken bakamaz]"
                 },
                 url: "https://ikinci-his.onrender.com",
                 notes: {
-                    en: "Live on Render. Supports custom question banks with URL import, custom rooms, an admin panel, and surprise envelope letters.",
-                    tr: "Render üzerinde canlı. URL ile soru içe aktarma, özel soru paketleri, özel oda kurma, admin paneli ve sürpriz zarf mektuplarını destekler."
+                    en: "Live on Render. Choose 10, 16 or 20 questions from mixed, emotional, daily-life or your own custom question sets. Rooms stay active for 24 hours, and results can be shared, copied or downloaded as a card.",
+                    tr: "Render üzerinde canlı. Karma, duygusal, günlük hayat veya kendi özel soru paketinizden 10, 16 ya da 20 soru seçebilirsiniz. Odalar 24 saat aktif kalır; sonuçlar paylaşılabilir, kopyalanabilir veya kart olarak indirilebilir."
                 }
             },
             {
@@ -836,25 +836,26 @@
                 objectClass: "Safe",
                 category: "Web Apps",
                 version: "v1.0.0",
-                tech: ["Node.js", "JavaScript", "PWA", "Google OAuth"],
+                tech: ["TypeScript", "Vite", "Express", "PWA"],
                 title: {
-                    en: "Nutrition PWA",
-                    tr: "Nutrition PWA"
+                    en: "Pano — Personal Nutrition Tracker",
+                    tr: "Pano — Kişisel Beslenme Takibi"
                 },
                 description: {
-                    en: "Nutrition tracking PWA with a daily balance dashboard. Sign in with email or Google, keep your user data in sync, and follow your day from a mobile-friendly progressive web app.",
-                    tr: "Günlük denge panosuyla çalışan beslenme takip PWA'si. E-posta veya Google ile giriş yap, kullanıcı verilerini senkron tut ve gününü mobil uyumlu progressive web uygulamasından takip et."
+                    en: "Pano is a mobile-first personal nutrition tracker designed for Apple devices. Add meals by photo or by text — an AI estimates calories and macros when available, otherwise a local food catalogue and USDA FoodData Central step in — or enter macros manually. Set your goals with ready-made templates or a Mifflin–St Jeor calculator, then follow the day through remaining calories and macros, meal history, a 7-day mini chart, and a daily water tracker. [REDACTED: no ads, no third-party trackers — and a photo is never stored as a file on the server]",
+                    tr: "Pano, Apple cihazları için tasarlanmış mobil öncelikli bir kişisel beslenme takip uygulamasıdır. Yemeklerinizi fotoğrafla veya metinle ekleyin: yapay zekâ varsa görselden, yoksa yerel gıda kataloğu ve USDA FoodData Central üzerinden kalori ve makro tahmini yapılır; isterseniz makroları elle de girebilirsiniz. Hedeflerinizi hazır şablonlarla ya da Mifflin–St Jeor hesaplayıcısıyla belirleyin; gününüzü kalan kalori ve makrolar, öğün geçmişi, 7 günlük mini grafik ve günlük su takibiyle izleyin. [REDACTED: reklam ve üçüncü taraf takipçi yok — fotoğrafınız da sunucuda kalıcı dosya olarak saklanmaz]"
                 },
                 url: "https://nutrition-pwa.onrender.com",
                 notes: {
-                    en: "Live on Render. Features email + Google auth, user data sync, and auto-push updates.",
-                    tr: "Render üzerinde canlı. E-posta + Google ile giriş, kullanıcı verisi senkronizasyonu ve otomatik güncelleme içerir."
+                    en: "Live on Render. Sign in with email or Google to sync your data across devices. Includes a monthly calendar view, one-tap repeat meals, editing, and JSON backup (export/import).",
+                    tr: "Render üzerinde canlı. E-posta veya Google ile giriş yaparak verilerinizi cihazlar arasında senkronize edebilirsiniz. Aylık takvim görünümü, tek dokunuşla yemek tekrarı, kayıt düzenleme ve JSON yedekleme (dışa/içe aktarma) içerir."
                 }
             }
         ];
 
         /* ==================== STATE & STORAGE ==================== */
-        const STORAGE_PROJECTS = "tailless_fox_archive_v3";
+        const STORAGE_PROJECTS = "tailless_fox_archive_v4";
+        const STORAGE_PROJECTS_V3 = "tailless_fox_archive_v3";
         const STORAGE_PROJECTS_V2 = "tailless_fox_archive_v2";
         const STORAGE_LANG = "tailless_fox_lang_v2";
         const STORAGE_THEME = "tailless_fox_theme_v1";
@@ -945,12 +946,17 @@
                         return;
                     }
                 }
-                // One-time migration from v2: keep existing entries, add any new defaults (e.g. TF-005, TF-006)
-                const savedV2 = localStorage.getItem(STORAGE_PROJECTS_V2);
-                if (savedV2) {
-                    const parsedV2 = JSON.parse(savedV2);
-                    if (Array.isArray(parsedV2)) {
-                        projects = parsedV2;
+                // One-time migration from v3/v2: keep existing entries, add any new defaults,
+                // and refresh TF-005 / TF-006 with the current descriptions (in place, same order)
+                const savedPrev = localStorage.getItem(STORAGE_PROJECTS_V3) || localStorage.getItem(STORAGE_PROJECTS_V2);
+                if (savedPrev) {
+                    const parsedPrev = JSON.parse(savedPrev);
+                    if (Array.isArray(parsedPrev)) {
+                        const refreshedIds = new Set(["TF-005", "TF-006"]);
+                        projects = parsedPrev.map(p => {
+                            const def = DEFAULT_PROJECTS.find(d => d.id === p.id);
+                            return (def && refreshedIds.has(p.id)) ? JSON.parse(JSON.stringify(def)) : p;
+                        });
                         const knownIds = new Set(projects.map(p => p.id));
                         DEFAULT_PROJECTS.forEach(def => {
                             if (!knownIds.has(def.id)) projects.push(JSON.parse(JSON.stringify(def)));
