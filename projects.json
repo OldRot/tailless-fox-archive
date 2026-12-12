@@ -1,7 +1,7 @@
 [
   {
     "id": "TF-001",
-    "objectClass": "Safe",
+    "status": "live",
     "category": "Web Apps",
     "version": "v1.0.0",
     "tech": ["Node.js", "JavaScript", "PWA"],
@@ -22,7 +22,7 @@
   },
   {
     "id": "TF-002",
-    "objectClass": "Safe",
+    "status": "live",
     "category": "Web Apps",
     "version": "v1.0.0",
     "tech": ["TypeScript", "Vite", "Express", "PWA"],

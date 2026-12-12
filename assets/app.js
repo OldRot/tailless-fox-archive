@@ -19,8 +19,9 @@ const I18N = {
                 catWebApps: "Web Apps",
                 catTools: "Tools & Scripts",
                 catGames: "Games",
-                sideClassFilter: "Object Class",
+                sideClassFilter: "Status",
                 classAll: "All",
+                statusLive: "Live",
                 sideOverview: "Archive Overview",
                 statTotal: "Total Projects:",
                 btnResetDefaults: "Reset Default Archive",
@@ -37,7 +38,7 @@ const I18N = {
                 footerCopy: "Personal Software & Project Repository — Rot © 2026",
                 btnCloseFile: "Close File",
                 dossierItem: "Item #:",
-                dossierClass: "Object Class:",
+                dossierClass: "Status:",
                 dossierCategory: "Category:",
                 dossierVersion: "Version:",
                 dossierDesc: "Description:",
@@ -84,8 +85,9 @@ const I18N = {
                 catWebApps: "Web Uygulamaları",
                 catTools: "Araçlar & Betikler",
                 catGames: "Oyunlar",
-                sideClassFilter: "Nesne Sınıfı",
+                sideClassFilter: "Durum",
                 classAll: "Tümü",
+                statusLive: "Yayında",
                 sideOverview: "Arşiv Özeti",
                 statTotal: "Toplam Proje:",
                 btnResetDefaults: "Varsayılan Arşivi Sıfırla",
@@ -102,7 +104,7 @@ const I18N = {
                 footerCopy: "Kişisel Yazılım ve Proje Arşivi — Rot © 2026",
                 btnCloseFile: "Dosyayı Kapat",
                 dossierItem: "Öğe #:",
-                dossierClass: "Nesne Sınıfı:",
+                dossierClass: "Durum:",
                 dossierCategory: "Kategori:",
                 dossierVersion: "Sürüm:",
                 dossierDesc: "Açıklama:",
@@ -137,7 +139,7 @@ const FALLBACK_PROJECTS = [
             {
                 id: "TF-001",
                 image: "assets/projects/ikinci-his-cover.svg",
-                objectClass: "Safe",
+                status: "live",
                 category: "Web Apps",
                 version: "v1.0.0",
                 tech: ["Node.js", "JavaScript", "PWA"],
@@ -158,7 +160,7 @@ const FALLBACK_PROJECTS = [
             {
                 id: "TF-002",
                 image: "assets/projects/pano-cover.svg",
-                objectClass: "Safe",
+                status: "live",
                 category: "Web Apps",
                 version: "v1.0.0",
                 tech: ["TypeScript", "Vite", "Express", "PWA"],
@@ -283,13 +285,12 @@ async function loadProjects() {
 }
 
 /* ==================== RENDERING & FILTERS ==================== */
-function getClassBadge(objClass) {
-    switch (objClass) {
-        case "Safe": return "badge-safe";
-        case "Euclid": return "badge-euclid";
-        case "Keter": return "badge-keter";
-        default: return "badge-safe";
-    }
+function getStatusBadge(status) {
+    return status === "live" ? "badge-live" : "badge-live";
+}
+
+function statusLabel(status) {
+    return status === "live" ? t("statusLive") : String(status || "");
 }
 
 function getCategoryLabel(cat) {
@@ -303,13 +304,6 @@ function getCategoryLabel(cat) {
     return map[cat] || cat;
 }
 
-function updateOverviewStats() {
-    document.getElementById("statTotal").textContent = projects.length;
-    document.getElementById("statSafe").textContent = projects.filter(p => p.objectClass === "Safe").length;
-    document.getElementById("statEuclid").textContent = projects.filter(p => p.objectClass === "Euclid").length;
-    document.getElementById("statKeter").textContent = projects.filter(p => p.objectClass === "Keter").length;
-}
-
 function hideEmptyFilters() {
     document.querySelectorAll('[data-action="cat"]').forEach(btn => {
         const cat = btn.dataset.cat;
@@ -317,7 +311,7 @@ function hideEmptyFilters() {
     });
     document.querySelectorAll('[data-action="cls"]').forEach(btn => {
         const cls = btn.dataset.cls;
-        if (cls && cls !== "All" && !projects.some(p => p.objectClass === cls)) btn.style.display = "none";
+        if (cls && cls !== "All" && !projects.some(p => p.status === cls)) btn.style.display = "none";
     });
 }
 
@@ -329,7 +323,6 @@ function parseRedactedText(rawText) {
 }
 
 function renderProjects() {
-    updateOverviewStats();
 
     const listEl = document.getElementById("projectList");
     const searchInput = document.getElementById("searchInput");
@@ -337,7 +330,7 @@ function renderProjects() {
 
     const filtered = projects.filter(p => {
         const matchCat = activeCategory === "All" || p.category === activeCategory;
-        const matchClass = activeClass === "All" || p.objectClass === activeClass;
+        const matchClass = activeClass === "All" || p.status === activeClass;
         const titleStr = getLocalized(p.title).toLowerCase();
         const descStr = getLocalized(p.description).toLowerCase();
         const matchSearch = !searchVal ||
@@ -349,7 +342,7 @@ function renderProjects() {
     });
 
     document.getElementById("activeFilterLabel").textContent =
-        `${t("showingPrefix")} ${getCategoryLabel(activeCategory)}` + (activeClass !== "All" ? ` / ${activeClass}` : "");
+        `${t("showingPrefix")} ${getCategoryLabel(activeCategory)}` + (activeClass !== "All" ? ` / ${statusLabel(activeClass)}` : "");
     document.getElementById("projectCountLabel").textContent = `${filtered.length} ${t("filesCount")}`;
 
     if (filtered.length === 0) {
@@ -380,8 +373,8 @@ function renderProjects() {
                     <span class="mono-font text-[11px]" style="color: var(--text-muted);">${escapeHtml(p.version)}</span>
                 </div>
                 <div class="flex items-center gap-1.5">
-                    <span class="text-[10px] font-bold px-2 py-0.5 rounded uppercase ${getClassBadge(p.objectClass)}">
-                        ${escapeHtml(p.objectClass)}
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded uppercase ${getStatusBadge(p.status)}">
+                        ${escapeHtml(statusLabel(p.status))}
                     </span>
                     <span class="text-[10px] px-2 py-0.5 rounded border" style="background: var(--bg-subtle); border-color: var(--border-main); color: var(--text-muted);">
                         ${escapeHtml(getCategoryLabel(p.category))}
@@ -478,7 +471,7 @@ function openDossierModal(projectId, pushHash = true) {
             <div><strong>${escapeHtml(t("dossierItem"))}</strong> <span class="mono-font font-bold" style="color: var(--text-heading);">${escapeHtml(p.id)}</span></div>
             <div>
                 <strong>${escapeHtml(t("dossierClass"))}</strong>
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded uppercase ${getClassBadge(p.objectClass)}">${escapeHtml(p.objectClass)}</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded uppercase ${getStatusBadge(p.status)}">${escapeHtml(statusLabel(p.status))}</span>
             </div>
             <div><strong>${escapeHtml(t("dossierCategory"))}</strong> ${escapeHtml(getCategoryLabel(p.category))}</div>
             <div><strong>${escapeHtml(t("dossierVersion"))}</strong> <span class="mono-font">${escapeHtml(p.version)}</span></div>
