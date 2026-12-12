@@ -5,7 +5,7 @@
     "category": "Web Apps",
     "version": "v1.0.0",
     "tech": ["Node.js", "JavaScript", "PWA"],
-    "image": "assets/projects/ikinci-his.jpg",
+    "image": "assets/projects/ikinci-his-cover.svg",
     "title": {
       "en": "İkinci His — Two-Person Compatibility Test",
       "tr": "İkinci His — İki Kişilik Uyum Testi"
@@ -26,7 +26,7 @@
     "category": "Web Apps",
     "version": "v1.0.0",
     "tech": ["TypeScript", "Vite", "Express", "PWA"],
-    "image": "assets/projects/pano.jpg",
+    "image": "assets/projects/pano-cover.svg",
     "title": {
       "en": "Pano — Personal Nutrition Tracking Application",
       "tr": "Pano — Kişisel Beslenme Takip Uygulaması"

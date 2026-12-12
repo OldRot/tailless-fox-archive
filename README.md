@@ -20,7 +20,7 @@ assets/
   app.css           Generated, minified CSS (committed; no build step on Render)
   app.js            Application script (i18n EN/TR, filters, modal, deep links)
   theme-init.js     Pre-paint light/dark theme bootstrap
-  projects/         Project screenshots
+  projects/         Project cover artwork (SVG)
 privacy.html        Privacy information (EN/TR)
 404.html            Custom not-found page
 sw.js               Service worker (offline cache)
@@ -30,7 +30,7 @@ profile.png/.webp   Site owner profile image (favicon, avatar, social preview)
 ## Adding or updating a project
 
 1. Add/edit the entry in `projects.json` (keep the EN/TR title, description and notes complete).
-2. Optionally add a screenshot to `assets/projects/` and reference it in the `image` field.
+2. Optionally add cover artwork to `assets/projects/` and reference it in the `image` field.
 3. Commit and push — Render auto-deploys.
 
 If `projects.json` cannot be loaded, the site falls back to the embedded copy in `assets/app.js`.

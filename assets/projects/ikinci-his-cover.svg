@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="İkinci His — Two-Person Compatibility Test">
+  <title>İkinci His — Two-Person Compatibility Test</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b0f16"/>
+      <stop offset="0.55" stop-color="#8f2d3d"/>
+      <stop offset="1" stop-color="#c25e6e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.55">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="screenL" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff6ec"/>
+      <stop offset="1" stop-color="#f6d9d7"/>
+    </linearGradient>
+    <linearGradient id="screenR" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdf1e7"/>
+      <stop offset="1" stop-color="#f3e2d3"/>
+    </linearGradient>
+    <path id="heart" d="M0 12 C -14 -6 -34 2 -34 16 C -34 30 -16 40 0 54 C 16 40 34 30 34 16 C 34 2 14 -6 0 12 Z"/>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+
+  <!-- scattered stars -->
+  <g fill="#f4eee8">
+    <circle cx="90" cy="80" r="3" opacity="0.7"/><circle cx="210" cy="150" r="2" opacity="0.5"/>
+    <circle cx="1050" cy="70" r="3" opacity="0.7"/><circle cx="1120" cy="190" r="2" opacity="0.5"/>
+    <circle cx="60" cy="300" r="2.5" opacity="0.45"/><circle cx="1140" cy="330" r="2.5" opacity="0.45"/>
+    <circle cx="420" cy="60" r="2" opacity="0.55"/><circle cx="790" cy="55" r="2" opacity="0.55"/>
+    <circle cx="520" cy="580" r="2.5" opacity="0.4"/><circle cx="700" cy="595" r="2" opacity="0.4"/>
+  </g>
+
+  <!-- large soft heart outline -->
+  <use href="#heart" transform="translate(600 252) scale(5.4)" fill="none" stroke="#f4eee8" stroke-opacity="0.16" stroke-width="1.6"/>
+
+  <!-- connecting light path -->
+  <path d="M398 232 Q600 128 802 232" fill="none" stroke="#f4eee8" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 14" opacity="0.85">
+    <animate attributeName="stroke-dashoffset" from="0" to="-60" dur="3s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- floating hearts along the path -->
+  <g fill="#f6d9d7">
+    <use href="#heart" transform="translate(500 168) scale(0.55)">
+      <animateTransform attributeName="transform" type="translate" values="0 0; 0 -14; 0 0" dur="3.2s" repeatCount="indefinite" additive="sum"/>
+    </use>
+    <use href="#heart" transform="translate(600 140) scale(0.75)" fill="#ffffff">
+      <animateTransform attributeName="transform" type="translate" values="0 0; 0 -16; 0 0" dur="3.8s" repeatCount="indefinite" additive="sum"/>
+    </use>
+    <use href="#heart" transform="translate(700 168) scale(0.55)">
+      <animateTransform attributeName="transform" type="translate" values="0 0; 0 -12; 0 0" dur="3.5s" repeatCount="indefinite" additive="sum"/>
+    </use>
+  </g>
+
+  <!-- left phone -->
+  <g transform="translate(302 318) rotate(-8)">
+    <rect x="-98" y="-192" width="196" height="384" rx="30" fill="#1d1114" stroke="#f4eee8" stroke-width="3"/>
+    <rect x="-82" y="-168" width="164" height="336" rx="20" fill="url(#screenL)"/>
+    <circle cx="0" cy="-148" r="5" fill="#1d1114" opacity="0.7"/>
+    <use href="#heart" transform="translate(0 -58) scale(1.5)" fill="#8f2d3d"/>
+    <rect x="-52" y="52" width="104" height="10" rx="5" fill="#8f2d3d" opacity="0.55"/>
+    <rect x="-38" y="76" width="76" height="9" rx="4.5" fill="#302823" opacity="0.35"/>
+    <rect x="-46" y="98" width="92" height="9" rx="4.5" fill="#302823" opacity="0.22"/>
+    <rect x="-52" y="132" width="104" height="26" rx="13" fill="#8f2d3d" opacity="0.85"/>
+  </g>
+
+  <!-- right phone -->
+  <g transform="translate(898 318) rotate(8)">
+    <rect x="-98" y="-192" width="196" height="384" rx="30" fill="#1d1114" stroke="#f4eee8" stroke-width="3"/>
+    <rect x="-82" y="-168" width="164" height="336" rx="20" fill="url(#screenR)"/>
+    <circle cx="0" cy="-148" r="5" fill="#1d1114" opacity="0.7"/>
+    <g transform="translate(0 -40)">
+      <rect x="-56" y="-34" width="112" height="76" rx="8" fill="#fffaf5" stroke="#e8d8c5" stroke-width="2"/>
+      <polygon points="-56,-34 56,-34 0,16" fill="#f3eadc" stroke="#e8d8c5" stroke-width="2"/>
+      <circle cx="0" cy="14" r="15" fill="#8f2d3d"/>
+      <use href="#heart" transform="translate(0 4) scale(0.42)" fill="#fffaf5"/>
+    </g>
+    <rect x="-52" y="52" width="104" height="10" rx="5" fill="#8f2d3d" opacity="0.55"/>
+    <rect x="-38" y="76" width="76" height="9" rx="4.5" fill="#302823" opacity="0.35"/>
+    <rect x="-46" y="98" width="92" height="9" rx="4.5" fill="#302823" opacity="0.22"/>
+    <rect x="-52" y="132" width="104" height="26" rx="13" fill="#59644f" opacity="0.85"/>
+  </g>
+
+  <!-- center heart -->
+  <use href="#heart" transform="translate(600 270) scale(1.35)" fill="#ffffff" opacity="0.95">
+    <animateTransform attributeName="transform" type="translate" values="0 0; 0 -12; 0 0" dur="3.6s" repeatCount="indefinite" additive="sum"/>
+  </use>
+
+  <!-- envelope -->
+  <g transform="translate(600 478) rotate(-2)">
+    <rect x="-155" y="-66" width="310" height="132" rx="10" fill="#fffaf5" stroke="#e8d8c5" stroke-width="2"/>
+    <polygon points="-155,-66 155,-66 0,28" fill="#f3eadc" stroke="#e8d8c5" stroke-width="2"/>
+    <circle cx="0" cy="24" r="27" fill="#8f2d3d"/>
+    <use href="#heart" transform="translate(0 10) scale(0.55)" fill="#fffaf5"/>
+  </g>
+
+  <!-- sparkles -->
+  <g stroke="#f4eee8" stroke-width="3" stroke-linecap="round" opacity="0.9">
+    <path d="M150 452 v22 M139 463 h22"/>
+    <path d="M1042 430 v22 M1031 441 h22"/>
+    <path d="M640 92 v18 M631 101 h18"/>
+  </g>
+
+  <rect width="1200" height="630" filter="url(#grain)" opacity="0.05"/>
+</svg>

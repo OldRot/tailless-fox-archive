@@ -136,7 +136,7 @@ const I18N = {
 const FALLBACK_PROJECTS = [
             {
                 id: "TF-001",
-                image: "assets/projects/ikinci-his.jpg",
+                image: "assets/projects/ikinci-his-cover.svg",
                 objectClass: "Safe",
                 category: "Web Apps",
                 version: "v1.0.0",
@@ -157,7 +157,7 @@ const FALLBACK_PROJECTS = [
             },
             {
                 id: "TF-002",
-                image: "assets/projects/pano.jpg",
+                image: "assets/projects/pano-cover.svg",
                 objectClass: "Safe",
                 category: "Web Apps",
                 version: "v1.0.0",
