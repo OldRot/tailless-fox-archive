@@ -44,10 +44,7 @@
     <link rel="apple-touch-icon" href="profile.png">
     <link rel="manifest" href="manifest.webmanifest">
     <script src="assets/theme-init.js"></script>
-    <!-- Fonts: Inter (body) + JetBrains Mono (codes) — full Turkish (latin-ext) support -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Fonts are self-hosted (Inter + JetBrains Mono, latin + latin-ext subsets in assets/fonts/) -->
     <link rel="stylesheet" href="assets/app.css">
 </head>
 <body class="min-h-screen flex flex-col">
@@ -216,15 +213,15 @@
                         <span id="statTotal" class="font-bold">0</span>
                     </div>
                     <div class="flex justify-between">
-                        <span class="text-emerald-700 font-bold">Safe:</span>
+                        <span class="font-bold" style="color: var(--text-muted);">Safe:</span>
                         <span id="statSafe" class="font-bold">0</span>
                     </div>
                     <div class="flex justify-between">
-                        <span class="text-amber-700 font-bold">Euclid:</span>
+                        <span class="font-bold" style="color: var(--text-muted);">Euclid:</span>
                         <span id="statEuclid" class="font-bold">0</span>
                     </div>
                     <div class="flex justify-between">
-                        <span class="text-red-700 font-bold">Keter:</span>
+                        <span class="font-bold" style="color: var(--text-muted);">Keter:</span>
                         <span id="statKeter" class="font-bold">0</span>
                     </div>
                 </div>
@@ -241,16 +238,6 @@
                     <h2 class="text-xl sm:text-2xl font-bold" data-i18n="mainHeading">Software &amp; Project Archive</h2>
                     <p class="text-[11px] mono-font mt-0.5" style="color: var(--text-muted);" data-i18n="mainSubCode">
                         ARCHIVE INDEX: TF-MAIN // STATUS: ACTIVE
-                    </p>
-                </div>
-
-                <!-- Classic SCP-Style Archive Notice Box -->
-                <div class="scp-notice p-3.5 rounded mb-5 text-xs leading-relaxed">
-                    <div class="font-bold mb-1" style="color: var(--text-heading);" data-i18n="noticeTitle">
-                        NOTICE: TAILLESS FOX ARCHIVE ACCESS
-                    </div>
-                    <p data-i18n="noticeBody">
-                        This archive lists the projects developed by Rot. Click any item to open its full dossier. Blackened [REDACTED] blocks can be clicked or hovered to reveal hidden notes.
                     </p>
                 </div>
 
@@ -271,7 +258,25 @@
     </div>
 
     <!-- ==================== 8. FOOTER ==================== -->
-    <footer class="border-t mt-8 py-4 px-4 text-center text-[11px]" style="background: var(--footer-bg); border-color: var(--border-main); color: var(--text-muted);">
+    <footer class="border-t mt-8 pt-1 pb-4 px-4 text-center text-[11px]" style="background: var(--footer-bg); border-color: var(--border-main); color: var(--text-muted);">
+        <div class="fox-walk" aria-hidden="true">
+            <svg class="fox-walker" viewBox="0 0 140 74" focusable="false">
+                <g class="fox-bob">
+                    <path class="fox-tail" d="M42 36 C20 32 6 20 10 6 C24 15 38 17 48 24 C54 28 52 37 42 36 Z" fill="currentColor" opacity="0.85"/>
+                    <path d="M10 6 C16 10 23 13 30 15 C21 17 14 13 10 6 Z" fill="var(--bg-paper)" opacity="0.9"/>
+                    <rect class="fox-leg" x="52" y="48" width="7" height="23" rx="3.5" fill="currentColor" opacity="0.7"/>
+                    <rect class="fox-leg fox-leg-b" x="63" y="48" width="7" height="23" rx="3.5" fill="currentColor" opacity="0.7"/>
+                    <rect class="fox-leg fox-leg-b" x="90" y="48" width="7" height="23" rx="3.5" fill="currentColor"/>
+                    <rect class="fox-leg" x="101" y="48" width="7" height="23" rx="3.5" fill="currentColor"/>
+                    <path d="M42 30 L94 26 C106 26 112 34 110 44 L106 54 L50 54 C41 54 37 45 39 37 Z" fill="currentColor"/>
+                    <polygon points="98,26 114,15 121,24 128,29 119,38 110,49 99,44" fill="currentColor"/>
+                    <polygon points="101,21 99,4 112,15" fill="currentColor"/>
+                    <polygon points="103,17 102,9 108,14" fill="var(--bg-paper)" opacity="0.85"/>
+                    <circle cx="110" cy="30" r="2.6" fill="var(--bg-paper)"/>
+                    <circle cx="122" cy="31" r="3" fill="var(--bg-paper)"/>
+                </g>
+            </svg>
+        </div>
         <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
             <div class="mono-font font-bold" style="color: var(--text-heading);" data-i18n="footerTitle">
                 TAILLESS FOX ARCHIVE
@@ -287,9 +292,9 @@
 
     <!-- ==================== 6. PROJECT FILE MODAL ==================== -->
     <div id="dossierModal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-3 sm:p-5 overflow-y-auto">
-        <div class="scp-paper border-2 rounded shadow-2xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden my-auto" style="border-color: var(--accent-dark);">
+        <div class="scp-paper border-2 rounded shadow-2xl max-w-5xl w-full max-h-[92vh] flex flex-col overflow-hidden my-auto" style="border-color: var(--accent-dark);">
             <!-- Modal Header -->
-            <div class="text-white px-4 py-3 flex items-center justify-between" style="background: var(--accent-dark);">
+            <div class="text-white px-4 py-3 flex items-center justify-between flex-shrink-0" style="background: var(--accent-dark);">
                 <div class="flex items-center gap-2 min-w-0">
                     <span class="mono-font text-xs bg-black/40 px-2 py-0.5 rounded border border-white/25 flex-shrink-0" id="modalCode">TF-000</span>
                     <h3 class="font-bold text-sm sm:text-base truncate" id="modalTitle">Project File</h3>
@@ -297,11 +302,14 @@
                 <button data-action="close-dossier" id="dossierCloseBtn" class="text-white/80 hover:text-white font-bold text-xl px-2 leading-none" aria-label="Close">&times;</button>
             </div>
 
-            <!-- Modal Body -->
-            <div class="p-5 sm:p-6 overflow-y-auto space-y-4 text-xs sm:text-[13px] leading-relaxed" id="dossierBody"></div>
+            <!-- Modal Body: artwork left (desktop) / top (mobile), details scroll independently -->
+            <div class="modal-layout">
+                <div class="modal-media"><img id="modalImage" class="modal-media-img" alt=""></div>
+                <div class="p-5 sm:p-7 overflow-y-auto space-y-5 text-sm leading-relaxed" id="dossierBody"></div>
+            </div>
 
             <!-- Modal Footer -->
-            <div class="px-4 py-3 border-t flex flex-wrap items-center justify-between gap-2" style="background: var(--bg-subtle); border-color: var(--border-main);">
+            <div class="px-4 py-3 border-t flex flex-wrap items-center justify-between gap-2 flex-shrink-0" style="background: var(--bg-subtle); border-color: var(--border-main);">
                 <button data-action="close-dossier" class="px-4 py-1.5 text-white text-xs font-bold rounded" style="background: var(--accent-dark);" data-i18n="btnCloseFile">
                     Close File
                 </button>
@@ -312,6 +320,6 @@
     <div id="toast" class="fixed bottom-5 right-5 text-white text-xs mono-font px-4 py-2.5 rounded border-l-4 shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50" style="background: #171717; border-color: #737373;"></div>
 
     <!-- ==================== APPLICATION LOGIC ==================== -->
-    <script src="assets/app.js" defer></script>
+    <script src="assets/app.min.js" defer></script>
 </body>
 </html>

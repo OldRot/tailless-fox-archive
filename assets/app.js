@@ -467,8 +467,13 @@ function openDossierModal(projectId, pushHash = true) {
     const notesText = getLocalized(p.notes);
     const bodyEl = document.getElementById("dossierBody");
 
+    const modalImg = document.getElementById("modalImage");
+    if (modalImg) {
+        if (p.image) { modalImg.src = p.image; modalImg.alt = getLocalized(p.title); modalImg.hidden = false; }
+        else modalImg.hidden = true;
+    }
+
     bodyEl.innerHTML = `
-        ${p.image ? `<img class="modal-project-image" src="${escapeHtml(p.image)}" alt="${escapeHtml(getLocalized(p.title))}">` : ""}
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-3.5 rounded border" style="background: var(--bg-subtle); border-color: var(--border-main);">
             <div><strong>${escapeHtml(t("dossierItem"))}</strong> <span class="mono-font font-bold" style="color: var(--text-heading);">${escapeHtml(p.id)}</span></div>
             <div>

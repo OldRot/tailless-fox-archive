@@ -4,9 +4,12 @@
   "private": true,
   "description": "TAILLESS FOX — Software, Apps & Project Archive (static site)",
   "scripts": {
-    "build:css": "tailwindcss -i assets/main.css -o assets/app.css"
+    "build:css": "tailwindcss -i assets/main.css -o assets/app.css --minify",
+    "build:js": "terser assets/app.js -c -m -o assets/app.min.js",
+    "build": "npm run build:css && npm run build:js"
   },
   "devDependencies": {
-    "tailwindcss": "^3.4.17"
+    "tailwindcss": "^3.4.17",
+    "terser": "^5.51.4"
   }
 }

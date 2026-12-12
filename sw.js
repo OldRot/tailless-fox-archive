@@ -1,10 +1,10 @@
 /* TAILLESS FOX Archive — service worker (offline cache for the app shell) */
-const CACHE = "tailless-fox-v6";
+const CACHE = "tailless-fox-v7";
 const CORE = [
   "./",
   "index.html",
   "assets/app.css",
-  "assets/app.js",
+  "assets/app.min.js",
   "assets/theme-init.js",
   "assets/favicon.svg",
   "projects.json",
