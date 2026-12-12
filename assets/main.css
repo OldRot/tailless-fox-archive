@@ -303,3 +303,19 @@
         .mascot-img { width: 100%; height: 52px; object-fit: cover; border-radius: 9999px; border: 2px solid var(--border-main); display: block; background: #000; animation: mascotBob .9s ease-in-out infinite alternate; }
         @keyframes mascotBob { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-5px) rotate(2deg); } }
         @media (prefers-reduced-motion: reduce) { .mascot-img { animation: none; } }
+
+        /* Fully articulated walking character (footer) */
+        .fox-walk { height: 118px; }
+        .char-walker { position: absolute; bottom: 0; left: 0; width: 102px; height: auto; animation: foxTraverse 38s linear infinite; }
+        .char-bob { animation: charBob .45s ease-in-out infinite alternate; }
+        @keyframes charBob { from { transform: translateY(0); } to { transform: translateY(-3px); } }
+        .char-leg, .char-arm { transform-box: fill-box; transform-origin: 50% 2%; animation: charSwing .45s ease-in-out infinite alternate; }
+        .char-leg-near, .char-arm-far { animation-delay: -.45s; }
+        @keyframes charSwing { from { transform: rotate(-13deg); } to { transform: rotate(13deg); } }
+        .char-tail { transform-box: fill-box; transform-origin: 88% 82%; animation: foxTailSway 1.8s ease-in-out infinite alternate; }
+        .char-hair { transform-box: fill-box; transform-origin: 50% 0; animation: charHair 1.8s ease-in-out infinite alternate; }
+        @keyframes charHair { from { transform: rotate(-1.5deg); } to { transform: rotate(2deg); } }
+        @media (prefers-reduced-motion: reduce) {
+            .char-walker { animation: none; left: 12px; }
+            .char-leg, .char-arm, .char-bob, .char-hair { animation: none; }
+        }
