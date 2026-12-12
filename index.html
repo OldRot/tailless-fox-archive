@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TAILLESS FOX — Software, Apps &amp; Project Archive</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* ==================== FIXED PURPLE SCP-WIKI THEME ==================== */
+        :root {
+            --accent: #5b21b6;
+            --accent-hover: #4c1d95;
+            --accent-dark: #3b0764;
+            --accent-light: #f3e8ff;
+            --bg-page: #f6f4f9;
+            --bg-paper: #ffffff;
+            --bg-subtle: #faf8fc;
+            --bg-notice: #f5effb;
+            --border-main: #d8cde8;
+            --border-side: #5b21b6;
+            --text-main: #241b30;
+            --text-muted: #5e5270;
+            --text-heading: #3b0764;
+            --link-color: #5b21b6;
+            --footer-bg: #ebe5f5;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            font-family: Verdana, "Segoe UI", Arial, sans-serif;
+            font-size: 13px;
+            line-height: 1.55;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .mono-font {
+            font-family: "Courier New", Courier, monospace;
+        }
+
+        /* Deep Dark Purple SCP Grid Header Banner */
+        .scp-header {
+            background:
+                linear-gradient(180deg, rgba(42, 16, 64, 0.94) 0%, rgba(22, 7, 38, 0.97) 100%),
+                repeating-linear-gradient(0deg, transparent, transparent 19px, rgba(255, 255, 255, 0.04) 20px),
+                repeating-linear-gradient(90deg, transparent, transparent 19px, rgba(255, 255, 255, 0.04) 20px);
+            background-color: #160726;
+            border-bottom: 3px solid #3b0764;
+            box-shadow: 0 3px 10px rgba(22, 7, 38, 0.35);
+        }
+
+        .scp-title {
+            font-family: Georgia, "Times New Roman", serif;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.85);
+            letter-spacing: 1px;
+        }
+
+        .scp-subtitle {
+            font-family: "Courier New", Courier, monospace;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.85);
+            letter-spacing: 1.2px;
+        }
+
+        /* Horizontal Purple Navigation Bar */
+        .scp-navbar {
+            background: linear-gradient(to bottom, #4c1d95, #2e1065);
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+            border-bottom: 1px solid #160726;
+        }
+
+        .scp-nav-btn {
+            color: #f3e8ff;
+            font-size: 12px;
+            font-weight: bold;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .scp-nav-btn:hover {
+            background-color: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+        }
+
+        /* Classic Bordered SCP Sidebar Boxes */
+        .scp-side-block {
+            background-color: var(--bg-paper);
+            border: 1px solid var(--border-side);
+            border-radius: 6px;
+            box-shadow: 0 2px 6px rgba(59, 7, 100, 0.07);
+            margin-bottom: 14px;
+            padding: 11px 12px;
+        }
+
+        .scp-side-heading {
+            color: var(--text-heading);
+            border-bottom: 1px solid var(--border-side);
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            padding-bottom: 4px;
+            margin-bottom: 8px;
+        }
+
+        /* Main Paper Container */
+        .scp-paper {
+            background-color: var(--bg-paper);
+            border: 1px solid var(--border-main);
+            box-shadow: 0 2px 8px rgba(59, 7, 100, 0.06);
+            border-radius: 6px;
+        }
+
+        .scp-doc-title {
+            font-family: Georgia, "Times New Roman", serif;
+            color: var(--text-heading);
+            border-bottom: 1px solid var(--border-main);
+        }
+
+        .scp-notice {
+            background-color: var(--bg-notice);
+            border: 1px solid var(--border-main);
+            border-left: 5px solid var(--accent);
+        }
+
+        .scp-card {
+            background-color: var(--bg-paper);
+            border: 1px solid var(--border-main);
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .scp-card:hover {
+            border-color: var(--accent);
+            background-color: #fbf8ff;
+        }
+
+        .scp-link {
+            color: var(--link-color);
+            text-decoration: none;
+        }
+
+        .scp-link:hover {
+            text-decoration: underline;
+        }
+
+        .scp-input {
+            background-color: #ffffff;
+            color: var(--text-main);
+            border: 1px solid var(--border-main);
+        }
+
+        .scp-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(91, 33, 182, 0.18);
+        }
+
+        /* Interactive [REDACTED] Censor Bars */
+        .redacted {
+            background-color: #111111;
+            color: #111111;
+            padding: 0 6px;
+            border-radius: 2px;
+            cursor: pointer;
+            user-select: none;
+            transition: background-color 0.2s ease, color 0.2s ease;
+            font-family: "Courier New", Courier, monospace;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .redacted:hover,
+        .redacted.revealed {
+            background-color: #3b0764;
+            color: #f3e8ff;
+        }
+
+        /* Object Class Badges */
+        .badge-safe {
+            background-color: #ecfdf5;
+            color: #15803d;
+            border: 1px solid #86efac;
+        }
+
+        .badge-euclid {
+            background-color: #fffbeb;
+            color: #b45309;
+            border: 1px solid #fcd34d;
+        }
+
+        .badge-keter {
+            background-color: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fca5a5;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ==================== 1. TOP UTILITY BAR (ONLY EN | TR) ==================== -->
+    <div class="bg-[#12051f] border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-4 py-1.5 flex items-center justify-end text-[11px] mono-font">
+            <div class="flex items-center bg-black/40 rounded border border-white/20 overflow-hidden">
+                <button id="langBtnEn" onclick="setLanguage('en')" class="px-2.5 py-0.5 font-bold text-white transition-colors">EN</button>
+                <span class="text-white/30">|</span>
+                <button id="langBtnTr" onclick="setLanguage('tr')" class="px-2.5 py-0.5 font-bold text-white transition-colors">TR</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 2. HEADER BANNER ==================== -->
+    <header class="scp-header text-white">
+        <div class="max-w-6xl mx-auto px-4 py-5 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4 cursor-pointer" onclick="resetFiltersAndHome()">
+                <!-- Minimalist Geometric Tailless Fox SVG Emblem -->
+                <div class="w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 flex items-center justify-center">
+                    <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-lg" xmlns="http://www.w3.org/2000/svg" aria-label="Tailless Fox Emblem">
+                        <!-- Outer broken containment ring -->
+                        <circle cx="60" cy="60" r="52" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-dasharray="28 9"/>
+                        <!-- Inner circular seal -->
+                        <circle cx="60" cy="60" r="40" fill="rgba(22,7,38,0.65)" stroke="#ffffff" stroke-width="2.5"/>
+                        <!-- Three inward-pointing SCP containment arrows -->
+                        <polygon points="60,12 52,25 68,25" fill="#ffffff"/>
+                        <polygon points="18,84 32,76 26,90" fill="#ffffff"/>
+                        <polygon points="102,84 94,90 88,76" fill="#ffffff"/>
+                        <!-- Minimalist Geometric Fox Head -->
+                        <g fill="#ffffff">
+                            <polygon points="41,54 39,34 54,46"/>
+                            <polygon points="79,54 81,34 66,46"/>
+                            <polygon points="43,50 42,39 50,46" fill="#3b0764"/>
+                            <polygon points="77,50 78,39 70,46" fill="#3b0764"/>
+                            <polygon points="41,54 60,44 79,54 71,70 60,81 49,70"/>
+                            <polygon points="41,54 49,70 54,60" fill="#e9d5ff" opacity="0.85"/>
+                            <polygon points="79,54 71,70 66,60" fill="#e9d5ff" opacity="0.85"/>
+                            <polygon points="49,57 55,59 51,61" fill="#160726"/>
+                            <polygon points="71,57 65,59 69,61" fill="#160726"/>
+                            <polygon points="57,76 63,76 60,81" fill="#160726"/>
+                        </g>
+                    </svg>
+                </div>
+
+                <div>
+                    <h1 id="siteTitle" class="scp-title text-2xl sm:text-3xl font-bold tracking-wide leading-tight">
+                        TAILLESS FOX
+                    </h1>
+                    <p id="siteSubtitle" class="scp-subtitle text-xs sm:text-sm text-purple-200 mt-0.5">
+                        Software, Apps &amp; Project Archive
+                    </p>
+                </div>
+            </div>
+
+            <!-- Mobile Sidebar Toggle -->
+            <button
+                onclick="toggleMobileSidebar()"
+                class="md:hidden px-3 py-1.5 bg-black/40 border border-white/30 rounded text-xs font-bold text-white"
+                data-i18n="menuBtn"
+            >
+                ☰ Menu
+            </button>
+        </div>
+
+        <!-- ==================== 3. NAVIGATION BAR ==================== -->
+        <nav class="scp-navbar">
+            <div class="max-w-6xl mx-auto px-4 py-1.5 flex flex-wrap items-center justify-between gap-2">
+                <!-- Category Quick-Links -->
+                <div class="flex flex-wrap items-center">
+                    <button onclick="filterByCategory('All')" class="scp-nav-btn px-3 py-1.5 rounded-sm" data-i18n="catAll">All</button>
+                    <button onclick="filterByCategory('Software')" class="scp-nav-btn px-3 py-1.5 rounded-sm" data-i18n="catSoftware">Software</button>
+                    <button onclick="filterByCategory('Web Apps')" class="scp-nav-btn px-3 py-1.5 rounded-sm" data-i18n="catWebApps">Web Apps</button>
+                    <button onclick="filterByCategory('Tools & Scripts')" class="scp-nav-btn px-3 py-1.5 rounded-sm" data-i18n="catTools">Tools &amp; Scripts</button>
+                    <button onclick="filterByCategory('Games')" class="scp-nav-btn px-3 py-1.5 rounded-sm" data-i18n="catGames">Games</button>
+                </div>
+
+                <!-- Search Input + Publish Button -->
+                <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                    <div class="relative flex-1 sm:w-56">
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search archive (TF-001, Rust...)"
+                            class="w-full px-2.5 py-1.5 text-xs text-gray-900 bg-white/95 border border-black/40 rounded focus:outline-none focus:ring-2 focus:ring-purple-400"
+                            oninput="renderProjects()"
+                        >
+                    </div>
+                    <button
+                        onclick="openPublishModal()"
+                        class="px-3.5 py-1.5 bg-[#7c3aed] hover:bg-[#6d28d9] text-white font-bold text-xs rounded border border-purple-300/30 shadow-sm transition-colors flex items-center gap-1"
+                    >
+                        <span>+</span> <span data-i18n="btnPublish">Publish Project</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ==================== 4. MAIN 2-COLUMN SCP-WIKI LAYOUT ==================== -->
+    <div class="max-w-6xl w-full mx-auto px-3 sm:px-4 py-5 flex-1 flex flex-col md:flex-row gap-5">
+
+        <!-- LEFT SIDEBAR -->
+        <aside id="sidebar" class="hidden md:block w-full md:w-64 flex-shrink-0">
+
+            <!-- Developer Card -->
+            <div class="scp-side-block">
+                <div class="scp-side-heading" data-i18n="sideDevTitle">Developer</div>
+                <div class="flex items-center gap-2.5 mb-2">
+                    <div class="w-9 h-9 rounded-full flex items-center justify-center font-bold text-white mono-font text-xs shadow-sm" style="background: var(--accent-dark);">
+                        ROT
+                    </div>
+                    <div class="font-bold text-sm" style="color: var(--text-heading);" data-i18n="sideDevName">Developer: Rot</div>
+                </div>
+                <p class="text-[11px] leading-relaxed" style="color: var(--text-muted);" data-i18n="sideDevBio">
+                    Independent software developer building desktop utilities, web applications, and experimental tools.
+                </p>
+            </div>
+
+            <!-- Categories Filter -->
+            <div class="scp-side-block">
+                <div class="scp-side-heading" data-i18n="sideCategories">Categories</div>
+                <ul class="space-y-1 text-xs">
+                    <li><button onclick="filterByCategory('All')" data-cat="All" class="cat-btn w-full text-left px-2 py-1 rounded scp-link font-bold">• <span data-i18n="catAll">All</span></button></li>
+                    <li><button onclick="filterByCategory('Software')" data-cat="Software" class="cat-btn w-full text-left px-2 py-1 rounded scp-link">• <span data-i18n="catSoftware">Software</span></button></li>
+                    <li><button onclick="filterByCategory('Web Apps')" data-cat="Web Apps" class="cat-btn w-full text-left px-2 py-1 rounded scp-link">• <span data-i18n="catWebApps">Web Apps</span></button></li>
+                    <li><button onclick="filterByCategory('Tools & Scripts')" data-cat="Tools & Scripts" class="cat-btn w-full text-left px-2 py-1 rounded scp-link">• <span data-i18n="catTools">Tools &amp; Scripts</span></button></li>
+                    <li><button onclick="filterByCategory('Games')" data-cat="Games" class="cat-btn w-full text-left px-2 py-1 rounded scp-link">• <span data-i18n="catGames">Games</span></button></li>
+                </ul>
+            </div>
+
+            <!-- Object Class Filter -->
+            <div class="scp-side-block">
+                <div class="scp-side-heading" data-i18n="sideClassFilter">Object Class</div>
+                <ul class="space-y-1 text-xs">
+                    <li>
+                        <button onclick="filterByClass('All')" data-cls="All" class="cls-btn w-full text-left px-2 py-1 rounded scp-link font-bold flex items-center justify-between">
+                            <span>• <span data-i18n="classAll">All</span></span>
+                        </button>
+                    </li>
+                    <li>
+                        <button onclick="filterByClass('Safe')" data-cls="Safe" class="cls-btn w-full text-left px-2 py-1 rounded scp-link flex items-center justify-between">
+                            <span>• Safe</span>
+                            <span class="badge-safe text-[10px] font-bold px-1.5 py-0.2 rounded">SAFE</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button onclick="filterByClass('Euclid')" data-cls="Euclid" class="cls-btn w-full text-left px-2 py-1 rounded scp-link flex items-center justify-between">
+                            <span>• Euclid</span>
+                            <span class="badge-euclid text-[10px] font-bold px-1.5 py-0.2 rounded">EUCLID</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button onclick="filterByClass('Keter')" data-cls="Keter" class="cls-btn w-full text-left px-2 py-1 rounded scp-link flex items-center justify-between">
+                            <span>• Keter</span>
+                            <span class="badge-keter text-[10px] font-bold px-1.5 py-0.2 rounded">KETER</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Archive Overview Counter -->
+            <div class="scp-side-block">
+                <div class="scp-side-heading" data-i18n="sideOverview">Archive Overview</div>
+                <div class="mono-font text-xs space-y-1.5">
+                    <div class="flex justify-between">
+                        <span style="color: var(--text-muted);" data-i18n="statTotal">Total Projects:</span>
+                        <span id="statTotal" class="font-bold">0</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-emerald-700 font-bold">Safe:</span>
+                        <span id="statSafe" class="font-bold">0</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-amber-700 font-bold">Euclid:</span>
+                        <span id="statEuclid" class="font-bold">0</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-red-700 font-bold">Keter:</span>
+                        <span id="statKeter" class="font-bold">0</span>
+                    </div>
+                </div>
+                <!-- Reset to Defaults (Two-step confirmation) -->
+                <div class="mt-3 pt-2.5 border-t" style="border-color: var(--border-main);">
+                    <button
+                        id="resetDefaultsBtn"
+                        onclick="handleResetDefaults()"
+                        class="w-full py-1 px-2 text-[11px] mono-font rounded border transition-colors text-center"
+                        style="border-color: var(--border-main); color: var(--text-muted);"
+                        data-i18n="btnResetDefaults"
+                    >
+                        Reset Default Archive
+                    </button>
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- ==================== 5. MAIN CONTENT AREA ==================== -->
+        <main class="flex-1 min-w-0">
+            <div class="scp-paper p-5 sm:p-7">
+
+                <!-- Page Heading -->
+                <div class="pb-2.5 mb-4 scp-doc-title">
+                    <h2 class="text-xl sm:text-2xl font-bold" data-i18n="mainHeading">Software &amp; Project Archive</h2>
+                    <p class="text-[11px] mono-font mt-0.5" style="color: var(--text-muted);" data-i18n="mainSubCode">
+                        ARCHIVE INDEX: TF-MAIN // STATUS: ACTIVE
+                    </p>
+                </div>
+
+                <!-- Classic SCP-Style Archive Notice Box -->
+                <div class="scp-notice p-3.5 rounded mb-5 text-xs leading-relaxed">
+                    <div class="font-bold mb-1" style="color: var(--text-heading);" data-i18n="noticeTitle">
+                        NOTICE: TAILLESS FOX ARCHIVE ACCESS
+                    </div>
+                    <p data-i18n="noticeBody">
+                        This repository catalogs software, web applications, tools, and games developed by Rot. Click any item to open its full dossier. Blackened [REDACTED] blocks can be clicked or hovered to reveal hidden notes.
+                    </p>
+                </div>
+
+                <!-- Active Filter Summary -->
+                <div class="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs" style="color: var(--text-muted);">
+                    <span id="activeFilterLabel" class="font-bold" style="color: var(--text-main);">Showing: All</span>
+                    <span id="projectCountLabel" class="mono-font">0 files</span>
+                </div>
+
+                <!-- Project Archive List -->
+                <div id="projectList" class="grid grid-cols-1 gap-3.5">
+                    <!-- Rendered dynamically -->
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- ==================== 8. FOOTER ==================== -->
+    <footer class="border-t mt-8 py-4 px-4 text-center text-[11px]" style="background: var(--footer-bg); border-color: var(--border-main); color: var(--text-muted);">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div class="mono-font font-bold" style="color: var(--text-heading);" data-i18n="footerTitle">
+                TAILLESS FOX ARCHIVE
+            </div>
+            <div data-i18n="footerCopy">
+                Personal Software &amp; Project Repository — Rot &copy; 2026
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 6. PROJECT FILE MODAL ==================== -->
+    <div id="dossierModal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-3 sm:p-5 overflow-y-auto">
+        <div class="scp-paper border-2 rounded shadow-2xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden my-auto" style="border-color: var(--accent-dark);">
+            <!-- Modal Header -->
+            <div class="text-white px-4 py-3 flex items-center justify-between" style="background: var(--accent-dark);">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span class="mono-font text-xs bg-black/40 px-2 py-0.5 rounded border border-white/25 flex-shrink-0" id="modalCode">TF-000</span>
+                    <h3 class="font-bold text-sm sm:text-base truncate" id="modalTitle">Project File</h3>
+                </div>
+                <button onclick="closeDossierModal()" class="text-white/80 hover:text-white font-bold text-xl px-2 leading-none" aria-label="Close">&times;</button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-5 sm:p-6 overflow-y-auto space-y-4 text-xs sm:text-[13px] leading-relaxed" id="dossierBody"></div>
+
+            <!-- Modal Footer -->
+            <div class="px-4 py-3 border-t flex flex-wrap items-center justify-between gap-2" style="background: var(--bg-subtle); border-color: var(--border-main);">
+                <div id="modalDeleteContainer"></div>
+                <button onclick="closeDossierModal()" class="px-4 py-1.5 text-white text-xs font-bold rounded" style="background: var(--accent-dark);" data-i18n="btnCloseFile">
+                    Close File
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 7. PUBLISH PROJECT MODAL ==================== -->
+    <div id="publishModal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-3 sm:p-5 overflow-y-auto">
+        <div class="scp-paper border-2 rounded shadow-2xl max-w-2xl w-full max-h-[92vh] flex flex-col overflow-hidden my-auto" style="border-color: var(--accent-dark);">
+            <div class="text-white px-4 py-3 flex items-center justify-between" style="background: var(--accent-dark);">
+                <div>
+                    <h3 class="font-bold text-sm sm:text-base" data-i18n="pubModalTitle">Publish Project</h3>
+                    <p class="text-[10px] mono-font text-purple-200" data-i18n="pubModalSub">TAILLESS FOX ARCHIVE // NEW ENTRY</p>
+                </div>
+                <button onclick="closePublishModal()" class="text-white/80 hover:text-white font-bold text-xl px-2 leading-none" aria-label="Close">&times;</button>
+            </div>
+
+            <form id="publishForm" onsubmit="handlePublishSubmit(event)" class="p-5 overflow-y-auto space-y-3 text-xs">
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                    <div>
+                        <label class="block font-bold mb-1" data-i18n="fCode">Item Code *</label>
+                        <input type="text" id="formCode" required class="scp-input w-full px-2.5 py-1.5 rounded mono-font">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block font-bold mb-1" data-i18n="fTitle">Title *</label>
+                        <input type="text" id="formTitle" required class="scp-input w-full px-2.5 py-1.5 rounded">
+                    </div>
+                    <div>
+                        <label class="block font-bold mb-1" data-i18n="fVersion">Version *</label>
+                        <input type="text" id="formVersion" required value="v1.0.0" class="scp-input w-full px-2.5 py-1.5 rounded mono-font">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold mb-1" data-i18n="fCategory">Category *</label>
+                        <select id="formCategory" class="scp-input w-full px-2.5 py-1.5 rounded">
+                            <option value="Software" data-i18n="catSoftware">Software</option>
+                            <option value="Web Apps" data-i18n="catWebApps">Web Apps</option>
+                            <option value="Tools & Scripts" data-i18n="catTools">Tools &amp; Scripts</option>
+                            <option value="Games" data-i18n="catGames">Games</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold mb-1" data-i18n="fClass">Object Class *</label>
+                        <select id="formClass" class="scp-input w-full px-2.5 py-1.5 rounded">
+                            <option value="Safe">Safe</option>
+                            <option value="Euclid">Euclid</option>
+                            <option value="Keter">Keter</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block font-bold mb-1" data-i18n="fTech">Tech Stack (comma-separated) *</label>
+                    <input type="text" id="formTech" required placeholder="Rust, TypeScript, Python, SQLite" class="scp-input w-full px-2.5 py-1.5 rounded">
+                </div>
+
+                <div>
+                    <label class="block font-bold mb-1" data-i18n="fDesc">Description *</label>
+                    <textarea id="formDesc" rows="3" required class="scp-input w-full px-2.5 py-1.5 rounded"></textarea>
+                    <p class="text-[11px] mt-1" style="color: var(--text-muted);" data-i18n="fDescHint">
+                        Tip: Use [REDACTED: hidden text] to create an interactive censor bar.
+                    </p>
+                </div>
+
+                <div>
+                    <label class="block font-bold mb-1" data-i18n="fUrl">Project / Download / Repo URL</label>
+                    <input type="url" id="formUrl" placeholder="https://github.com/..." class="scp-input w-full px-2.5 py-1.5 rounded">
+                </div>
+
+                <div>
+                    <label class="block font-bold mb-1" data-i18n="fNotes">Developer Notes (Optional)</label>
+                    <textarea id="formNotes" rows="2" class="scp-input w-full px-2.5 py-1.5 rounded mono-font"></textarea>
+                </div>
+
+                <div class="pt-3 border-t flex justify-end gap-2" style="border-color: var(--border-main);">
+                    <button type="button" onclick="closePublishModal()" class="px-4 py-1.5 rounded font-bold border" style="border-color: var(--border-main);" data-i18n="btnCancel">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-4 py-1.5 text-white font-bold rounded shadow-sm" style="background: var(--accent);" data-i18n="btnSubmit">
+                        Publish to Archive
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed bottom-5 right-5 text-white text-xs mono-font px-4 py-2.5 rounded border-l-4 shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50" style="background: #2e1065; border-color: #a855f7;"></div>
+
+    <!-- ==================== APPLICATION LOGIC ==================== -->
+    <script>
+        /* ==================== BILINGUAL DICTIONARY (EN DEFAULT / TR) ==================== */
+        const I18N = {
+            en: {
+                siteTitle: "TAILLESS FOX",
+                siteSubtitle: "Software, Apps & Project Archive",
+                menuBtn: "☰ Menu",
+                searchPlaceholder: "Search archive (TF-001, Rust...)",
+                btnPublish: "Publish Project",
+                sideDevTitle: "Developer",
+                sideDevName: "Developer: Rot",
+                sideDevBio: "Independent software developer building desktop utilities, web applications, and experimental tools.",
+                sideCategories: "Categories",
+                catAll: "All",
+                catSoftware: "Software",
+                catWebApps: "Web Apps",
+                catTools: "Tools & Scripts",
+                catGames: "Games",
+                sideClassFilter: "Object Class",
+                classAll: "All",
+                sideOverview: "Archive Overview",
+                statTotal: "Total Projects:",
+                btnResetDefaults: "Reset Default Archive",
+                btnResetConfirm: "Click again to confirm reset",
+                mainHeading: "Software & Project Archive",
+                mainSubCode: "ARCHIVE INDEX: TF-MAIN // STATUS: ACTIVE",
+                noticeTitle: "NOTICE: TAILLESS FOX ARCHIVE ACCESS",
+                noticeBody: "This repository catalogs software, web applications, tools, and games developed by Rot. Click any item to open its full dossier. Blackened [REDACTED] blocks can be clicked or hovered to reveal hidden notes.",
+                showingPrefix: "Showing:",
+                filesCount: "files",
+                openFile: "Open File »",
+                noResults: "[NO RECORDS FOUND] — No projects match your current filter or search query.",
+                footerTitle: "TAILLESS FOX ARCHIVE",
+                footerCopy: "Personal Software & Project Repository — Rot © 2026",
+                btnCloseFile: "Close File",
+                dossierItem: "Item #:",
+                dossierClass: "Object Class:",
+                dossierCategory: "Category:",
+                dossierVersion: "Version:",
+                dossierDesc: "Description:",
+                dossierTech: "Tech Stack:",
+                dossierLink: "Download / Repo Link:",
+                dossierLinkBtn: "Open Project Link ↗",
+                noLink: "No external link provided.",
+                dossierNotes: "Developer Notes:",
+                btnDelete: "Delete Project",
+                btnDeleteConfirm: "Confirm Delete?",
+                pubModalTitle: "Publish Project",
+                pubModalSub: "TAILLESS FOX ARCHIVE // NEW ENTRY",
+                fCode: "Item Code *",
+                fTitle: "Title *",
+                fVersion: "Version *",
+                fCategory: "Category *",
+                fClass: "Object Class *",
+                fTech: "Tech Stack (comma-separated) *",
+                fDesc: "Description *",
+                fDescHint: "Tip: Use [REDACTED: hidden text] to create an interactive censor bar.",
+                fUrl: "Project / Download / Repo URL",
+                fNotes: "Developer Notes (Optional)",
+                btnCancel: "Cancel",
+                btnSubmit: "Publish to Archive",
+                toastPublished: "archived successfully.",
+                toastDeleted: "removed from archive.",
+                toastReset: "Archive restored to default projects."
+            },
+            tr: {
+                siteTitle: "KUYRUKSUZ TİLKİ",
+                siteSubtitle: "Yazılım, Uygulama ve Proje Arşivi",
+                menuBtn: "☰ Menü",
+                searchPlaceholder: "Arşivde ara (TF-001, Rust...)",
+                btnPublish: "Yeni Proje Yayınla",
+                sideDevTitle: "Geliştirici",
+                sideDevName: "Geliştirici: Rot",
+                sideDevBio: "Masaüstü araçları, web uygulamaları ve deneysel yazılımlar geliştiren bağımsız yazılım geliştiricisi.",
+                sideCategories: "Kategoriler",
+                catAll: "Tümü",
+                catSoftware: "Yazılım",
+                catWebApps: "Web Uygulamaları",
+                catTools: "Araçlar & Betikler",
+                catGames: "Oyunlar",
+                sideClassFilter: "Nesne Sınıfı",
+                classAll: "Tümü",
+                sideOverview: "Arşiv Özeti",
+                statTotal: "Toplam Proje:",
+                btnResetDefaults: "Varsayılan Arşivi Sıfırla",
+                btnResetConfirm: "Sıfırlamak için tekrar tıklayın",
+                mainHeading: "Yazılım ve Proje Arşivi",
+                mainSubCode: "ARŞİV DİZİNİ: TF-ANA // DURUM: AKTİF",
+                noticeTitle: "BİLGİ: KUYRUKSUZ TİLKİ ARŞİV ERİŞİMİ",
+                noticeBody: "Bu arşiv, Rot tarafından geliştirilen yazılımları, web uygulamalarını, araçları ve oyunları listeler. Detaylı dosyayı açmak için herhangi bir kayda tıklayın. Siyah [REDACTED] sansür çubuklarına tıklayarak veya üzerine gelerek gizli metni görebilirsiniz.",
+                showingPrefix: "Gösterilen:",
+                filesCount: "kayıt",
+                openFile: "Dosyayı Aç »",
+                noResults: "[KAYIT BULUNAMADI] — Mevcut filtre veya arama kriterinize uygun proje yok.",
+                footerTitle: "KUYRUKSUZ TİLKİ ARŞİVİ",
+                footerCopy: "Kişisel Yazılım ve Proje Arşivi — Rot © 2026",
+                btnCloseFile: "Dosyayı Kapat",
+                dossierItem: "Öğe #:",
+                dossierClass: "Nesne Sınıfı:",
+                dossierCategory: "Kategori:",
+                dossierVersion: "Sürüm:",
+                dossierDesc: "Açıklama:",
+                dossierTech: "Teknolojiler:",
+                dossierLink: "İndirme / Repo Bağlantısı:",
+                dossierLinkBtn: "Proje Bağlantısını Aç ↗",
+                noLink: "Harici bağlantı eklenmemiş.",
+                dossierNotes: "Geliştirici Notları:",
+                btnDelete: "Projeyi Sil",
+                btnDeleteConfirm: "Silmeyi Onayla?",
+                pubModalTitle: "Yeni Proje Yayınla",
+                pubModalSub: "KUYRUKSUZ TİLKİ ARŞİVİ // YENİ KAYIT",
+                fCode: "Öğe Kodu *",
+                fTitle: "Proje Adı *",
+                fVersion: "Sürüm *",
+                fCategory: "Kategori *",
+                fClass: "Nesne Sınıfı *",
+                fTech: "Teknolojiler (virgülle ayırın) *",
+                fDesc: "Açıklama *",
+                fDescHint: "İpucu: Etkileşimli sansür çubuğu eklemek için [REDACTED: gizli metin] yazabilirsiniz.",
+                fUrl: "Proje / İndirme / Repo Bağlantısı",
+                fNotes: "Geliştirici Notları (İsteğe Bağlı)",
+                btnCancel: "İptal",
+                btnSubmit: "Arşive Yayınla",
+                toastPublished: "başarıyla arşivlendi.",
+                toastDeleted: "arşivden silindi.",
+                toastReset: "Arşiv varsayılan projelere sıfırlandı."
+            }
+        };
+
+        /* ==================== 4 PRE-LOADED BILINGUAL SAMPLE PROJECTS ==================== */
+        const DEFAULT_PROJECTS = [
+            {
+                id: "TF-001",
+                objectClass: "Safe",
+                category: "Software",
+                version: "v2.4.1",
+                tech: ["Rust", "Tauri", "SQLite"],
+                title: {
+                    en: "Vulpes Vault",
+                    tr: "Vulpes Kasa"
+                },
+                description: {
+                    en: "Offline-first encrypted desktop notes and code snippet vault built for fast local search. During early testing, [REDACTED: Rot locked himself out for 3 hours before adding a recovery key] which shaped the current dual-key design.",
+                    tr: "Hızlı yerel arama için tasarlanmış çevrimdışı şifreli masaüstü not ve kod parçacığı kasası. İlk testlerde [REDACTED: Rot kurtarma anahtarı eklemeden önce kendini 3 saat dışarıda kilitledi] ve bu olay mevcut çift anahtarlı mimariyi şekillendirdi."
+                },
+                url: "https://github.com/rot/vulpes-vault",
+                notes: {
+                    en: "Compiled binary size stays under 6 MB. Supports AES-256-GCM encryption and instant markdown export.",
+                    tr: "Derlenmiş dosya boyutu 6 MB altındadır. AES-256-GCM şifreleme ve anlık markdown dışa aktarımını destekler."
+                }
+            },
+            {
+                id: "TF-002",
+                objectClass: "Euclid",
+                category: "Web Apps",
+                version: "v1.2.0",
+                tech: ["TypeScript", "Canvas API", "Tailwind"],
+                title: {
+                    en: "Amethyst Pathgrid",
+                    tr: "Ametist Yol Izgarası"
+                },
+                description: {
+                    en: "Browser-based procedural maze generator and A*/Dijkstra pathfinding visualizer with live heuristic controls. Classified as Euclid due to [REDACTED: unexpected recursive loops on 256x256 custom maps].",
+                    tr: "Canlı sezgisel kontrollerle çalışan tarayıcı tabanlı prosedürel labirent üreticisi ve A*/Dijkstra yol bulma görselleştiricisi. [REDACTED: 256x256 özel haritalarda oluşan beklenmedik özyinelemeli döngüler] nedeniyle Euclid sınıfındadır."
+                },
+                url: "https://github.com/rot/amethyst-pathgrid",
+                notes: {
+                    en: "Zero external dependencies for the pathfinding engine. Runs at a locked 60 FPS on modern browsers.",
+                    tr: "Yol bulma motoru sıfır harici bağımlılık içerir. Modern tarayıcılarda sabit 60 FPS hızında çalışır."
+                }
+            },
+            {
+                id: "TF-003",
+                objectClass: "Safe",
+                category: "Tools & Scripts",
+                version: "v0.8.5",
+                tech: ["Python", "CLI", "FFmpeg"],
+                title: {
+                    en: "Batch-Fox CLI",
+                    tr: "Batch-Fox Komut Satırı"
+                },
+                description: {
+                    en: "Lightweight command-line automation suite for batch-converting media files, stripping metadata, and organizing project directories. Includes a dry-run mode so [REDACTED: accidental recursive deletes never happen again].",
+                    tr: "Medya dosyalarını toplu dönüştürmek, üst verileri temizlemek ve proje klasörlerini düzenlemek için hafif komut satırı aracı. [REDACTED: yanlışlıkla toplu silme kazalarının bir daha yaşanmaması için] önizleme (dry-run) modu içerir."
+                },
+                url: "https://github.com/rot/batch-fox-cli",
+                notes: {
+                    en: "Works on Linux, macOS, and Windows. Configuration profiles are stored in a single TOML file.",
+                    tr: "Linux, macOS ve Windows üzerinde çalışır. Yapılandırma profilleri tek bir TOML dosyasında saklanır."
+                }
+            },
+            {
+                id: "TF-004",
+                objectClass: "Keter",
+                category: "Games",
+                version: "v0.5.0",
+                tech: ["JavaScript", "WebAudio", "HTML5"],
+                title: {
+                    en: "Hollow Signal",
+                    tr: "Boşluk Sinyali"
+                },
+                description: {
+                    en: "Minimalist top-down stealth and frequency-tuning puzzle game set inside an abandoned relay station. Classified as Keter because [REDACTED: playtesters refused to stop until beating the final nightmare sector].",
+                    tr: "Terk edilmiş bir aktarım istasyonunda geçen minimalist üstten görünümlü gizlilik ve frekans ayarlama bulmaca oyunu. [REDACTED: test oyuncuları son kabus sektörünü geçmeden bırakmayı reddettiği için] Keter sınıfındadır."
+                },
+                url: "https://github.com/rot/hollow-signal",
+                notes: {
+                    en: "All sound effects are synthesized procedurally in real time using the Web Audio API.",
+                    tr: "Tüm ses efektleri Web Audio API kullanılarak gerçek zamanlı ve prosedürel olarak sentezlenir."
+                }
+            },
+            {
+                id: "TF-005",
+                objectClass: "Safe",
+                category: "Web Apps",
+                version: "v1.0.0",
+                tech: ["Node.js", "JavaScript", "Supabase"],
+                title: {
+                    en: "İkinci His — Together Test",
+                    tr: "İkinci His — Birlikte Test"
+                },
+                description: {
+                    en: "Two-player compatibility test for couples and friends: create a room, share the code or link, answer questions privately on separate devices, then reveal your match score and surprise letters together. Answers stay hidden on the server until both players finish.",
+                    tr: "Çiftler ve arkadaşlar için iki kişilik uyum testi: oda kur, kodu veya bağlantıyı paylaş, soruları ayrı cihazlarda gizlice cevapla; ardından uyum skorunuz ve sürpriz mektuplarınız birlikte açılsın. Cevaplar iki taraf da bitirene kadar sunucuda gizli kalır."
+                },
+                url: "https://ikinci-his.onrender.com",
+                notes: {
+                    en: "Live on Render. Supports custom question banks with URL import, custom rooms, an admin panel, and surprise envelope letters.",
+                    tr: "Render üzerinde canlı. URL ile soru içe aktarma, özel soru paketleri, özel oda kurma, admin paneli ve sürpriz zarf mektuplarını destekler."
+                }
+            },
+            {
+                id: "TF-006",
+                objectClass: "Safe",
+                category: "Web Apps",
+                version: "v1.0.0",
+                tech: ["Node.js", "JavaScript", "PWA", "Google OAuth"],
+                title: {
+                    en: "Nutrition PWA",
+                    tr: "Nutrition PWA"
+                },
+                description: {
+                    en: "Nutrition tracking PWA with a daily balance dashboard. Sign in with email or Google, keep your user data in sync, and follow your day from a mobile-friendly progressive web app.",
+                    tr: "Günlük denge panosuyla çalışan beslenme takip PWA'si. E-posta veya Google ile giriş yap, kullanıcı verilerini senkron tut ve gününü mobil uyumlu progressive web uygulamasından takip et."
+                },
+                url: "https://nutrition-pwa.onrender.com",
+                notes: {
+                    en: "Live on Render. Features email + Google auth, user data sync, and auto-push updates.",
+                    tr: "Render üzerinde canlı. E-posta + Google ile giriş, kullanıcı verisi senkronizasyonu ve otomatik güncelleme içerir."
+                }
+            }
+        ];
+
+        /* ==================== STATE & STORAGE ==================== */
+        const STORAGE_PROJECTS = "tailless_fox_archive_v3";
+        const STORAGE_PROJECTS_V2 = "tailless_fox_archive_v2";
+        const STORAGE_LANG = "tailless_fox_lang_v2";
+
+        let currentLang = "en";
+        let projects = [];
+        let activeCategory = "All";
+        let activeClass = "All";
+        let currentModalProject = null;
+        let pendingDeleteId = null;
+        let pendingResetConfirm = false;
+
+        function t(key) {
+            return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
+        }
+
+        function getLocalized(field) {
+            if (typeof field === "string") return field;
+            if (field && typeof field === "object") {
+                return field[currentLang] || field.en || field.tr || "";
+            }
+            return "";
+        }
+
+        /* ==================== LANGUAGE SWITCHING ==================== */
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            try { localStorage.setItem(STORAGE_LANG, lang); } catch (e) {}
+
+            document.getElementById("langBtnEn").style.background = (lang === "en") ? "#5b21b6" : "transparent";
+            document.getElementById("langBtnTr").style.background = (lang === "tr") ? "#5b21b6" : "transparent";
+
+            document.title = `${t("siteTitle")} — ${t("siteSubtitle")}`;
+            document.getElementById("siteTitle").textContent = t("siteTitle");
+            document.getElementById("siteSubtitle").textContent = t("siteSubtitle");
+            document.getElementById("searchInput").placeholder = t("searchPlaceholder");
+
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.getAttribute("data-i18n");
+                if (I18N[lang][key]) {
+                    el.textContent = I18N[lang][key];
+                }
+            });
+
+            pendingResetConfirm = false;
+            renderProjects();
+
+            if (currentModalProject && !document.getElementById("dossierModal").classList.contains("hidden")) {
+                openDossierModal(currentModalProject.id);
+            }
+        }
+
+        /* ==================== STORAGE ==================== */
+        function loadProjects() {
+            try {
+                const saved = localStorage.getItem(STORAGE_PROJECTS);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed)) {
+                        projects = parsed;
+                        return;
+                    }
+                }
+                // One-time migration from v2: keep existing entries, add any new defaults (e.g. TF-005, TF-006)
+                const savedV2 = localStorage.getItem(STORAGE_PROJECTS_V2);
+                if (savedV2) {
+                    const parsedV2 = JSON.parse(savedV2);
+                    if (Array.isArray(parsedV2)) {
+                        projects = parsedV2;
+                        const knownIds = new Set(projects.map(p => p.id));
+                        DEFAULT_PROJECTS.forEach(def => {
+                            if (!knownIds.has(def.id)) projects.push(JSON.parse(JSON.stringify(def)));
+                        });
+                        saveProjects();
+                        return;
+                    }
+                }
+            } catch (e) {
+                console.error("Failed to load projects:", e);
+            }
+            projects = JSON.parse(JSON.stringify(DEFAULT_PROJECTS));
+            saveProjects();
+        }
+
+        function saveProjects() {
+            try {
+                localStorage.setItem(STORAGE_PROJECTS, JSON.stringify(projects));
+            } catch (e) {
+                console.error("Failed to save projects:", e);
+            }
+        }
+
+        function handleResetDefaults() {
+            const btn = document.getElementById("resetDefaultsBtn");
+            if (!pendingResetConfirm) {
+                pendingResetConfirm = true;
+                btn.textContent = t("btnResetConfirm");
+                btn.style.borderColor = "#b91c1c";
+                btn.style.color = "#b91c1c";
+                setTimeout(() => {
+                    if (pendingResetConfirm) {
+                        pendingResetConfirm = false;
+                        btn.textContent = t("btnResetDefaults");
+                        btn.style.borderColor = "var(--border-main)";
+                        btn.style.color = "var(--text-muted)";
+                    }
+                }, 4000);
+                return;
+            }
+            pendingResetConfirm = false;
+            btn.textContent = t("btnResetDefaults");
+            btn.style.borderColor = "var(--border-main)";
+            btn.style.color = "var(--text-muted)";
+            projects = JSON.parse(JSON.stringify(DEFAULT_PROJECTS));
+            saveProjects();
+            resetFiltersAndHome();
+            showToast(t("toastReset"));
+        }
+
+        /* ==================== RENDERING & FILTERS ==================== */
+        function getClassBadge(objClass) {
+            switch (objClass) {
+                case "Safe": return "badge-safe";
+                case "Euclid": return "badge-euclid";
+                case "Keter": return "badge-keter";
+                default: return "badge-safe";
+            }
+        }
+
+        function getCategoryLabel(cat) {
+            const map = {
+                "All": t("catAll"),
+                "Software": t("catSoftware"),
+                "Web Apps": t("catWebApps"),
+                "Tools & Scripts": t("catTools"),
+                "Games": t("catGames")
+            };
+            return map[cat] || cat;
+        }
+
+        function updateOverviewStats() {
+            document.getElementById("statTotal").textContent = projects.length;
+            document.getElementById("statSafe").textContent = projects.filter(p => p.objectClass === "Safe").length;
+            document.getElementById("statEuclid").textContent = projects.filter(p => p.objectClass === "Euclid").length;
+            document.getElementById("statKeter").textContent = projects.filter(p => p.objectClass === "Keter").length;
+        }
+
+        function renderProjects() {
+            updateOverviewStats();
+
+            const listEl = document.getElementById("projectList");
+            const searchVal = document.getElementById("searchInput").value.trim().toLowerCase();
+
+            const filtered = projects.filter(p => {
+                const matchCat = activeCategory === "All" || p.category === activeCategory;
+                const matchClass = activeClass === "All" || p.objectClass === activeClass;
+                const titleStr = getLocalized(p.title).toLowerCase();
+                const descStr = getLocalized(p.description).toLowerCase();
+                const matchSearch = !searchVal ||
+                    p.id.toLowerCase().includes(searchVal) ||
+                    titleStr.includes(searchVal) ||
+                    descStr.includes(searchVal) ||
+                    p.tech.join(" ").toLowerCase().includes(searchVal);
+                return matchCat && matchClass && matchSearch;
+            });
+
+            document.getElementById("activeFilterLabel").textContent =
+                `${t("showingPrefix")} ${getCategoryLabel(activeCategory)}` + (activeClass !== "All" ? ` / ${activeClass}` : "");
+            document.getElementById("projectCountLabel").textContent = `${filtered.length} ${t("filesCount")}`;
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `
+                    <div class="border border-dashed rounded p-6 text-center mono-font text-xs" style="border-color: var(--border-main); color: var(--text-muted);">
+                        ${escapeHtml(t("noResults"))}
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(p => {
+                const descRaw = getLocalized(p.description);
+                const descPreview = descRaw.length > 165 ? descRaw.slice(0, 165) + "..." : descRaw;
+
+                return `
+                <article class="scp-card rounded p-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="mono-font font-bold text-xs px-2 py-0.5 rounded border" style="background: var(--accent-light); color: var(--text-heading); border-color: var(--border-main);">
+                                ${escapeHtml(p.id)}
+                            </span>
+                            <h3 onclick="openDossierModal('${escapeHtml(p.id)}')" class="font-bold text-sm sm:text-base cursor-pointer hover:underline" style="color: var(--text-heading);">
+                                ${escapeHtml(getLocalized(p.title))}
+                            </h3>
+                            <span class="mono-font text-[11px]" style="color: var(--text-muted);">${escapeHtml(p.version)}</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded uppercase ${getClassBadge(p.objectClass)}">
+                                ${escapeHtml(p.objectClass)}
+                            </span>
+                            <span class="text-[10px] px-2 py-0.5 rounded border" style="background: var(--bg-subtle); border-color: var(--border-main); color: var(--text-muted);">
+                                ${escapeHtml(getCategoryLabel(p.category))}
+                            </span>
+                        </div>
+                    </div>
+
+                    <p class="text-xs mb-3 leading-relaxed" style="color: var(--text-muted);">
+                        ${parseRedactedText(descPreview)}
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t" style="border-color: var(--border-main);">
+                        <div class="flex flex-wrap gap-1">
+                            ${p.tech.map(tk => `<span class="mono-font text-[10px] px-1.5 py-0.5 rounded border" style="background: var(--bg-subtle); border-color: var(--border-main);">${escapeHtml(tk)}</span>`).join("")}
+                        </div>
+                        <button onclick="openDossierModal('${escapeHtml(p.id)}')" class="text-xs scp-link font-bold">
+                            ${escapeHtml(t("openFile"))}
+                        </button>
+                    </div>
+                </article>
+                `;
+            }).join("");
+        }
+
+        function filterByCategory(cat) {
+            activeCategory = cat;
+            document.querySelectorAll(".cat-btn").forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.classList.add("font-bold");
+                    btn.style.background = "var(--accent-light)";
+                } else {
+                    btn.classList.remove("font-bold");
+                    btn.style.background = "transparent";
+                }
+            });
+            renderProjects();
+            if (window.innerWidth < 768) {
+                document.getElementById("sidebar").classList.add("hidden");
+            }
+        }
+
+        function filterByClass(cls) {
+            activeClass = cls;
+            document.querySelectorAll(".cls-btn").forEach(btn => {
+                if (btn.dataset.cls === cls) {
+                    btn.classList.add("font-bold");
+                    btn.style.background = "var(--accent-light)";
+                } else {
+                    btn.classList.remove("font-bold");
+                    btn.style.background = "transparent";
+                }
+            });
+            renderProjects();
+            if (window.innerWidth < 768) {
+                document.getElementById("sidebar").classList.add("hidden");
+            }
+        }
+
+        function resetFiltersAndHome() {
+            document.getElementById("searchInput").value = "";
+            filterByClass("All");
+            filterByCategory("All");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function toggleMobileSidebar() {
+            document.getElementById("sidebar").classList.toggle("hidden");
+        }
+
+        /* ==================== PROJECT FILE MODAL ==================== */
+        function parseRedactedText(rawText) {
+            const escaped = escapeHtml(rawText);
+            return escaped.replace(/\[REDACTED:\s*([^\]]+)\]/gi, (_, hidden) => {
+                return `<span class="redacted" onclick="event.stopPropagation(); this.classList.toggle('revealed')" title="Click or hover to reveal">${hidden}</span>`;
+            });
+        }
+
+        function openDossierModal(projectId) {
+            const p = projects.find(item => item.id === projectId);
+            if (!p) return;
+
+            currentModalProject = p;
+            pendingDeleteId = null;
+
+            document.getElementById("modalCode").textContent = p.id;
+            document.getElementById("modalTitle").textContent = getLocalized(p.title);
+
+            const notesText = getLocalized(p.notes);
+            const bodyEl = document.getElementById("dossierBody");
+
+            bodyEl.innerHTML = `
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-3.5 rounded border" style="background: var(--bg-subtle); border-color: var(--border-main);">
+                    <div><strong>${escapeHtml(t("dossierItem"))}</strong> <span class="mono-font font-bold" style="color: var(--text-heading);">${escapeHtml(p.id)}</span></div>
+                    <div>
+                        <strong>${escapeHtml(t("dossierClass"))}</strong>
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded uppercase ${getClassBadge(p.objectClass)}">${escapeHtml(p.objectClass)}</span>
+                    </div>
+                    <div><strong>${escapeHtml(t("dossierCategory"))}</strong> ${escapeHtml(getCategoryLabel(p.category))}</div>
+                    <div><strong>${escapeHtml(t("dossierVersion"))}</strong> <span class="mono-font">${escapeHtml(p.version)}</span></div>
+                </div>
+
+                <div>
+                    <h4 class="font-bold border-b pb-1 mb-1.5" style="color: var(--text-heading); border-color: var(--border-main);">${escapeHtml(t("dossierDesc"))}</h4>
+                    <p class="whitespace-pre-line">${parseRedactedText(getLocalized(p.description))}</p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold border-b pb-1 mb-2" style="color: var(--text-heading); border-color: var(--border-main);">${escapeHtml(t("dossierTech"))}</h4>
+                    <div class="flex flex-wrap gap-1.5">
+                        ${p.tech.map(tk => `<span class="mono-font px-2 py-0.5 rounded text-xs border" style="background: var(--bg-subtle); border-color: var(--border-main);">${escapeHtml(tk)}</span>`).join("")}
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-bold border-b pb-1 mb-2" style="color: var(--text-heading); border-color: var(--border-main);">${escapeHtml(t("dossierLink"))}</h4>
+                    ${p.url
+                        ? `<a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" class="inline-block px-3.5 py-1.5 text-white font-bold rounded text-xs" style="background: var(--accent);">${escapeHtml(t("dossierLinkBtn"))}</a>`
+                        : `<span class="italic text-xs" style="color: var(--text-muted);">${escapeHtml(t("noLink"))}</span>`
+                    }
+                </div>
+
+                ${notesText ? `
+                <div class="p-3.5 rounded border" style="background: #f9f7fc; border-color: var(--border-main); border-left: 4px solid var(--accent);">
+                    <h4 class="mono-font font-bold text-xs mb-1.5" style="color: var(--text-heading);">${escapeHtml(t("dossierNotes"))}</h4>
+                    <p class="mono-font text-xs whitespace-pre-line" style="color: var(--text-main);">${escapeHtml(notesText)}</p>
+                </div>
+                ` : ""}
+            `;
+
+            renderModalDeleteButton(p.id);
+
+            const modal = document.getElementById("dossierModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function renderModalDeleteButton(projectId) {
+            const container = document.getElementById("modalDeleteContainer");
+            if (pendingDeleteId === projectId) {
+                container.innerHTML = `
+                    <button onclick="confirmDeleteProject('${escapeHtml(projectId)}')" class="px-3 py-1.5 bg-red-700 hover:bg-red-800 text-white text-xs font-bold rounded transition-colors">
+                        ${escapeHtml(t("btnDeleteConfirm"))}
+                    </button>
+                `;
+            } else {
+                container.innerHTML = `
+                    <button onclick="requestDeleteProject('${escapeHtml(projectId)}')" class="px-3 py-1.5 bg-red-50 hover:bg-red-700 text-red-700 hover:text-white border border-red-300 text-xs font-bold rounded transition-colors">
+                        ${escapeHtml(t("btnDelete"))}
+                    </button>
+                `;
+            }
+        }
+
+        function requestDeleteProject(projectId) {
+            pendingDeleteId = projectId;
+            renderModalDeleteButton(projectId);
+        }
+
+        function confirmDeleteProject(projectId) {
+            projects = projects.filter(p => p.id !== projectId);
+            saveProjects();
+            closeDossierModal();
+            renderProjects();
+            showToast(`${projectId} ${t("toastDeleted")}`);
+        }
+
+        function closeDossierModal() {
+            pendingDeleteId = null;
+            const modal = document.getElementById("dossierModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        /* ==================== PUBLISH PROJECT MODAL ==================== */
+        function suggestNextCode() {
+            const nextNum = projects.length + 1;
+            return `TF-${String(nextNum).padStart(3, "0")}`;
+        }
+
+        function openPublishModal() {
+            document.getElementById("publishForm").reset();
+            document.getElementById("formCode").value = suggestNextCode();
+            document.getElementById("formVersion").value = "v1.0.0";
+            const modal = document.getElementById("publishModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closePublishModal() {
+            const modal = document.getElementById("publishModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function handlePublishSubmit(e) {
+            e.preventDefault();
+            const code = document.getElementById("formCode").value.trim().toUpperCase() || suggestNextCode();
+            const title = document.getElementById("formTitle").value.trim();
+            const version = document.getElementById("formVersion").value.trim() || "v1.0.0";
+            const category = document.getElementById("formCategory").value;
+            const objectClass = document.getElementById("formClass").value;
+            const tech = document.getElementById("formTech").value.split(",").map(s => s.trim()).filter(Boolean);
+            const description = document.getElementById("formDesc").value.trim();
+            const url = document.getElementById("formUrl").value.trim();
+            const notes = document.getElementById("formNotes").value.trim();
+
+            const newProject = {
+                id: code,
+                objectClass,
+                category,
+                version,
+                tech: tech.length ? tech : ["General"],
+                title,
+                description,
+                url,
+                notes
+            };
+
+            projects.unshift(newProject);
+            saveProjects();
+            closePublishModal();
+            filterByCategory("All");
+            showToast(`${newProject.id} ${t("toastPublished")}`);
+        }
+
+        /* ==================== HELPERS ==================== */
+        function escapeHtml(str) {
+            if (!str) return "";
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            toast.textContent = msg;
+            toast.classList.remove("translate-y-20", "opacity-0");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add("translate-y-20", "opacity-0");
+            }, 3000);
+        }
+
+        window.addEventListener("click", (e) => {
+            if (e.target === document.getElementById("dossierModal")) closeDossierModal();
+            if (e.target === document.getElementById("publishModal")) closePublishModal();
+        });
+
+        /* ==================== INITIALIZE ==================== */
+        window.onload = function () {
+            loadProjects();
+            let savedLang = "en";
+            try {
+                savedLang = localStorage.getItem(STORAGE_LANG) || "en";
+            } catch (e) {}
+
+            setLanguage(savedLang);
+            filterByClass("All");
+            filterByCategory("All");
+        };
+    </script>
+</body>
+</html>
