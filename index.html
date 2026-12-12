@@ -28,6 +28,10 @@
             if (savedTheme === "dark") document.documentElement.setAttribute("data-theme", "dark");
         } catch (e) {}
     </script>
+    <!-- Fonts: Inter (body) + JetBrains Mono (codes) — full Turkish (latin-ext) support -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
@@ -87,16 +91,24 @@
         body {
             background-color: var(--bg-page);
             color: var(--text-main);
-            font-family: Verdana, "Segoe UI", Arial, sans-serif;
-            font-size: 13px;
-            line-height: 1.55;
+            font-family: "Inter", "Segoe UI", Arial, sans-serif;
+            font-size: 15px;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
             margin: 0;
             padding: 0;
             overflow-x: hidden;
         }
 
         .mono-font {
-            font-family: "Courier New", Courier, monospace;
+            font-family: "JetBrains Mono", "Courier New", monospace;
+        }
+
+        /* Readability: keyboard focus visibility */
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
         }
 
         /* Deep Dark Purple SCP Grid Header Banner */
@@ -111,13 +123,14 @@
         }
 
         .scp-title {
-            font-family: Georgia, "Times New Roman", serif;
+            font-family: "Inter", "Segoe UI", Arial, sans-serif;
+            font-weight: 800;
             text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.85);
-            letter-spacing: 1px;
+            letter-spacing: 0.5px;
         }
 
         .scp-subtitle {
-            font-family: "Courier New", Courier, monospace;
+            font-family: "JetBrains Mono", "Courier New", monospace;
             text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.85);
             letter-spacing: 1.2px;
         }
@@ -131,7 +144,7 @@
 
         .scp-nav-btn {
             color: #f3e8ff;
-            font-size: 12px;
+            font-size: 13px;
             font-weight: bold;
             transition: background-color 0.15s ease, color 0.15s ease;
         }
@@ -154,7 +167,7 @@
         .scp-side-heading {
             color: var(--text-heading);
             border-bottom: 1px solid var(--border-side);
-            font-size: 11px;
+            font-size: 12px;
             font-weight: bold;
             text-transform: uppercase;
             letter-spacing: 0.6px;
@@ -171,7 +184,8 @@
         }
 
         .scp-doc-title {
-            font-family: Georgia, "Times New Roman", serif;
+            font-family: "Inter", "Segoe UI", Arial, sans-serif;
+            font-weight: 700;
             color: var(--text-heading);
             border-bottom: 1px solid var(--border-main);
         }
@@ -202,9 +216,12 @@
             text-decoration: underline;
         }
 
+        #searchInput { font-size: 13px; }
+
         .scp-input {
             background-color: var(--bg-paper);
             color: var(--text-main);
+            font-size: 14px;
             border: 1px solid var(--border-main);
         }
 
@@ -223,7 +240,7 @@
             cursor: pointer;
             user-select: none;
             transition: background-color 0.2s ease, color 0.2s ease;
-            font-family: "Courier New", Courier, monospace;
+            font-family: "JetBrains Mono", "Courier New", monospace;
             font-weight: bold;
             display: inline-block;
         }
