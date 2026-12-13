@@ -119,51 +119,5 @@
       "en": "In development. This entry is a placeholder record in the archive — no files can be accessed from here yet. Details will be published when the project is ready.",
       "tr": "Geliştirme aşamasında. Bu kayıt arşivde yer tutucudur — buradan henüz hiçbir dosyaya ulaşılamaz. Proje hazır olduğunda detaylar yayınlanacaktır."
     }
-  },
-  {
-    "id": "TF-006",
-    "status": "development",
-    "category": "Games",
-    "version": "dev",
-    "tech": [
-      "Godot 4.7"
-    ],
-    "image": "assets/projects/ot-driving-cover.svg",
-    "title": {
-      "en": "OT Driving Prototype — Off-Road SUV Driving Feel",
-      "tr": "OT Driving Prototipi — Arazi SUV Sürüş Hissi"
-    },
-    "description": {
-      "en": "A Godot 4.7 off-road SUV driving-feel prototype with a measured physics lab and telemetry HUD. It is currently in development; its source files are not publicly accessible from this archive, so no repository or download link is provided.",
-      "tr": "Ölçülebilir fizik laboratuvarı ve telemetri HUD'ı içeren bir Godot 4.7 arazi SUV sürüş hissi prototipidir. Şu anda geliştirme aşamasındadır; kaynak dosyalarına bu arşivden ulaşılamaz, bu nedenle depo veya indirme bağlantısı sunulmaz."
-    },
-    "url": null,
-    "notes": {
-      "en": "In development. This entry is a placeholder record in the archive — no files can be accessed from here yet. Details will be published when the project is ready.",
-      "tr": "Geliştirme aşamasında. Bu kayıt arşivde yer tutucudur — buradan henüz hiçbir dosyaya ulaşılamaz. Proje hazır olduğunda detaylar yayınlanacaktır."
-    }
-  },
-  {
-    "id": "TF-007",
-    "status": "development",
-    "category": "Games",
-    "version": "dev",
-    "tech": [
-      "Godot 4.7"
-    ],
-    "image": "assets/projects/ot-prototype-cover.svg",
-    "title": {
-      "en": "OT Prototype — Off-Road Vehicle Prototype Roadmap",
-      "tr": "OT Prototipi — Arazi Aracı Prototip Yol Haritası"
-    },
-    "description": {
-      "en": "The development roadmap for a Godot off-road vehicle prototype. It is currently in development; no project files or repository links are accessible from this archive entry.",
-      "tr": "Godot tabanlı bir arazi aracı prototipinin geliştirme yol haritasıdır. Şu anda geliştirme aşamasındadır; bu arşiv kaydından proje dosyalarına veya depo bağlantılarına ulaşılamaz."
-    },
-    "url": null,
-    "notes": {
-      "en": "In development. This entry is a placeholder record in the archive — no files can be accessed from here yet. Details will be published when the project is ready.",
-      "tr": "Geliştirme aşamasında. Bu kayıt arşivde yer tutucudur — buradan henüz hiçbir dosyaya ulaşılamaz. Proje hazır olduğunda detaylar yayınlanacaktır."
-    }
   }
 ]
