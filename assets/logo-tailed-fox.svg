@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -52 248 248" role="img" aria-label="Tailless Fox — nine-tailed fox emblem">
+  <defs>
+    <linearGradient id="logoGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#8f8f8f"/>
+    </linearGradient>
+    <linearGradient id="logoFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#b4b4b4"/>
+    </linearGradient>
+    <linearGradient id="logoTail" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9a9a9a"/>
+      <stop offset="1" stop-color="#4a4a4a"/>
+    </linearGradient>
+  </defs>
+  <circle cx="100" cy="72" r="118" fill="#0a0a0a"/>
+  <circle cx="100" cy="72" r="118" fill="none" stroke="#333333" stroke-width="2"/>
+  <g fill="url(#logoTail)" opacity="0.55">
+    <path d="M66 126 C 38 124, 8 112, -18 96 C 6 124, 36 140, 72 136 Z"/>
+    <path d="M58 104 C 34 94, 10 78, -6 58 C 18 78, 40 96, 66 104 Z"/>
+    <path d="M64 86 C 44 66, 26 42, 14 18 C 36 42, 54 66, 72 84 Z"/>
+    <path d="M78 110 C 66 78, 60 44, 56 2 C 72 38, 82 72, 88 104 Z"/>
+    <path d="M100 134 C 86 98, 84 48, 100 8 C 116 48, 114 98, 100 134 Z"/>
+    <path d="M122 110 C 134 78, 140 44, 144 2 C 128 38, 118 72, 112 104 Z"/>
+    <path d="M136 86 C 156 66, 174 42, 186 18 C 164 42, 146 66, 128 84 Z"/>
+    <path d="M142 104 C 166 94, 190 78, 206 58 C 182 78, 160 96, 134 104 Z"/>
+    <path d="M134 126 C 162 124, 192 112, 218 96 C 194 124, 164 140, 128 136 Z"/>
+  </g>
+  <path fill="url(#logoFill)" d="M42 14 L74 42 L100 50 L126 42 L158 14 L150 74 L160 92 L146 104 L100 150 L54 104 L40 92 L50 74 Z"/>
+  <path fill="none" stroke="#8f8f8f" stroke-width="2.5" stroke-linecap="round" d="M58 30 L78 52"/>
+  <path fill="none" stroke="#8f8f8f" stroke-width="2.5" stroke-linecap="round" d="M142 30 L122 52"/>
+  <path fill="#050505" d="M68 100 Q82 90 97 100 Q82 109 68 100 Z"/>
+  <path fill="#050505" d="M103 100 Q118 90 132 100 Q118 109 103 100 Z"/>
+  <polygon fill="#050505" points="93,126 107,126 100,138"/>
+</svg>
