@@ -1,5 +1,5 @@
 /* TAILLESS FOX Archive — service worker (offline cache for the app shell) */
-const CACHE = "tailless-fox-v11";
+const CACHE = "tailless-fox-v14";
 const CORE = [
   "./",
   "index.html",
@@ -9,7 +9,6 @@ const CORE = [
   "assets/favicon.svg",
   "projects.json",
   "profile.webp",
-  "profile.png",
   "assets/projects/ikinci-his-cover.svg",
   "assets/projects/pano-cover.svg",
   "privacy.html"

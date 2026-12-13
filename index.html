@@ -213,6 +213,16 @@
                     </p>
                 </div>
 
+                <!-- Latest Updates -->
+                <div class="scp-notice p-3.5 rounded mb-4 text-xs">
+                    <div class="mono-font font-bold mb-1.5" style="color: var(--text-heading);" data-i18n="newsTitle">LATEST UPDATES</div>
+                    <ul class="list-disc ps-4 space-y-1" style="color: var(--text-muted);">
+                        <li data-i18n="news1">Accessibility: modal focus trap, labelled search, live result count and reduced-motion support.</li>
+                        <li data-i18n="news2">Security hardening: strict CSP, URL allowlist and pinned dependencies.</li>
+                        <li data-i18n="news3">Pano: AI meal analysis now works without an API key (text mode).</li>
+                    </ul>
+                </div>
+
                 <!-- Active Filter Summary -->
                 <div class="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs" style="color: var(--text-muted);">
                     <span id="activeFilterLabel" class="font-bold" style="color: var(--text-main);">Showing: All</span>
@@ -270,6 +280,8 @@
             </div>
         </div>
     </div>
+    <button id="scrollTopBtn" type="button" data-action="scroll-top" class="scroll-top-btn" aria-label="Back to top" title="Back to top">↑</button>
+
     <!-- ==================== TOAST NOTIFICATION ==================== -->
     <div id="toast" class="fixed bottom-5 right-5 text-white text-xs mono-font px-4 py-2.5 rounded border-l-4 shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50" style="background: #171717; border-color: #737373;"></div>
 

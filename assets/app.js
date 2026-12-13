@@ -32,6 +32,11 @@ const I18N = {
                 mainSubCode: "ARCHIVE INDEX: TF-MAIN // STATUS: ACTIVE",
                 noticeTitle: "NOTICE: TAILLESS FOX ARCHIVE ACCESS",
                 noticeBody: "This archive lists the projects developed by Rot. Click any item to open its full dossier. Blackened [REDACTED] blocks can be clicked or hovered to reveal hidden notes.",
+                newsTitle: "LATEST UPDATES",
+                news1: "Accessibility: modal focus trap, labelled search, live result count and reduced-motion support.",
+                news2: "Security hardening: strict CSP, URL allowlist and pinned dependencies.",
+                news3: "Pano: AI meal analysis now works without an API key (text mode).",
+                backToTop: "Back to top",
                 showingPrefix: "Showing:",
                 filesCount: "files",
                 openFile: "Open File »",
@@ -100,6 +105,11 @@ const I18N = {
                 mainSubCode: "ARŞİV DİZİNİ: TF-ANA // DURUM: AKTİF",
                 noticeTitle: "BİLGİ: KUYRUKSUZ TİLKİ ARŞİV ERİŞİMİ",
                 noticeBody: "Bu arşiv, Rot tarafından geliştirilen projeleri listeler. Detaylı dosyayı açmak için herhangi bir kayda tıklayın. Siyah [REDACTED] sansür çubuklarına tıklayarak veya üzerine gelerek gizli metni görebilirsiniz.",
+                newsTitle: "SON GÜNCELLEMELER",
+                news1: "Erişilebilirlik: modal odak hapsi, etiketli arama, canlı sonuç sayacı ve azaltılmış hareket desteği.",
+                news2: "Güvenlik sıkılaştırma: katı CSP, URL izin listesi ve sabitlenmiş bağımlılıklar.",
+                news3: "Pano: AI yemek analizi artık API anahtarı olmadan da çalışıyor (metin modu).",
+                backToTop: "Başa dön",
                 showingPrefix: "Gösterilen:",
                 filesCount: "kayıt",
                 openFile: "Dosyayı Aç »",
@@ -271,6 +281,8 @@ function setLanguage(lang) {
     document.getElementById("searchInput").setAttribute("aria-label", t("searchLabel"));
     const dossierCloseBtn = document.getElementById("dossierCloseBtn");
     if (dossierCloseBtn) dossierCloseBtn.setAttribute("aria-label", t("closeLabel"));
+    const scrollTopBtn = document.getElementById("scrollTopBtn");
+    if (scrollTopBtn) { scrollTopBtn.setAttribute("aria-label", t("backToTop")); scrollTopBtn.title = t("backToTop"); }
 
     const skip = document.getElementById("skipLink");
     if (skip) skip.textContent = t("skipLink");
@@ -381,7 +393,7 @@ function renderProjects() {
 
         return `
         <article class="scp-card rounded p-4">
-            ${safeImageSrc(p.image) ? `<img class="project-thumb mb-3" src="${escapeHtml(safeImageSrc(p.image))}" alt="${escapeHtml(titleText)}" loading="lazy" data-project="${escapeHtml(p.id)}">` : ""}
+            ${safeImageSrc(p.image) ? `<img class="project-thumb mb-3" src="${escapeHtml(safeImageSrc(p.image))}" alt="${escapeHtml(titleText)}" width="800" height="450" loading="lazy" data-project="${escapeHtml(p.id)}">` : ""}
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                 <div class="flex items-center gap-2 flex-wrap">
                     <span class="mono-font font-bold text-xs px-2 py-0.5 rounded border" style="background: var(--accent-light); color: var(--text-heading); border-color: var(--border-main);">
@@ -604,6 +616,10 @@ document.addEventListener("click", (e) => {
     else if (action === "home") resetFiltersAndHome();
     else if (action === "menu") toggleMobileSidebar();
     else if (action === "close-dossier") closeDossierModal();
+    else if (action === "scroll-top") {
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+    }
 });
 
 document.addEventListener("keydown", (e) => {
@@ -634,6 +650,13 @@ window.addEventListener("load", async () => {
 
     const searchInput = document.getElementById("searchInput");
     if (searchInput) searchInput.addEventListener("input", renderProjects);
+
+    const scrollTopBtn = document.getElementById("scrollTopBtn");
+    if (scrollTopBtn) {
+        const updateScrollTopBtn = () => scrollTopBtn.classList.toggle("visible", window.scrollY > 400);
+        window.addEventListener("scroll", updateScrollTopBtn, { passive: true });
+        updateScrollTopBtn();
+    }
 
     setLanguage(savedLang);
     filterByClass("All");
