@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <rect width="800" height="450" fill="#141414"/>
+  <g stroke="#2e2e2e" stroke-width="2">
+    <path d="M100 0V450M200 0V450M300 0V450M400 0V450M500 0V450M600 0V450M700 0V450"/>
+    <path d="M0 90H800M0 180H800M0 270H800M0 360H800"/>
+  </g>
+  <path d="M120 360 C 260 300, 330 330, 430 250 C 520 178, 580 190, 680 110" fill="none" stroke="#e5e5e5" stroke-width="6" stroke-dasharray="22 14" stroke-linecap="round"/>
+  <g fill="#e5e5e5">
+    <polygon points="120,348 136,360 120,372 104,360"/>
+    <polygon points="430,238 446,250 430,262 414,250"/>
+    <polygon points="680,98 696,110 680,122 664,110"/>
+  </g>
+  <circle cx="120" cy="360" r="8" fill="#141414" stroke="#e5e5e5" stroke-width="3"/>
+  <text x="48" y="408" font-family="monospace" font-size="24" letter-spacing="6" fill="#d4d4d4">TF-007 // OT PROTOTYPE</text>
+</svg>
