@@ -304,3 +304,15 @@
         }
         .scroll-top-btn.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
         .scroll-top-btn:hover { background: var(--bg-subtle); }
+
+        /* Terminal açılış ekranı (JS üretir; dekoratif) */
+        .boot-overlay {
+            position: fixed; inset: 0; z-index: 100;
+            background: var(--bg-page); color: var(--text-heading);
+            display: flex; align-items: center; justify-content: center;
+            transition: opacity .35s ease;
+        }
+        .boot-overlay.done { opacity: 0; pointer-events: none; }
+        .boot-text { font-family: "JetBrains Mono", monospace; font-size: 13px; letter-spacing: .18em; min-height: 3.4em; }
+        .boot-cursor { display: inline-block; width: 8px; height: 1em; background: currentColor; margin-left: 4px; vertical-align: -2px; animation: bootBlink .7s steps(1) infinite; }
+        @keyframes bootBlink { 50% { opacity: 0; } }

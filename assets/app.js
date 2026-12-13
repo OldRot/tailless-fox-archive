@@ -72,7 +72,8 @@ const I18N = {
                 btnSubmit: "Publish to Archive",
                 toastPublished: "archived successfully.",
                 toastDeleted: "removed from archive.",
-                toastReset: "Archive restored to default projects."
+                toastReset: "Archive restored to default projects.",
+                secretFound: "⚠ Secret file found: TF-000"
             },
             tr: {
                 siteTitle: "KUYRUKSUZ TİLKİ",
@@ -145,7 +146,8 @@ const I18N = {
                 btnSubmit: "Arşive Yayınla",
                 toastPublished: "başarıyla arşivlendi.",
                 toastDeleted: "arşivden silindi.",
-                toastReset: "Arşiv varsayılan projelere sıfırlandı."
+                toastReset: "Arşiv varsayılan projelere sıfırlandı.",
+                secretFound: "⚠ Gizli dosya bulundu: TF-000"
             }
         };
 
@@ -476,9 +478,42 @@ function toggleMobileSidebar() {
     document.getElementById("sidebar").classList.toggle("hidden");
 }
 
+/* Gizli dosya (yalnızca Konami koduyla açılır; listede görünmez) */
+const SECRET_PROJECT = {
+    id: "TF-000",
+    image: "assets/favicon.svg",
+    status: "classified",
+    category: "Games",
+    version: "v0.0",
+    tech: ["Konami Code", "Curiosity"],
+    title: { en: "Subject TF-000 — The Tail That Wasn't", tr: "Nesne TF-000 — Olmayan Kuyruk" },
+    description: {
+        en: "You found the file that is not in the archive. TF-000 documents the one thing this archive never had: a tail. Generations of researchers searched every shelf, drawer and [REDACTED: fox den] for it. It was never lost — there simply never was one. The fox remains tailless, unbothered, and entirely unbothered by your curiosity.",
+        tr: "Arşivde olmayan dosyayı buldun. TF-000, bu arşivin hiç sahip olmadığı tek şeyi belgeliyor: bir kuyruk. Nesillerdir araştırmacılar her rafı, çekmeceyi ve [REDACTED: tilki ini]ni aradı. Hiç kaybolmadı — sadece hiç olmadı. Tilki kuyruksuz, rahat ve merakın karşısında tamamen kayıtsız olmaya devam ediyor."
+    },
+    notes: {
+        en: "Konami accomplished. There is no TF-000. There never was. The fox saw you coming.",
+        tr: "Konami tamamlandı. TF-000 diye bir şey yok. Hiç olmadı. Tilki yaklaştığını gördü."
+    },
+    url: null,
+};
+function findProject(projectId) {
+    return projects.find(item => item.id === projectId) || (projectId === SECRET_PROJECT.id ? SECRET_PROJECT : null);
+}
+
+let toastTimer = null;
+function showToast(message) {
+    const toast = document.getElementById("toast");
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.remove("translate-y-20", "opacity-0");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.add("translate-y-20", "opacity-0"), 2800);
+}
+
 /* ==================== PROJECT FILE MODAL ==================== */
 function openDossierModal(projectId, pushHash = true) {
-    const p = projects.find(item => item.id === projectId);
+    const p = findProject(projectId);
     if (!p) return;
 
     currentModalProject = p;
@@ -584,7 +619,7 @@ function closeDossierModal(pushHash = true) {
 
 function openProjectFromHash() {
     const match = location.hash.match(/^#\/(.+)$/);
-    if (match && projects.some(p => p.id === match[1])) {
+    if (match && findProject(match[1])) {
         openDossierModal(match[1], false);
     } else if (match) {
         closeDossierModal(false);
@@ -622,7 +657,18 @@ document.addEventListener("click", (e) => {
     }
 });
 
+const KONAMI_SEQUENCE = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
+let konamiBuffer = [];
+
 document.addEventListener("keydown", (e) => {
+    const konamiKey = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    konamiBuffer.push(konamiKey);
+    if (konamiBuffer.length > KONAMI_SEQUENCE.length) konamiBuffer = konamiBuffer.slice(-KONAMI_SEQUENCE.length);
+    if (konamiBuffer.join(",") === KONAMI_SEQUENCE.join(",")) {
+        konamiBuffer = [];
+        openDossierModal(SECRET_PROJECT.id);
+        showToast(t("secretFound"));
+    }
     if (e.key === "Tab") trapModalTab(e);
     if (e.key === "Escape") closeDossierModal();
     if (e.key === "Enter" && e.target.classList && e.target.classList.contains("redacted")) {
@@ -631,6 +677,57 @@ document.addEventListener("keydown", (e) => {
 });
 
 window.addEventListener("hashchange", openProjectFromHash);
+
+/* Terminal açılışı: kısa "ACCESS GRANTED" daktilo animasyonu (oturumda bir kez,
+   azaltılmış hareket tercihinde hiç gösterilmez, tamamen dekoratiftir). */
+function startTerminalBoot() {
+    try {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        if (sessionStorage.getItem("tfBootSeen")) return;
+        sessionStorage.setItem("tfBootSeen", "1");
+    } catch (e) { /* depolama yoksa animasyonu yine de göster */ }
+
+    const overlay = document.createElement("div");
+    overlay.className = "boot-overlay";
+    overlay.setAttribute("aria-hidden", "true");
+    const text = document.createElement("div");
+    text.className = "boot-text";
+    const line1 = document.createElement("div");
+    const line2 = document.createElement("div");
+    const cursor = document.createElement("span");
+    cursor.className = "boot-cursor";
+    line1.appendChild(cursor);
+    text.append(line1, line2);
+    overlay.appendChild(text);
+    document.body.appendChild(overlay);
+
+    const finish = () => {
+        overlay.classList.add("done");
+        setTimeout(() => overlay.remove(), 400);
+    };
+    const safety = setTimeout(() => overlay.remove(), 4000);
+
+    const full1 = "TAILLESS FOX ARCHIVE v1.0";
+    const full2 = "ACCESS GRANTED";
+    let i = 0;
+    const type1 = setInterval(() => {
+        line1.textContent = full1.slice(0, ++i);
+        line1.appendChild(cursor);
+        if (i >= full1.length) {
+            clearInterval(type1);
+            let j = 0;
+            const type2 = setInterval(() => {
+                line2.textContent = full2.slice(0, ++j);
+                line2.appendChild(cursor);
+                if (j >= full2.length) {
+                    clearInterval(type2);
+                    setTimeout(() => { clearTimeout(safety); finish(); }, 450);
+                }
+            }, 28);
+        }
+    }, 18);
+}
+startTerminalBoot();
 
 /* ==================== INITIALIZE ==================== */
 window.addEventListener("load", async () => {
