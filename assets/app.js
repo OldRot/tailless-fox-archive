@@ -690,6 +690,9 @@ function startFoxEntry() {
 
     const overlay = document.createElement("div");
     overlay.className = "fox-entry play";
+    // Üç giriş varyantı: klasik üçgen gözler, badem/blink, mutlu yaylar+wink (ağırlıklı rastgele)
+    const roll = Math.random();
+    overlay.dataset.variant = roll < 0.5 ? "classic" : roll < 0.75 ? "almond" : "happy";
     overlay.setAttribute("aria-hidden", "true");
     overlay.innerHTML = `
         <svg class="fox-svg" viewBox="-30 -30 260 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -718,6 +721,8 @@ function startFoxEntry() {
             <path class="fox-outline" pathLength="100" d="M42 14 L74 42 L100 50 L126 42 L158 14 L150 74 L160 92 L146 104 L100 150 L54 104 L40 92 L50 74 Z"/>
             <path class="detail" pathLength="100" d="M58 30 L78 52"/>
             <path class="detail" pathLength="100" d="M142 30 L122 52"/>
+            <polygon class="triEye triL" points="70,94 92,99 76,108"/>
+            <polygon class="triEye triR" points="130,94 108,99 124,108"/>
             <path class="slit" pathLength="100" d="M70 101 L96 101"/>
             <path class="slit" pathLength="100" d="M104 101 L130 101"/>
             <path class="eyeMain eyeL" d="M68 100 Q82 90 97 100 Q82 109 68 100 Z"/>
