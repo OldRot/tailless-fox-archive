@@ -305,26 +305,36 @@
         .scroll-top-btn.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
         .scroll-top-btn:hover { background: var(--bg-subtle); }
 
-        /* SCP temalı giriş ekranı (JS üretir; dekoratif) */
-        .scp-entry {
+        /* 09 Tek Çizgi Tilki giriş animasyonu (JS üretir; dekoratif, tek seferlik) */
+        .fox-entry {
             position: fixed; inset: 0; z-index: 100;
             background: var(--bg-page); color: var(--text-heading);
-            display: flex; flex-direction: column; align-items: stretch; justify-content: space-between;
-            transition: opacity .4s ease;
+            display: flex; align-items: center; justify-content: center;
+            transition: opacity .35s ease;
         }
-        .scp-entry.done { opacity: 0; pointer-events: none; }
-        .scp-hazard { height: 14px; opacity: .85; background: repeating-linear-gradient(45deg, currentColor 0 14px, rgba(127, 127, 127, .35) 14px 28px); }
-        .scp-stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px; text-align: center; }
-        .scp-ring { width: 92px; height: 92px; animation: scpSpin 16s linear infinite; }
-        @keyframes scpSpin { to { transform: rotate(360deg); } }
-        .scp-title { font-family: "JetBrains Mono", monospace; font-size: clamp(18px, 4.5vw, 30px); font-weight: 700; letter-spacing: .22em; min-height: 1.4em; }
-        .scp-sub { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--text-muted); min-height: 1.2em; }
-        .scp-bar { width: min(320px, 70vw); height: 8px; border: 1px solid var(--border-main); background: var(--bg-subtle); }
-        .scp-bar-fill { height: 100%; width: 0; background: var(--text-heading); transition: width .95s linear; }
-        .scp-stamp {
-            font-family: "JetBrains Mono", monospace; font-weight: 700; letter-spacing: .35em; font-size: 14px;
-            border: 3px solid currentColor; padding: 8px 14px 8px 18px;
-            transform: rotate(-8deg) scale(2.2); opacity: 0;
-            transition: transform .18s cubic-bezier(.2, 1.6, .4, 1), opacity .12s ease;
+        .fox-entry.done { opacity: 0; pointer-events: none; }
+        .fox-entry .fox-svg { width: min(340px, 72vw); height: auto; filter: drop-shadow(0 18px 34px rgba(0,0,0,.45)); }
+        .fox-entry .fox-svg .fox-outline { fill: none; stroke: url(#foxGrad); stroke-width: 3; stroke-linejoin: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
+        .fox-entry .fox-svg .detail { fill: none; stroke: url(#foxGrad); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
+        .fox-entry .fox-svg .fillp { fill: url(#foxFill); opacity: 0; }
+        .fox-entry .fox-svg .eyeFade { fill: #050505; opacity: 0; transform-box: fill-box; transform-origin: center; }
+        .fox-entry .fox-svg .tailArc { fill: url(#foxGrad); stroke: none; opacity: 0; transform-box: view-box; }
+        .fox-entry .fox-svg .tails { filter: blur(1.3px); }
+        .fox-entry.play .fox-svg { animation: foxEntryBreathe 3.6s ease-in-out both; }
+        .fox-entry.play .fox-svg .fox-outline { animation: foxEntryDraw 3.6s ease-in-out both, foxEntryGlow 3.6s ease-in-out both; }
+        .fox-entry.play .fox-svg .detail { animation: foxEntryDraw 3.6s ease-in-out both; }
+        .fox-entry.play .fox-svg .fillp { animation: foxEntryFill 3.6s ease-in-out both; }
+        .fox-entry.play .fox-svg .eyeFade { animation: foxEntryFill 3.6s ease-in-out both, foxEntryBlink 3.6s ease-in-out both; }
+        .fox-entry.play .fox-svg .tailArc { animation: foxEntryTails 3.6s ease-in-out both; }
+        @keyframes foxEntryDraw { 0% { stroke-dashoffset: 100; } 42%,100% { stroke-dashoffset: 0; } }
+        @keyframes foxEntryFill { 0%,46% { opacity: 0; } 68%,100% { opacity: 1; } }
+        @keyframes foxEntryGlow { 0%,55% { filter: drop-shadow(0 0 0 rgba(255,255,255,0)); } 78%,100% { filter: drop-shadow(0 0 7px rgba(255,255,255,.55)); } }
+        @keyframes foxEntryBlink { 0%,80% { transform: scaleY(1); } 83% { transform: scaleY(.12); } 86%,100% { transform: scaleY(1); } }
+        @keyframes foxEntryBreathe { 0%,68% { transform: scale(1); } 82% { transform: scale(1.018); } 100% { transform: scale(1); } }
+        /* Kuyruklar sonda tamamen yok olur; ekranda artakalan kalmaz. */
+        @keyframes foxEntryTails {
+            0%,60% { opacity: 0; transform: rotate(0deg); }
+            74% { opacity: var(--op, .5); transform: rotate(var(--sw, 2deg)); }
+            84% { opacity: var(--op, .5); transform: rotate(calc(var(--sw, 2deg) * -1)); }
+            96%,100% { opacity: 0; transform: rotate(var(--sw, 2deg)); }
         }
-        .scp-stamp.show { transform: rotate(-8deg) scale(1); opacity: .92; }

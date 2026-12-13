@@ -678,72 +678,60 @@ document.addEventListener("keydown", (e) => {
 
 window.addEventListener("hashchange", openProjectFromHash);
 
-/* SCP temalı giriş: containment protokolü sekansı — şifre çözme başlığı,
-   ilerleme çubuğu ve DECLASSIFIED damgası (oturumda bir kez, dekoratif;
-   azaltılmış hareket tercihinde hiç gösterilmez). */
-function startScpEntry() {
+/* 09 Tek Çizgi Tilki girişi: kontur çizilir, dolgu+gözler belirir, kuyruklar
+   salınıp sonda tamamen yok olur; ekran temiz açılır (oturumda bir kez,
+   azaltılmış hareket tercihinde hiç gösterilmez, tamamen dekoratif). */
+function startFoxEntry() {
     try {
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        if (sessionStorage.getItem("tfScpSeen")) return;
-        sessionStorage.setItem("tfScpSeen", "1");
+        if (sessionStorage.getItem("tfFoxSeen")) return;
+        sessionStorage.setItem("tfFoxSeen", "1");
     } catch (e) { /* depolama yoksa animasyonu yine de göster */ }
 
     const overlay = document.createElement("div");
-    overlay.className = "scp-entry";
+    overlay.className = "fox-entry play";
     overlay.setAttribute("aria-hidden", "true");
     overlay.innerHTML = `
-        <div class="scp-hazard"></div>
-        <div class="scp-stage">
-            <svg class="scp-ring" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="16 9"/>
-                <circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 7"/>
-                <polygon points="50,16 43,29 57,29" fill="currentColor"/>
-                <text x="50" y="56" text-anchor="middle" font-size="13" font-family="JetBrains Mono, monospace" fill="currentColor">TF</text>
-            </svg>
-            <div class="scp-title"></div>
-            <div class="scp-sub"></div>
-            <div class="scp-bar"><div class="scp-bar-fill"></div></div>
-            <div class="scp-stamp">DECLASSIFIED</div>
-        </div>
-        <div class="scp-hazard"></div>`;
+        <svg class="fox-svg" viewBox="-30 -30 260 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+                <linearGradient id="foxGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#ffffff"/>
+                    <stop offset="1" stop-color="#8f8f8f"/>
+                </linearGradient>
+                <linearGradient id="foxFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#ffffff"/>
+                    <stop offset="1" stop-color="#b4b4b4"/>
+                </linearGradient>
+            </defs>
+            <g class="tails">
+                <path class="tailArc" style="--sw:-2.5deg; --op:.38; transform-origin:66px 126px" d="M66 126 C 38 124, 8 112, -18 96 C 6 124, 36 140, 72 136 Z"/>
+                <path class="tailArc" style="--sw:2deg; --op:.45; transform-origin:58px 104px" d="M58 104 C 34 94, 10 78, -6 58 C 18 78, 40 96, 66 104 Z"/>
+                <path class="tailArc" style="--sw:-2deg; --op:.5; transform-origin:64px 86px" d="M64 86 C 44 66, 26 42, 14 18 C 36 42, 54 66, 72 84 Z"/>
+                <path class="tailArc" style="--sw:2.5deg; --op:.54; transform-origin:78px 110px" d="M78 110 C 66 78, 60 44, 56 2 C 72 38, 82 72, 88 104 Z"/>
+                <path class="tailArc" style="--sw:-2deg; --op:.56; transform-origin:100px 132px" d="M100 134 C 86 98, 84 48, 100 8 C 116 48, 114 98, 100 134 Z"/>
+                <path class="tailArc" style="--sw:2deg; --op:.54; transform-origin:122px 110px" d="M122 110 C 134 78, 140 44, 144 2 C 128 38, 118 72, 112 104 Z"/>
+                <path class="tailArc" style="--sw:-2.5deg; --op:.5; transform-origin:136px 86px" d="M136 86 C 156 66, 174 42, 186 18 C 164 42, 146 66, 128 84 Z"/>
+                <path class="tailArc" style="--sw:2deg; --op:.45; transform-origin:142px 104px" d="M142 104 C 166 94, 190 78, 206 58 C 182 78, 160 96, 134 104 Z"/>
+                <path class="tailArc" style="--sw:-2deg; --op:.38; transform-origin:134px 126px" d="M134 126 C 162 124, 192 112, 218 96 C 194 124, 164 140, 128 136 Z"/>
+            </g>
+            <path class="fillp" d="M42 14 L74 42 L100 50 L126 42 L158 14 L150 74 L160 92 L146 104 L100 150 L54 104 L40 92 L50 74 Z"/>
+            <path class="fox-outline" pathLength="100" d="M42 14 L74 42 L100 50 L126 42 L158 14 L150 74 L160 92 L146 104 L100 150 L54 104 L40 92 L50 74 Z"/>
+            <path class="detail" pathLength="100" d="M58 30 L78 52"/>
+            <path class="detail" pathLength="100" d="M142 30 L122 52"/>
+            <polygon class="eyeFade" points="70,94 92,99 76,108"/>
+            <polygon class="eyeFade" points="130,94 108,99 124,108"/>
+            <polygon class="eyeFade" points="93,126 107,126 100,138"/>
+        </svg>`;
     document.body.appendChild(overlay);
 
-    const title = overlay.querySelector(".scp-title");
-    const sub = overlay.querySelector(".scp-sub");
-    const barFill = overlay.querySelector(".scp-bar-fill");
-    const stamp = overlay.querySelector(".scp-stamp");
     const safety = setTimeout(() => overlay.remove(), 6000);
-    const finish = (delay) => setTimeout(() => {
+    setTimeout(() => {
         clearTimeout(safety);
         overlay.classList.add("done");
-        setTimeout(() => overlay.remove(), 450);
-    }, delay);
-
-    const target = "SECURE. CONTAIN. PROTECT.";
-    const glyphs = "!<>-_/[]{}=+*^?#01";
-    const totalFrames = 36;
-    let frame = 0;
-    const decode = setInterval(() => {
-        frame += 1;
-        const resolved = Math.floor((frame / totalFrames) * target.length);
-        let out = target.slice(0, resolved);
-        for (let k = resolved; k < target.length; k++) {
-            out += target[k] === " " ? " " : glyphs[Math.floor(Math.random() * glyphs.length)];
-        }
-        title.textContent = out;
-        if (frame >= totalFrames) {
-            clearInterval(decode);
-            title.textContent = target;
-            sub.textContent = "CLEARANCE LEVEL 4 — GRANTED";
-            barFill.style.width = "100%";
-            setTimeout(() => {
-                stamp.classList.add("show");
-                finish(650);
-            }, 1000);
-        }
-    }, 28);
+        setTimeout(() => overlay.remove(), 400);
+    }, 3350);
 }
-startScpEntry();
+startFoxEntry();
 
 /* ==================== INITIALIZE ==================== */
 window.addEventListener("load", async () => {
