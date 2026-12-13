@@ -679,14 +679,10 @@ document.addEventListener("keydown", (e) => {
 window.addEventListener("hashchange", openProjectFromHash);
 
 /* 09 Tek Çizgi Tilki girişi: kontur çizilir, dolgu+gözler belirir, kuyruklar
-   salınıp sonda tamamen yok olur; ekran temiz açılır (oturumda bir kez,
-   azaltılmış hareket tercihinde hiç gösterilmez, tamamen dekoratif). */
+   salınıp sonda tamamen yok olur; ekran temiz açılır (her yüklemede rastgele
+   varyant seçilir; azaltılmış hareket tercihinde hiç gösterilmez, dekoratif). */
 function startFoxEntry() {
-    try {
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        if (sessionStorage.getItem("tfFoxSeen")) return;
-        sessionStorage.setItem("tfFoxSeen", "1");
-    } catch (e) { /* depolama yoksa animasyonu yine de göster */ }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const overlay = document.createElement("div");
     overlay.className = "fox-entry play";
