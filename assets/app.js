@@ -685,7 +685,7 @@ function startFoxEntry() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const overlay = document.createElement("div");
-    overlay.className = "fox-entry play";
+    overlay.className = "fox-entry";
     // Üç giriş varyantı: klasik üçgen gözler, badem/blink, mutlu yaylar+wink (ağırlıklı rastgele)
     const roll = Math.random();
     overlay.dataset.variant = roll < 0.5 ? "classic" : roll < 0.75 ? "almond" : "happy";
@@ -730,12 +730,17 @@ function startFoxEntry() {
         </svg>`;
     document.body.appendChild(overlay);
 
-    const safety = setTimeout(() => overlay.remove(), 6000);
-    setTimeout(() => {
-        clearTimeout(safety);
-        overlay.classList.add("done");
-        setTimeout(() => overlay.remove(), 400);
-    }, 3550);
+    // Animasyon ilk kareden itibaren başlasın diye çift rAF ile başlat;
+    // kapanış zamanlaması da bu başlangıçtan sayılır (yarıda kesilme olmasın).
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+        overlay.classList.add("play");
+        const safety = setTimeout(() => overlay.remove(), 7000);
+        setTimeout(() => {
+            clearTimeout(safety);
+            overlay.classList.add("done");
+            setTimeout(() => overlay.remove(), 400);
+        }, 4550);
+    }));
 }
 startFoxEntry();
 

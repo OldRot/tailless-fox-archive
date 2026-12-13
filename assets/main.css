@@ -324,20 +324,20 @@
         .fox-entry .fox-svg .noseFade { fill: #050505; opacity: 0; }
         .fox-entry .fox-svg .tailArc { fill: url(#foxGrad); stroke: none; opacity: 0; transform-box: view-box; }
         .fox-entry .fox-svg .tails { filter: blur(1.3px); }
-        .fox-entry.play .fox-svg { animation: foxEntryBreathe 3.6s ease-in-out both; }
-        .fox-entry.play .fox-svg .fox-outline { animation: foxEntryDraw 3.6s ease-in-out both, foxEntryGlow 3.6s ease-in-out both; }
-        .fox-entry.play .fox-svg .detail { animation: foxEntryDraw 3.6s ease-in-out both; }
-        .fox-entry.play .fox-svg .fillp { animation: foxEntryFill 3.6s ease-in-out both; }
-        .fox-entry.play[data-variant="almond"] .fox-svg .slit { animation: foxEntrySlit 3.6s ease-in-out both; }
-        .fox-entry.play[data-variant="almond"] .fox-svg .eyeL { animation: foxEntryEyeLAlmond 3.6s ease-in-out both; }
-        .fox-entry.play[data-variant="almond"] .fox-svg .eyeR { animation: foxEntryEyeRAlmond 3.6s ease-in-out both; }
-        .fox-entry.play[data-variant="happy"] .fox-svg .happyArc { animation: foxEntryHappy 3.6s ease-in-out both; }
-        .fox-entry.play[data-variant="happy"] .fox-svg .winkArc { animation: foxEntryWink 3.6s ease-in-out both; }
-        .fox-entry.play[data-variant="classic"] .fox-svg .triEye { animation: foxEntryFill 3.6s ease-in-out both, foxEntryBlink 3.6s ease-in-out both; }
-        .fox-entry.play[data-variant="happy"] .fox-svg .triL { animation: foxEntryTriL 3.6s ease-in-out both; }
-        .fox-entry.play[data-variant="happy"] .fox-svg .triR { animation: foxEntryTriR 3.6s ease-in-out both; }
-        .fox-entry.play .fox-svg .noseFade { animation: foxEntryFill 3.6s ease-in-out both; }
-        .fox-entry.play .fox-svg .tailArc { animation: foxEntryTails 3.6s ease-in-out both; }
+        .fox-entry.play .fox-svg { animation: foxEntryBreathe 4.6s ease-in-out both; }
+        .fox-entry.play .fox-svg .fox-outline { animation: foxEntryDraw 4.6s ease-in-out both, foxEntryGlow 4.6s ease-in-out both; }
+        .fox-entry.play .fox-svg .detail { animation: foxEntryDraw 4.6s ease-in-out both; }
+        .fox-entry.play .fox-svg .fillp { animation: foxEntryFill 4.6s ease-in-out both; }
+        .fox-entry.play[data-variant="almond"] .fox-svg .slit { animation: foxEntrySlit 4.6s ease-in-out both; }
+        .fox-entry.play[data-variant="almond"] .fox-svg .eyeL { animation: foxEntryEyeLAlmond 4.6s ease-in-out both; }
+        .fox-entry.play[data-variant="almond"] .fox-svg .eyeR { animation: foxEntryEyeRAlmond 4.6s ease-in-out both; }
+        .fox-entry.play[data-variant="happy"] .fox-svg .happyArc { animation: foxEntryHappy 4.6s ease-in-out both; }
+        .fox-entry.play[data-variant="happy"] .fox-svg .winkArc { animation: foxEntryWink 4.6s ease-in-out both; }
+        .fox-entry.play[data-variant="classic"] .fox-svg .triEye { animation: foxEntryFill 4.6s ease-in-out both, foxEntryBlink 4.6s ease-in-out both; }
+        .fox-entry.play[data-variant="happy"] .fox-svg .triL { animation: foxEntryTriL 4.6s ease-in-out both; }
+        .fox-entry.play[data-variant="happy"] .fox-svg .triR { animation: foxEntryTriR 4.6s ease-in-out both; }
+        .fox-entry.play .fox-svg .noseFade { animation: foxEntryFill 4.6s ease-in-out both; }
+        .fox-entry.play .fox-svg .tailArc { animation: foxEntryTails 4.6s ease-in-out both; }
         @keyframes foxEntryDraw { 0% { stroke-dashoffset: 100; } 42%,100% { stroke-dashoffset: 0; } }
         @keyframes foxEntryFill { 0%,46% { opacity: 0; } 68%,100% { opacity: 1; } }
         @keyframes foxEntryGlow { 0%,55% { filter: drop-shadow(0 0 0 rgba(255,255,255,0)); } 78%,100% { filter: drop-shadow(0 0 7px rgba(255,255,255,.55)); } }
