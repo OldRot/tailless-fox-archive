@@ -317,19 +317,47 @@
         .fox-entry .fox-svg .fox-outline { fill: none; stroke: url(#foxGrad); stroke-width: 3; stroke-linejoin: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
         .fox-entry .fox-svg .detail { fill: none; stroke: url(#foxGrad); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
         .fox-entry .fox-svg .fillp { fill: url(#foxFill); opacity: 0; }
-        .fox-entry .fox-svg .eyeFade { fill: #050505; opacity: 0; transform-box: fill-box; transform-origin: center; }
+        .fox-entry .fox-svg .slit { fill: none; stroke: var(--text-heading); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0; }
+        .fox-entry .fox-svg .eyeMain { fill: #050505; opacity: 0; transform-box: fill-box; transform-origin: center; }
+        .fox-entry .fox-svg .happyArc, .fox-entry .fox-svg .winkArc { fill: none; stroke: #050505; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0; }
+        .fox-entry .fox-svg .noseFade { fill: #050505; opacity: 0; }
         .fox-entry .fox-svg .tailArc { fill: url(#foxGrad); stroke: none; opacity: 0; transform-box: view-box; }
         .fox-entry .fox-svg .tails { filter: blur(1.3px); }
         .fox-entry.play .fox-svg { animation: foxEntryBreathe 3.6s ease-in-out both; }
         .fox-entry.play .fox-svg .fox-outline { animation: foxEntryDraw 3.6s ease-in-out both, foxEntryGlow 3.6s ease-in-out both; }
         .fox-entry.play .fox-svg .detail { animation: foxEntryDraw 3.6s ease-in-out both; }
         .fox-entry.play .fox-svg .fillp { animation: foxEntryFill 3.6s ease-in-out both; }
-        .fox-entry.play .fox-svg .eyeFade { animation: foxEntryFill 3.6s ease-in-out both, foxEntryBlink 3.6s ease-in-out both; }
+        .fox-entry.play .fox-svg .slit { animation: foxEntrySlit 3.6s ease-in-out both; }
+        .fox-entry.play .fox-svg .eyeL { animation: foxEntryEyeL 3.6s ease-in-out both; }
+        .fox-entry.play .fox-svg .eyeR { animation: foxEntryEyeR 3.6s ease-in-out both; }
+        .fox-entry.play .fox-svg .happyArc { animation: foxEntryHappy 3.6s ease-in-out both; }
+        .fox-entry.play .fox-svg .winkArc { animation: foxEntryWink 3.6s ease-in-out both; }
+        .fox-entry.play .fox-svg .noseFade { animation: foxEntryFill 3.6s ease-in-out both; }
         .fox-entry.play .fox-svg .tailArc { animation: foxEntryTails 3.6s ease-in-out both; }
         @keyframes foxEntryDraw { 0% { stroke-dashoffset: 100; } 42%,100% { stroke-dashoffset: 0; } }
         @keyframes foxEntryFill { 0%,46% { opacity: 0; } 68%,100% { opacity: 1; } }
         @keyframes foxEntryGlow { 0%,55% { filter: drop-shadow(0 0 0 rgba(255,255,255,0)); } 78%,100% { filter: drop-shadow(0 0 7px rgba(255,255,255,.55)); } }
-        @keyframes foxEntryBlink { 0%,80% { transform: scaleY(1); } 83% { transform: scaleY(.12); } 86%,100% { transform: scaleY(1); } }
+        @keyframes foxEntrySlit { 0%,24% { opacity: 0; stroke-dashoffset: 100; } 38% { opacity: .55; stroke-dashoffset: 0; } 52%,100% { opacity: 0; } }
+        @keyframes foxEntryEyeL {
+            0%,46% { opacity: 0; transform: rotate(29deg) scaleY(.3); }
+            58% { opacity: 1; transform: rotate(29deg) scaleY(1); }
+            68% { transform: rotate(18deg) scaleY(1); }
+            73% { transform: rotate(18deg) scaleY(.12); }
+            77% { transform: rotate(18deg) scaleY(1); }
+            81%,88% { opacity: 0; transform: rotate(18deg) scaleY(.4); }
+            92%,100% { opacity: 1; transform: rotate(18deg) scaleY(1); }
+        }
+        @keyframes foxEntryEyeR {
+            0%,46% { opacity: 0; transform: rotate(-29deg) scaleY(.3); }
+            58% { opacity: 1; transform: rotate(-29deg) scaleY(1); }
+            68% { transform: rotate(-18deg) scaleY(1); }
+            73% { transform: rotate(-18deg) scaleY(.12); }
+            77% { transform: rotate(-18deg) scaleY(1); }
+            81%,93% { opacity: 0; transform: rotate(-18deg) scaleY(.4); }
+            97%,100% { opacity: 1; transform: rotate(-18deg) scaleY(1); }
+        }
+        @keyframes foxEntryHappy { 0%,79% { opacity: 0; stroke-dashoffset: 100; } 84%,88% { opacity: 1; stroke-dashoffset: 0; } 92%,100% { opacity: 0; } }
+        @keyframes foxEntryWink { 0%,88% { opacity: 0; stroke-dashoffset: 100; } 93% { opacity: 1; stroke-dashoffset: 0; } 97% { opacity: 1; } 100% { opacity: 0; } }
         @keyframes foxEntryBreathe { 0%,68% { transform: scale(1); } 82% { transform: scale(1.018); } 100% { transform: scale(1); } }
         /* Kuyruklar sonda tamamen yok olur; ekranda artakalan kalmaz. */
         @keyframes foxEntryTails {

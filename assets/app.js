@@ -718,9 +718,14 @@ function startFoxEntry() {
             <path class="fox-outline" pathLength="100" d="M42 14 L74 42 L100 50 L126 42 L158 14 L150 74 L160 92 L146 104 L100 150 L54 104 L40 92 L50 74 Z"/>
             <path class="detail" pathLength="100" d="M58 30 L78 52"/>
             <path class="detail" pathLength="100" d="M142 30 L122 52"/>
-            <polygon class="eyeFade" points="70,94 92,99 76,108"/>
-            <polygon class="eyeFade" points="130,94 108,99 124,108"/>
-            <polygon class="eyeFade" points="93,126 107,126 100,138"/>
+            <path class="slit" pathLength="100" d="M70 101 L96 101"/>
+            <path class="slit" pathLength="100" d="M104 101 L130 101"/>
+            <path class="eyeMain eyeL" d="M68 100 Q82 90 97 100 Q82 109 68 100 Z"/>
+            <path class="eyeMain eyeR" d="M103 100 Q118 90 132 100 Q118 109 103 100 Z"/>
+            <path class="happyArc" pathLength="100" d="M70 104 Q82 90 95 104"/>
+            <path class="happyArc" pathLength="100" d="M105 104 Q118 90 131 104"/>
+            <path class="winkArc" pathLength="100" d="M105 104 Q118 90 131 104"/>
+            <polygon class="noseFade" points="93,126 107,126 100,138"/>
         </svg>`;
     document.body.appendChild(overlay);
 
@@ -729,7 +734,7 @@ function startFoxEntry() {
         clearTimeout(safety);
         overlay.classList.add("done");
         setTimeout(() => overlay.remove(), 400);
-    }, 3350);
+    }, 3550);
 }
 startFoxEntry();
 
