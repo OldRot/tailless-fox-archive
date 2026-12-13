@@ -324,7 +324,7 @@ async function loadProjects() {
 
 /* ==================== RENDERING & FILTERS ==================== */
 function getStatusBadge(status) {
-    return status === "live" ? "badge-live" : "badge-live";
+    return status === "live" ? "badge-live" : "badge-dev";
 }
 
 function statusLabel(status) {
@@ -360,22 +360,32 @@ function parseRedactedText(rawText) {
     });
 }
 
+/* Türkçe/aksan duyarsız arama: "ikinci", "İKİNCİ" ve "IKINCI" aynı sonucu verir. */
+function normalizeForSearch(value) {
+    return String(value ?? "")
+        .toLocaleLowerCase("tr")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/ı/g, "i");
+}
+
 function renderProjects() {
 
     const listEl = document.getElementById("projectList");
     const searchInput = document.getElementById("searchInput");
-    const searchVal = searchInput ? searchInput.value.trim().toLowerCase() : "";
+    const searchVal = normalizeForSearch(searchInput ? searchInput.value : "");
 
     const filtered = projects.filter(p => {
         const matchCat = activeCategory === "All" || p.category === activeCategory;
         const matchClass = activeClass === "All" || p.status === activeClass;
-        const titleStr = getLocalized(p.title).toLowerCase();
-        const descStr = getLocalized(p.description).toLowerCase();
+        const haystacks = [
+            p.id,
+            getLocalized(p.title), p.title?.en, p.title?.tr,
+            getLocalized(p.description), p.description?.en, p.description?.tr,
+            (p.tech || []).join(" "),
+        ];
         const matchSearch = !searchVal ||
-            p.id.toLowerCase().includes(searchVal) ||
-            titleStr.includes(searchVal) ||
-            descStr.includes(searchVal) ||
-            (p.tech || []).join(" ").toLowerCase().includes(searchVal);
+            haystacks.some(h => normalizeForSearch(h).includes(searchVal));
         return matchCat && matchClass && matchSearch;
     });
 
@@ -405,7 +415,7 @@ function renderProjects() {
                     <span class="mono-font font-bold text-xs px-2 py-0.5 rounded border" style="background: var(--accent-light); color: var(--text-heading); border-color: var(--border-main);">
                         ${escapeHtml(p.id)}
                     </span>
-                    <h3 data-project="${escapeHtml(p.id)}" class="font-bold text-sm sm:text-base cursor-pointer hover:underline" style="color: var(--text-heading);">
+                    <h3 data-project="${escapeHtml(p.id)}" tabindex="0" role="button" class="font-bold text-sm sm:text-base cursor-pointer hover:underline" style="color: var(--text-heading);">
                         ${escapeHtml(titleText)}
                     </h3>
                     <span class="mono-font text-[11px]" style="color: var(--text-muted);">${escapeHtml(p.version)}</span>
@@ -673,6 +683,10 @@ document.addEventListener("keydown", (e) => {
         openDossierModal(SECRET_PROJECT.id);
         showToast(t("secretFound"));
     }
+    if ((e.key === "Enter" || e.key === " ") && e.target.closest && e.target.closest('[data-project][tabindex="0"]')) {
+        e.preventDefault();
+        openDossierModal(e.target.closest('[data-project]').dataset.project);
+    }
     if (e.key === "Tab") trapModalTab(e);
     if (e.key === "Escape") closeDossierModal();
     if (e.key === "Enter" && e.target.classList && e.target.classList.contains("redacted")) {
@@ -734,6 +748,23 @@ function startFoxEntry() {
         </svg>`;
     document.body.appendChild(overlay);
 
+    // Tıklama/Esc ile giriş atlanabilir; kuyruklar zaten sonda yok oluyor.
+    let entryDone = false;
+    const finishEntry = () => {
+        if (entryDone) return;
+        entryDone = true;
+        overlay.classList.add("done");
+        setTimeout(() => overlay.remove(), 350);
+    };
+    overlay.addEventListener("pointerdown", finishEntry);
+    const skipEntryKey = (e) => {
+        if (e.key === "Escape") {
+            finishEntry();
+            document.removeEventListener("keydown", skipEntryKey, true);
+        }
+    };
+    document.addEventListener("keydown", skipEntryKey, true);
+
     // Animasyon ilk kareden itibaren başlasın diye çift rAF ile başlat;
     // kapanış zamanlaması da bu başlangıçtan sayılır (yarıda kesilme olmasın).
     requestAnimationFrame(() => requestAnimationFrame(() => {
@@ -741,8 +772,7 @@ function startFoxEntry() {
         const safety = setTimeout(() => overlay.remove(), 7000);
         setTimeout(() => {
             clearTimeout(safety);
-            overlay.classList.add("done");
-            setTimeout(() => overlay.remove(), 400);
+            finishEntry();
         }, 4550);
     }));
 }

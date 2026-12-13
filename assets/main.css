@@ -261,6 +261,11 @@
             color: #ffffff;
             border: 1px solid #171717;
         }
+        .badge-dev {
+            background-color: transparent;
+            color: var(--text-heading);
+            border: 1px solid var(--border-main);
+        }
     
 
         /* Skip link (accessibility) */
