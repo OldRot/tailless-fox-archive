@@ -1,5 +1,5 @@
 /* TAILLESS FOX Archive — service worker (offline cache for the app shell) */
-const CACHE = "tailless-fox-v24";
+const CACHE = "tailless-fox-v25";
 const CORE = [
   "./",
   "index.html",

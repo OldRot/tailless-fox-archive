@@ -704,9 +704,9 @@ function startFoxEntry() {
 
     const overlay = document.createElement("div");
     overlay.className = "fox-entry";
-    // Üç giriş varyantı: klasik üçgen gözler, badem/blink, mutlu yaylar+wink (ağırlıklı rastgele)
+    // İki giriş varyantı: klasik üçgen gözler (%66), badem/blink (%34)
     const roll = Math.random();
-    overlay.dataset.variant = roll < 0.5 ? "classic" : roll < 0.75 ? "almond" : "happy";
+    overlay.dataset.variant = roll < 0.66 ? "classic" : "almond";
     overlay.setAttribute("aria-hidden", "true");
     overlay.innerHTML = `
         <svg class="fox-svg" viewBox="-30 -30 260 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -741,9 +741,6 @@ function startFoxEntry() {
             <path class="slit" pathLength="100" d="M104 101 L130 101"/>
             <path class="eyeMain eyeL" d="M68 100 Q82 90 97 100 Q82 109 68 100 Z"/>
             <path class="eyeMain eyeR" d="M103 100 Q118 90 132 100 Q118 109 103 100 Z"/>
-            <path class="happyArc" pathLength="100" d="M70 104 Q82 90 95 104"/>
-            <path class="happyArc" pathLength="100" d="M105 104 Q118 90 131 104"/>
-            <path class="winkArc" pathLength="100" d="M105 104 Q118 90 131 104"/>
             <polygon class="noseFade" points="93,126 107,126 100,138"/>
         </svg>`;
     document.body.appendChild(overlay);

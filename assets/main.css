@@ -325,7 +325,6 @@
         .fox-entry .fox-svg .slit { fill: none; stroke: var(--text-heading); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0; }
         .fox-entry .fox-svg .eyeMain { fill: #050505; opacity: 0; transform-box: fill-box; transform-origin: center; }
         .fox-entry .fox-svg .triEye { fill: #050505; opacity: 0; transform-box: fill-box; transform-origin: center; }
-        .fox-entry .fox-svg .happyArc, .fox-entry .fox-svg .winkArc { fill: none; stroke: #050505; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0; }
         .fox-entry .fox-svg .noseFade { fill: #050505; opacity: 0; }
         .fox-entry .fox-svg .tailArc { fill: url(#foxGrad); stroke: none; opacity: 0; transform-box: view-box; }
         .fox-entry .fox-svg .tails { filter: blur(1.3px); }
@@ -336,35 +335,13 @@
         .fox-entry.play[data-variant="almond"] .fox-svg .slit { animation: foxEntrySlit 4.6s ease-in-out both; }
         .fox-entry.play[data-variant="almond"] .fox-svg .eyeL { animation: foxEntryEyeLAlmond 4.6s ease-in-out both; }
         .fox-entry.play[data-variant="almond"] .fox-svg .eyeR { animation: foxEntryEyeRAlmond 4.6s ease-in-out both; }
-        .fox-entry.play[data-variant="happy"] .fox-svg .happyArc { animation: foxEntryHappy 4.6s ease-in-out both; }
-        .fox-entry.play[data-variant="happy"] .fox-svg .winkArc { animation: foxEntryWink 4.6s ease-in-out both; }
         .fox-entry.play[data-variant="classic"] .fox-svg .triEye { animation: foxEntryFill 4.6s ease-in-out both, foxEntryBlink 4.6s ease-in-out both; }
-        .fox-entry.play[data-variant="happy"] .fox-svg .triL { animation: foxEntryTriL 4.6s ease-in-out both; }
-        .fox-entry.play[data-variant="happy"] .fox-svg .triR { animation: foxEntryTriR 4.6s ease-in-out both; }
         .fox-entry.play .fox-svg .noseFade { animation: foxEntryFill 4.6s ease-in-out both; }
         .fox-entry.play .fox-svg .tailArc { animation: foxEntryTails 4.6s ease-in-out both; }
         @keyframes foxEntryDraw { 0% { stroke-dashoffset: 100; } 42%,100% { stroke-dashoffset: 0; } }
         @keyframes foxEntryFill { 0%,46% { opacity: 0; } 68%,100% { opacity: 1; } }
         @keyframes foxEntryGlow { 0%,55% { filter: drop-shadow(0 0 0 rgba(255,255,255,0)); } 78%,100% { filter: drop-shadow(0 0 7px rgba(255,255,255,.55)); } }
         @keyframes foxEntrySlit { 0%,24% { opacity: 0; stroke-dashoffset: 100; } 38% { opacity: .55; stroke-dashoffset: 0; } 52%,100% { opacity: 0; } }
-        @keyframes foxEntryEyeL {
-            0%,46% { opacity: 0; transform: rotate(29deg) scaleY(.3); }
-            58% { opacity: 1; transform: rotate(29deg) scaleY(1); }
-            68% { transform: rotate(18deg) scaleY(1); }
-            73% { transform: rotate(18deg) scaleY(.12); }
-            77% { transform: rotate(18deg) scaleY(1); }
-            81%,88% { opacity: 0; transform: rotate(18deg) scaleY(.4); }
-            92%,100% { opacity: 1; transform: rotate(18deg) scaleY(1); }
-        }
-        @keyframes foxEntryEyeR {
-            0%,46% { opacity: 0; transform: rotate(-29deg) scaleY(.3); }
-            58% { opacity: 1; transform: rotate(-29deg) scaleY(1); }
-            68% { transform: rotate(-18deg) scaleY(1); }
-            73% { transform: rotate(-18deg) scaleY(.12); }
-            77% { transform: rotate(-18deg) scaleY(1); }
-            81%,93% { opacity: 0; transform: rotate(-18deg) scaleY(.4); }
-            97%,100% { opacity: 1; transform: rotate(-18deg) scaleY(1); }
-        }
         @keyframes foxEntryBlink { 0%,80% { transform: scaleY(1); } 83% { transform: scaleY(.12); } 86%,100% { transform: scaleY(1); } }
         @keyframes foxEntryEyeLAlmond {
             0%,46% { opacity: 0; transform: rotate(29deg) scaleY(.3); }
@@ -380,24 +357,6 @@
             73% { transform: rotate(-18deg) scaleY(.12); }
             77%,100% { opacity: 1; transform: rotate(-18deg) scaleY(1); }
         }
-        @keyframes foxEntryTriL {
-            0%,46% { opacity: 0; transform: scaleY(.4); }
-            68% { opacity: 1; transform: scaleY(1); }
-            73% { transform: scaleY(.12); }
-            77% { transform: scaleY(1); }
-            81%,88% { opacity: 0; transform: scaleY(.4); }
-            92%,100% { opacity: 1; transform: scaleY(1); }
-        }
-        @keyframes foxEntryTriR {
-            0%,46% { opacity: 0; transform: scaleY(.4); }
-            68% { opacity: 1; transform: scaleY(1); }
-            73% { transform: scaleY(.12); }
-            77% { transform: scaleY(1); }
-            81%,93% { opacity: 0; transform: scaleY(.4); }
-            97%,100% { opacity: 1; transform: scaleY(1); }
-        }
-        @keyframes foxEntryHappy { 0%,79% { opacity: 0; stroke-dashoffset: 100; } 84%,88% { opacity: 1; stroke-dashoffset: 0; } 92%,100% { opacity: 0; } }
-        @keyframes foxEntryWink { 0%,88% { opacity: 0; stroke-dashoffset: 100; } 93% { opacity: 1; stroke-dashoffset: 0; } 97% { opacity: 1; } 100% { opacity: 0; } }
         @keyframes foxEntryBreathe { 0%,68% { transform: scale(1); } 82% { transform: scale(1.018); } 100% { transform: scale(1); } }
         /* Kuyruklar sonda tamamen yok olur; ekranda artakalan kalmaz. */
         @keyframes foxEntryTails {
