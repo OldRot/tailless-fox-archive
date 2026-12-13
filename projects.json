@@ -119,5 +119,28 @@
       "en": "In development. This entry is a placeholder record in the archive — no files can be accessed from here yet. Details will be published when the project is ready.",
       "tr": "Geliştirme aşamasında. Bu kayıt arşivde yer tutucudur — buradan henüz hiçbir dosyaya ulaşılamaz. Proje hazır olduğunda detaylar yayınlanacaktır."
     }
+  },
+  {
+    "id": "TF-006",
+    "status": "development",
+    "category": "Games",
+    "version": "dev",
+    "tech": [
+      "Godot 4.7"
+    ],
+    "image": "assets/projects/ot-prototype-cover.svg",
+    "title": {
+      "en": "OnTheRoad — Off-Road Vehicle Prototype",
+      "tr": "OnTheRoad — Arazi Aracı Prototipi"
+    },
+    "description": {
+      "en": "OnTheRoad is the development roadmap for a Godot off-road vehicle prototype. It is currently in development; no project files or repository links are accessible from this archive entry — only these details are published.",
+      "tr": "OnTheRoad, Godot tabanlı bir arazi aracı prototipinin geliştirme yol haritasıdır. Şu anda geliştirme aşamasındadır; bu arşiv kaydından proje dosyalarına veya depo bağlantılarına ulaşılamaz — burada yalnızca detaylar yayınlanır."
+    },
+    "url": null,
+    "notes": {
+      "en": "In development. This entry is a placeholder record in the archive — no files can be accessed from here yet. Details will be published when the project is ready.",
+      "tr": "Geliştirme aşamasında. Bu kayıt arşivde yer tutucudur — buradan henüz hiçbir dosyaya ulaşılamaz. Proje hazır olduğunda detaylar yayınlanacaktır."
+    }
   }
 ]
