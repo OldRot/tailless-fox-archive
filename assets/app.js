@@ -211,6 +211,19 @@ function escapeHtml(value) {
         .replace(/'/g, "&#039;");
 }
 
+/* URL allowlist: only absolute https:// links are rendered as clickable hrefs;
+   images may additionally be same-origin relative paths under assets/. */
+function safeHttpUrl(value) {
+    const url = String(value ?? "").trim();
+    return /^https:\/\/[^\s"'<>]+$/i.test(url) ? url : null;
+}
+function safeImageSrc(value) {
+    const url = String(value ?? "").trim();
+    if (/^https:\/\/[^\s"'<>]+$/i.test(url)) return url;
+    if (/^(assets|profile\.(webp|png))[^\s"'<>]*$/i.test(url) && !url.includes("..")) return url;
+    return null;
+}
+
 /* ==================== THEME (LIGHT / DARK) ==================== */
 function isDarkTheme() {
     return document.documentElement.getAttribute("data-theme") === "dark";
@@ -361,7 +374,7 @@ function renderProjects() {
 
         return `
         <article class="scp-card rounded p-4">
-            ${p.image ? `<img class="project-thumb mb-3" src="${escapeHtml(p.image)}" alt="${escapeHtml(titleText)}" loading="lazy" data-project="${escapeHtml(p.id)}">` : ""}
+            ${safeImageSrc(p.image) ? `<img class="project-thumb mb-3" src="${escapeHtml(safeImageSrc(p.image))}" alt="${escapeHtml(titleText)}" loading="lazy" data-project="${escapeHtml(p.id)}">` : ""}
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                 <div class="flex items-center gap-2 flex-wrap">
                     <span class="mono-font font-bold text-xs px-2 py-0.5 rounded border" style="background: var(--accent-light); color: var(--text-heading); border-color: var(--border-main);">
@@ -462,7 +475,8 @@ function openDossierModal(projectId, pushHash = true) {
 
     const modalImg = document.getElementById("modalImage");
     if (modalImg) {
-        if (p.image) { modalImg.src = p.image; modalImg.alt = getLocalized(p.title); modalImg.hidden = false; }
+        const safeImg = safeImageSrc(p.image);
+        if (safeImg) { modalImg.src = safeImg; modalImg.alt = getLocalized(p.title); modalImg.hidden = false; }
         else modalImg.hidden = true;
     }
 
@@ -491,8 +505,8 @@ function openDossierModal(projectId, pushHash = true) {
 
         <div>
             <h4 class="font-bold border-b pb-1 mb-2" style="color: var(--text-heading); border-color: var(--border-main);">${escapeHtml(t("dossierLink"))}</h4>
-            ${p.url
-                ? `<a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" class="inline-block px-3.5 py-1.5 text-white font-bold rounded text-xs" style="background: var(--accent);">${escapeHtml(t("dossierLinkBtn"))}</a>`
+            ${safeHttpUrl(p.url)
+                ? `<a href="${escapeHtml(safeHttpUrl(p.url))}" target="_blank" rel="noopener noreferrer" class="inline-block px-3.5 py-1.5 text-white font-bold rounded text-xs" style="background: var(--accent);">${escapeHtml(t("dossierLinkBtn"))}</a>`
                 : `<span class="italic text-xs" style="color: var(--text-muted);">${escapeHtml(t("noLink"))}</span>`
             }
         </div>

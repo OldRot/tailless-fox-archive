@@ -49,5 +49,13 @@ npm run build:css
 - Languages: English (default) / Türkçe, switched in the top bar; the choice is stored locally.
 - Theme: light/dark toggle in the top bar; follows the operating system on first visit.
 - Privacy: no cookies, no tracking — see `privacy.html`.
-- Security headers (CSP, X-Frame-Options, etc.) are configured in the Render Dashboard
-  under the service's **Headers** settings; Render does not read Netlify-style `_headers` files.
+- Security headers (CSP, X-Frame-Options, etc.) are codified in `render.yaml`.
+  If this service is not connected as a Render Blueprint, paste the same headers into
+  the Render Dashboard under the service's **Headers** settings; Render does not read
+  Netlify-style `_headers` files. CSP notes: scripts/fonts/images are same-origin only
+  (fonts are self-hosted); `style-src-attr 'unsafe-inline'` remains because existing
+  markup uses inline `style=` attributes, while inline `<style>` elements are blocked.
+- Local development: use `python serve.py` (blocks dot-paths such as `.git/`/`.env`,
+  disables directory listing, sends the same security headers) instead of
+  `python -m http.server`.
+- Dependencies are pinned by `package-lock.json`; production builds use `npm ci`.
