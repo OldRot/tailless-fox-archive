@@ -1,108 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="İkinci His — Two-Person Compatibility Test">
-  <title>İkinci His — Two-Person Compatibility Test</title>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#2b0f16"/>
-      <stop offset="0.55" stop-color="#8f2d3d"/>
-      <stop offset="1" stop-color="#c25e6e"/>
-    </linearGradient>
-    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.55">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
-      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="screenL" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fff6ec"/>
-      <stop offset="1" stop-color="#f6d9d7"/>
-    </linearGradient>
-    <linearGradient id="screenR" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fdf1e7"/>
-      <stop offset="1" stop-color="#f3e2d3"/>
-    </linearGradient>
-    <path id="heart" d="M0 12 C -14 -6 -34 2 -34 16 C -34 30 -16 40 0 54 C 16 40 34 30 34 16 C 34 2 14 -6 0 12 Z"/>
-    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
-  </defs>
-
-  <rect width="1200" height="630" fill="url(#bg)"/>
-  <rect width="1200" height="630" fill="url(#glow)"/>
-
-  <!-- scattered stars -->
-  <g fill="#f4eee8">
-    <circle cx="90" cy="80" r="3" opacity="0.7"/><circle cx="210" cy="150" r="2" opacity="0.5"/>
-    <circle cx="1050" cy="70" r="3" opacity="0.7"/><circle cx="1120" cy="190" r="2" opacity="0.5"/>
-    <circle cx="60" cy="300" r="2.5" opacity="0.45"/><circle cx="1140" cy="330" r="2.5" opacity="0.45"/>
-    <circle cx="420" cy="60" r="2" opacity="0.55"/><circle cx="790" cy="55" r="2" opacity="0.55"/>
-    <circle cx="520" cy="580" r="2.5" opacity="0.4"/><circle cx="700" cy="595" r="2" opacity="0.4"/>
-  </g>
-
-  <!-- large soft heart outline -->
-  <use href="#heart" transform="translate(600 252) scale(5.4)" fill="none" stroke="#f4eee8" stroke-opacity="0.16" stroke-width="1.6"/>
-
-  <!-- connecting light path -->
-  <path d="M398 232 Q600 128 802 232" fill="none" stroke="#f4eee8" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 14" opacity="0.85">
-    <animate attributeName="stroke-dashoffset" from="0" to="-60" dur="3s" repeatCount="indefinite"/>
-  </path>
-
-  <!-- floating hearts along the path -->
-  <g fill="#f6d9d7">
-    <use href="#heart" transform="translate(500 168) scale(0.55)">
-      <animateTransform attributeName="transform" type="translate" values="0 0; 0 -14; 0 0" dur="3.2s" repeatCount="indefinite" additive="sum"/>
-    </use>
-    <use href="#heart" transform="translate(600 140) scale(0.75)" fill="#ffffff">
-      <animateTransform attributeName="transform" type="translate" values="0 0; 0 -16; 0 0" dur="3.8s" repeatCount="indefinite" additive="sum"/>
-    </use>
-    <use href="#heart" transform="translate(700 168) scale(0.55)">
-      <animateTransform attributeName="transform" type="translate" values="0 0; 0 -12; 0 0" dur="3.5s" repeatCount="indefinite" additive="sum"/>
-    </use>
-  </g>
-
-  <!-- left phone -->
-  <g transform="translate(302 318) rotate(-8)">
-    <rect x="-98" y="-192" width="196" height="384" rx="30" fill="#1d1114" stroke="#f4eee8" stroke-width="3"/>
-    <rect x="-82" y="-168" width="164" height="336" rx="20" fill="url(#screenL)"/>
-    <circle cx="0" cy="-148" r="5" fill="#1d1114" opacity="0.7"/>
-    <use href="#heart" transform="translate(0 -58) scale(1.5)" fill="#8f2d3d"/>
-    <rect x="-52" y="52" width="104" height="10" rx="5" fill="#8f2d3d" opacity="0.55"/>
-    <rect x="-38" y="76" width="76" height="9" rx="4.5" fill="#302823" opacity="0.35"/>
-    <rect x="-46" y="98" width="92" height="9" rx="4.5" fill="#302823" opacity="0.22"/>
-    <rect x="-52" y="132" width="104" height="26" rx="13" fill="#8f2d3d" opacity="0.85"/>
-  </g>
-
-  <!-- right phone -->
-  <g transform="translate(898 318) rotate(8)">
-    <rect x="-98" y="-192" width="196" height="384" rx="30" fill="#1d1114" stroke="#f4eee8" stroke-width="3"/>
-    <rect x="-82" y="-168" width="164" height="336" rx="20" fill="url(#screenR)"/>
-    <circle cx="0" cy="-148" r="5" fill="#1d1114" opacity="0.7"/>
-    <g transform="translate(0 -40)">
-      <rect x="-56" y="-34" width="112" height="76" rx="8" fill="#fffaf5" stroke="#e8d8c5" stroke-width="2"/>
-      <polygon points="-56,-34 56,-34 0,16" fill="#f3eadc" stroke="#e8d8c5" stroke-width="2"/>
-      <circle cx="0" cy="14" r="15" fill="#8f2d3d"/>
-      <use href="#heart" transform="translate(0 4) scale(0.42)" fill="#fffaf5"/>
-    </g>
-    <rect x="-52" y="52" width="104" height="10" rx="5" fill="#8f2d3d" opacity="0.55"/>
-    <rect x="-38" y="76" width="76" height="9" rx="4.5" fill="#302823" opacity="0.35"/>
-    <rect x="-46" y="98" width="92" height="9" rx="4.5" fill="#302823" opacity="0.22"/>
-    <rect x="-52" y="132" width="104" height="26" rx="13" fill="#59644f" opacity="0.85"/>
-  </g>
-
-  <!-- center heart -->
-  <use href="#heart" transform="translate(600 270) scale(1.35)" fill="#ffffff" opacity="0.95">
-    <animateTransform attributeName="transform" type="translate" values="0 0; 0 -12; 0 0" dur="3.6s" repeatCount="indefinite" additive="sum"/>
-  </use>
-
-  <!-- envelope -->
-  <g transform="translate(600 478) rotate(-2)">
-    <rect x="-155" y="-66" width="310" height="132" rx="10" fill="#fffaf5" stroke="#e8d8c5" stroke-width="2"/>
-    <polygon points="-155,-66 155,-66 0,28" fill="#f3eadc" stroke="#e8d8c5" stroke-width="2"/>
-    <circle cx="0" cy="24" r="27" fill="#8f2d3d"/>
-    <use href="#heart" transform="translate(0 10) scale(0.55)" fill="#fffaf5"/>
-  </g>
-
-  <!-- sparkles -->
-  <g stroke="#f4eee8" stroke-width="3" stroke-linecap="round" opacity="0.9">
-    <path d="M150 452 v22 M139 463 h22"/>
-    <path d="M1042 430 v22 M1031 441 h22"/>
-    <path d="M640 92 v18 M631 101 h18"/>
-  </g>
-
-  <rect width="1200" height="630" filter="url(#grain)" opacity="0.05"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="İkinci His V5 önerisi">
+        <defs>
+          <linearGradient id="ih5-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#401a2b"/><stop offset="1" stop-color="#5d2138"/></linearGradient>
+          <linearGradient id="ih5-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#24184a"/><stop offset=".62" stop-color="#7a2a4a"/><stop offset="1" stop-color="#cc6a72"/></linearGradient>
+          <radialGradient id="ih5-lamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffeec2"/><stop offset="1" stop-color="#ffb84d" stop-opacity="0"/></radialGradient>
+          <linearGradient id="ih5-heart" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb9c8"/><stop offset="1" stop-color="#e7546e"/></linearGradient>
+          <linearGradient id="ih5-table" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2430"/><stop offset="1" stop-color="#241016"/></linearGradient>
+          <filter id="ih5-gr"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+        </defs>
+        <rect width="800" height="450" fill="url(#ih5-wall)"/>
+        <rect x="150" y="34" width="500" height="300" rx="14" fill="url(#ih5-sky)"/>
+        <path d="M150 334 V252 l40-26 34 18 v-30 l44-14 36 26 v18 l42-22 38 20 v90Z" fill="#2b1220"/>
+        <path d="M470 334 V262 l36-20 40 16 34-24 40 20 v80Z" fill="#22101c"/>
+        <g fill="#ffd9a0"><circle cx="190" cy="280" r="4"/><circle cx="230" cy="302" r="3"/><circle cx="300" cy="286" r="3.4"/><circle cx="360" cy="304" r="3"/><circle cx="520" cy="290" r="3.4"/><circle cx="575" cy="308" r="3"/><circle cx="615" cy="284" r="3.4"/></g>
+        <g fill="#f6d9d7" opacity=".6"><circle cx="255" cy="110" r="7"/><circle cx="520" cy="95" r="9"/><circle cx="600" cy="140" r="6"/><circle cx="210" cy="160" r="5"/></g>
+        <path transform="translate(400 118) scale(1.7)" d="M0 20 C-22 -2 -13 -22 0 -10 C13 -22 22 -2 0 20Z" fill="#f6d9d7" opacity=".3"/>
+        <rect x="150" y="34" width="500" height="300" rx="14" fill="none" stroke="#180812" stroke-width="10"/>
+        <line x1="400" y1="34" x2="400" y2="334" stroke="#180812" stroke-width="8"/>
+        <line x1="150" y1="184" x2="650" y2="184" stroke="#180812" stroke-width="8"/>
+        <path d="M210 34 L360 334 h-70 L170 60Z" fill="#ffffff" opacity=".07"/>
+        <path d="M500 34 L620 220 600 220 480 50Z" fill="#ffffff" opacity=".05"/>
+        <path d="M150 34 q36 150 14 300 h-14Z" fill="#8f2d3d"/>
+        <path d="M650 34 q-36 150-14 300 h14Z" fill="#8f2d3d"/>
+        <g stroke="#6d1f34" stroke-width="3" opacity=".7"><path d="M162 60 q10 140 4 260"/><path d="M638 60 q-10 140-4 260"/></g>
+        <g><line x1="110" y1="0" x2="110" y2="86" stroke="#180812" stroke-width="4"/><circle cx="110" cy="106" r="58" fill="url(#ih5-lamp)"/><path d="M90 98 h40 l-8-22 h-24Z" fill="#180812"/><circle cx="110" cy="100" r="6" fill="#ffeec2"/></g>
+        <g><line x1="700" y1="0" x2="700" y2="70" stroke="#180812" stroke-width="4"/><circle cx="700" cy="90" r="48" fill="url(#ih5-lamp)"/><path d="M682 84 h36 l-7-20 h-22Z" fill="#180812"/><circle cx="700" cy="86" r="5" fill="#ffeec2"/></g>
+        <g fill="#5b8c4a"><path d="M700 30 q22 8 18 28 q-20-4-18-28Z"/><path d="M716 26 q20-4 26 12 q-18 6-26-12Z"/></g>
+        <path d="M180 360 h440 l26 22 H154Z" fill="url(#ih5-table)"/>
+        <rect x="388" y="382" width="24" height="68" fill="#180812"/>
+        <ellipse cx="400" cy="368" rx="86" ry="10" fill="#e7546e" opacity=".16"/>
+        <g transform="translate(400 350)">
+          <circle cx="0" cy="-2" r="56" fill="#e7546e" opacity=".2"/>
+          <rect x="-66" y="-36" width="132" height="72" rx="14" fill="#101010" transform="skewX(-8)"/>
+          <rect x="-54" y="-26" width="108" height="52" rx="9" fill="#571c31" transform="skewX(-8)"/>
+          <path d="M-44 -18 L8 22 L-30 26Z" fill="#ffffff" opacity=".14"/>
+          <path transform="translate(-2 -20) scale(2.3)" d="M0 20 C-22 -2 -13 -22 0 -10 C13 -22 22 -2 0 20Z" fill="url(#ih5-heart)"/>
+          <circle cx="0" cy="-4" r="40" fill="none" stroke="#ffb3c2" stroke-width="2.4" opacity=".65"/>
+        </g>
+        <g><ellipse cx="326" cy="366" rx="42" ry="6" fill="#000" opacity=".35"/><path d="M298 340 h54 v9 q0 17-27 17 t-27-17Z" fill="#f3eadc"/><ellipse cx="325" cy="341" rx="24" ry="4.5" fill="#7a4a2b"/><path d="M352 346 q17 4 0 15" fill="none" stroke="#f3eadc" stroke-width="4"/><path d="M290 368 h70" stroke="#d9c9b8" stroke-width="4" stroke-linecap="round"/><path d="M314 332 q7-13 0-24 M336 332 q7-13 0-24" stroke="#f6d9d7" stroke-width="3.4" fill="none" stroke-linecap="round" opacity=".8"/></g>
+        <g><ellipse cx="478" cy="366" rx="42" ry="6" fill="#000" opacity=".35"/><path d="M450 340 h54 v9 q0 17-27 17 t-27-17Z" fill="#f3eadc"/><ellipse cx="477" cy="341" rx="24" ry="4.5" fill="#7a4a2b"/><path d="M450 346 q-17 4 0 15" fill="none" stroke="#f3eadc" stroke-width="4"/><path d="M442 368 h70" stroke="#d9c9b8" stroke-width="4" stroke-linecap="round"/><path d="M466 332 q7-13 0-24 M488 332 q7-13 0-24" stroke="#f6d9d7" stroke-width="3.4" fill="none" stroke-linecap="round" opacity=".8"/></g>
+        <g><path d="M386 362 l6-20 h16 l6 20Z" fill="#6d8f5f"/><path d="M400 342 q0-16-10-24 M400 342 q14-12 22-10" stroke="#5b8c4a" stroke-width="3.4" fill="none"/><circle cx="388" cy="316" r="7" fill="#e7546e"/><circle cx="424" cy="330" r="6" fill="#f2a541"/></g>
+        <g fill="#10050b">
+          <circle cx="212" cy="334" r="44"/><circle cx="252" cy="306" r="16"/>
+          <rect x="200" y="360" width="24" height="36"/>
+          <path d="M118 450 q8-84 94-88 q84 4 92 88Z"/>
+          <circle cx="588" cy="334" r="44"/>
+          <rect x="576" y="360" width="24" height="36"/>
+          <path d="M496 450 q8-84 92-88 q84 4 92 88Z"/>
+        </g>
+        <path d="M178 312 a40 40 0 0 1 66-16" fill="none" stroke="#ff9db1" stroke-width="3.4" stroke-linecap="round" opacity=".85"/>
+        <path d="M554 312 a40 40 0 0 1 66-14" fill="none" stroke="#ff9db1" stroke-width="3.4" stroke-linecap="round" opacity=".85"/>
+        <path d="M150 372 q30-8 52-2 M598 372 q26-8 50-2" stroke="#ff9db1" stroke-width="3" fill="none" opacity=".4"/>
+        <rect width="800" height="450" filter="url(#ih5-gr)" opacity=".05"/>
+      </svg>
