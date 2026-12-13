@@ -29,7 +29,7 @@
   <path fill="url(#logoFill)" d="M42 14 L74 42 L100 50 L126 42 L158 14 L150 74 L160 92 L146 104 L100 150 L54 104 L40 92 L50 74 Z"/>
   <path fill="none" stroke="#8f8f8f" stroke-width="2.5" stroke-linecap="round" d="M58 30 L78 52"/>
   <path fill="none" stroke="#8f8f8f" stroke-width="2.5" stroke-linecap="round" d="M142 30 L122 52"/>
-  <path fill="#050505" d="M68 100 Q82 90 97 100 Q82 109 68 100 Z"/>
-  <path fill="#050505" d="M103 100 Q118 90 132 100 Q118 109 103 100 Z"/>
+  <polygon fill="#050505" points="70,94 92,99 76,108"/>
+  <polygon fill="#050505" points="130,94 108,99 124,108"/>
   <polygon fill="#050505" points="93,126 107,126 100,138"/>
 </svg>
