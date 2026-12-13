@@ -1,25 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
-  <rect width="800" height="450" fill="#141414"/>
-  <g stroke="#8a8a8a" stroke-width="3" fill="none">
-    <circle cx="400" cy="215" r="150" stroke-dasharray="10 8"/>
-    <circle cx="400" cy="215" r="105" stroke-dasharray="8 7"/>
-    <circle cx="400" cy="215" r="62" stroke-dasharray="6 6"/>
-    <line x1="400" y1="65" x2="400" y2="365"/>
-    <line x1="250" y1="215" x2="550" y2="215"/>
-    <line x1="294" y1="109" x2="506" y2="321"/>
-    <line x1="506" y1="109" x2="294" y2="321"/>
+  <defs>
+    <radialGradient id="bg" cx="0.5" cy="0.35" r="0.9">
+      <stop offset="0" stop-color="#35205c"/><stop offset="1" stop-color="#070510"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <path d="M660 55 A62 62 0 1 0 660 179 A48 48 0 1 1 660 55 Z" fill="#f5f0dc" opacity="0.95"/>
+  <g fill="#ffffff" opacity="0.8">
+    <circle cx="120" cy="80" r="3"/><circle cx="220" cy="50" r="2.5"/><circle cx="540" cy="70" r="3"/><circle cx="700" cy="240" r="2.5"/><circle cx="90" cy="250" r="2.5"/><circle cx="610" cy="330" r="3"/>
   </g>
-  <g stroke="#e5e5e5" stroke-width="5" stroke-linecap="round">
-    <line x1="384" y1="205" x2="336" y2="168"/>
-    <line x1="382" y1="222" x2="330" y2="216"/>
-    <line x1="384" y1="240" x2="340" y2="266"/>
-    <line x1="388" y1="254" x2="358" y2="292"/>
-    <line x1="416" y1="205" x2="464" y2="168"/>
-    <line x1="418" y1="222" x2="470" y2="216"/>
-    <line x1="416" y1="240" x2="460" y2="266"/>
-    <line x1="412" y1="254" x2="442" y2="292"/>
+  <g stroke="#ffffff" stroke-width="2.5" fill="none" opacity="0.45">
+    <path d="M0 0 L210 0 M0 0 L0 190 M0 0 L150 130"/>
+    <path d="M0 62 Q70 78 132 52 M0 128 Q84 140 150 96 M62 0 Q84 70 58 132 M128 0 Q140 84 104 150"/>
   </g>
-  <ellipse cx="400" cy="228" rx="24" ry="34" fill="#e5e5e5"/>
-  <circle cx="400" cy="192" r="14" fill="#e5e5e5"/>
-  <text x="48" y="408" font-family="monospace" font-size="24" letter-spacing="6" fill="#d4d4d4">TF-004 // ARACHNE</text>
+  <line x1="400" y1="0" x2="400" y2="172" stroke="#ffffff" stroke-width="2.5" opacity="0.75"/>
+  <g stroke="#120e1a" stroke-width="9" stroke-linecap="round" fill="none">
+    <path d="M382 208 C 340 178, 300 172, 262 184"/>
+    <path d="M380 228 C 332 222, 292 232, 258 258"/>
+    <path d="M384 250 C 346 262, 318 286, 300 318"/>
+    <path d="M394 266 C 370 292, 356 316, 350 344"/>
+    <path d="M418 208 C 460 178, 500 172, 538 184"/>
+    <path d="M420 228 C 468 222, 508 232, 542 258"/>
+    <path d="M416 250 C 454 262, 482 286, 500 318"/>
+    <path d="M406 266 C 430 292, 444 316, 450 344"/>
+  </g>
+  <ellipse cx="400" cy="232" rx="46" ry="62" fill="#171321"/>
+  <ellipse cx="400" cy="205" rx="26" ry="20" fill="#241a35"/>
+  <circle cx="400" cy="178" r="24" fill="#171321"/>
+  <g fill="#ffffff">
+    <circle cx="392" cy="176" r="4.5"/><circle cx="408" cy="176" r="4.5"/>
+    <circle cx="384" cy="184" r="3"/><circle cx="416" cy="184" r="3"/>
+  </g>
+  <path d="M398 300 C 420 322, 448 330, 472 322 C 456 300, 428 290, 398 300 Z" fill="#2f6b4f"/>
+  <polygon points="0,450 0,390 120,360 240,410 360,375 520,420 680,385 800,420 800,450" fill="#0d2818"/>
+  <g fill="#14532d" opacity="0.9">
+    <polygon points="80,450 105,385 130,450"/><polygon points="655,450 685,380 715,450"/><polygon points="560,450 585,400 610,450"/>
+  </g>
+  <g stroke="#f5f0dc" stroke-width="3" stroke-linecap="round" opacity="0.9">
+    <path d="M170 120 v18 M161 129 h18"/><path d="M640 300 v16 M632 308 h16"/><path d="M250 330 v14 M243 337 h14"/>
+  </g>
 </svg>
