@@ -305,14 +305,26 @@
         .scroll-top-btn.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
         .scroll-top-btn:hover { background: var(--bg-subtle); }
 
-        /* Terminal açılış ekranı (JS üretir; dekoratif) */
-        .boot-overlay {
+        /* SCP temalı giriş ekranı (JS üretir; dekoratif) */
+        .scp-entry {
             position: fixed; inset: 0; z-index: 100;
             background: var(--bg-page); color: var(--text-heading);
-            display: flex; align-items: center; justify-content: center;
-            transition: opacity .35s ease;
+            display: flex; flex-direction: column; align-items: stretch; justify-content: space-between;
+            transition: opacity .4s ease;
         }
-        .boot-overlay.done { opacity: 0; pointer-events: none; }
-        .boot-text { font-family: "JetBrains Mono", monospace; font-size: 13px; letter-spacing: .18em; min-height: 3.4em; }
-        .boot-cursor { display: inline-block; width: 8px; height: 1em; background: currentColor; margin-left: 4px; vertical-align: -2px; animation: bootBlink .7s steps(1) infinite; }
-        @keyframes bootBlink { 50% { opacity: 0; } }
+        .scp-entry.done { opacity: 0; pointer-events: none; }
+        .scp-hazard { height: 14px; opacity: .85; background: repeating-linear-gradient(45deg, currentColor 0 14px, rgba(127, 127, 127, .35) 14px 28px); }
+        .scp-stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px; text-align: center; }
+        .scp-ring { width: 92px; height: 92px; animation: scpSpin 16s linear infinite; }
+        @keyframes scpSpin { to { transform: rotate(360deg); } }
+        .scp-title { font-family: "JetBrains Mono", monospace; font-size: clamp(18px, 4.5vw, 30px); font-weight: 700; letter-spacing: .22em; min-height: 1.4em; }
+        .scp-sub { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--text-muted); min-height: 1.2em; }
+        .scp-bar { width: min(320px, 70vw); height: 8px; border: 1px solid var(--border-main); background: var(--bg-subtle); }
+        .scp-bar-fill { height: 100%; width: 0; background: var(--text-heading); transition: width .95s linear; }
+        .scp-stamp {
+            font-family: "JetBrains Mono", monospace; font-weight: 700; letter-spacing: .35em; font-size: 14px;
+            border: 3px solid currentColor; padding: 8px 14px 8px 18px;
+            transform: rotate(-8deg) scale(2.2); opacity: 0;
+            transition: transform .18s cubic-bezier(.2, 1.6, .4, 1), opacity .12s ease;
+        }
+        .scp-stamp.show { transform: rotate(-8deg) scale(1); opacity: .92; }

@@ -678,56 +678,72 @@ document.addEventListener("keydown", (e) => {
 
 window.addEventListener("hashchange", openProjectFromHash);
 
-/* Terminal açılışı: kısa "ACCESS GRANTED" daktilo animasyonu (oturumda bir kez,
-   azaltılmış hareket tercihinde hiç gösterilmez, tamamen dekoratiftir). */
-function startTerminalBoot() {
+/* SCP temalı giriş: containment protokolü sekansı — şifre çözme başlığı,
+   ilerleme çubuğu ve DECLASSIFIED damgası (oturumda bir kez, dekoratif;
+   azaltılmış hareket tercihinde hiç gösterilmez). */
+function startScpEntry() {
     try {
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        if (sessionStorage.getItem("tfBootSeen")) return;
-        sessionStorage.setItem("tfBootSeen", "1");
+        if (sessionStorage.getItem("tfScpSeen")) return;
+        sessionStorage.setItem("tfScpSeen", "1");
     } catch (e) { /* depolama yoksa animasyonu yine de göster */ }
 
     const overlay = document.createElement("div");
-    overlay.className = "boot-overlay";
+    overlay.className = "scp-entry";
     overlay.setAttribute("aria-hidden", "true");
-    const text = document.createElement("div");
-    text.className = "boot-text";
-    const line1 = document.createElement("div");
-    const line2 = document.createElement("div");
-    const cursor = document.createElement("span");
-    cursor.className = "boot-cursor";
-    line1.appendChild(cursor);
-    text.append(line1, line2);
-    overlay.appendChild(text);
+    overlay.innerHTML = `
+        <div class="scp-hazard"></div>
+        <div class="scp-stage">
+            <svg class="scp-ring" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="16 9"/>
+                <circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 7"/>
+                <polygon points="50,16 43,29 57,29" fill="currentColor"/>
+                <text x="50" y="56" text-anchor="middle" font-size="13" font-family="JetBrains Mono, monospace" fill="currentColor">TF</text>
+            </svg>
+            <div class="scp-title"></div>
+            <div class="scp-sub"></div>
+            <div class="scp-bar"><div class="scp-bar-fill"></div></div>
+            <div class="scp-stamp">DECLASSIFIED</div>
+        </div>
+        <div class="scp-hazard"></div>`;
     document.body.appendChild(overlay);
 
-    const finish = () => {
+    const title = overlay.querySelector(".scp-title");
+    const sub = overlay.querySelector(".scp-sub");
+    const barFill = overlay.querySelector(".scp-bar-fill");
+    const stamp = overlay.querySelector(".scp-stamp");
+    const safety = setTimeout(() => overlay.remove(), 6000);
+    const finish = (delay) => setTimeout(() => {
+        clearTimeout(safety);
         overlay.classList.add("done");
-        setTimeout(() => overlay.remove(), 400);
-    };
-    const safety = setTimeout(() => overlay.remove(), 4000);
+        setTimeout(() => overlay.remove(), 450);
+    }, delay);
 
-    const full1 = "TAILLESS FOX ARCHIVE v1.0";
-    const full2 = "ACCESS GRANTED";
-    let i = 0;
-    const type1 = setInterval(() => {
-        line1.textContent = full1.slice(0, ++i);
-        line1.appendChild(cursor);
-        if (i >= full1.length) {
-            clearInterval(type1);
-            let j = 0;
-            const type2 = setInterval(() => {
-                line2.textContent = full2.slice(0, ++j);
-                line2.appendChild(cursor);
-                if (j >= full2.length) {
-                    clearInterval(type2);
-                    setTimeout(() => { clearTimeout(safety); finish(); }, 450);
-                }
-            }, 28);
+    const target = "SECURE. CONTAIN. PROTECT.";
+    const glyphs = "!<>-_/[]{}=+*^?#01";
+    const totalFrames = 36;
+    let frame = 0;
+    const decode = setInterval(() => {
+        frame += 1;
+        const resolved = Math.floor((frame / totalFrames) * target.length);
+        let out = target.slice(0, resolved);
+        for (let k = resolved; k < target.length; k++) {
+            out += target[k] === " " ? " " : glyphs[Math.floor(Math.random() * glyphs.length)];
         }
-    }, 18);
+        title.textContent = out;
+        if (frame >= totalFrames) {
+            clearInterval(decode);
+            title.textContent = target;
+            sub.textContent = "CLEARANCE LEVEL 4 — GRANTED";
+            barFill.style.width = "100%";
+            setTimeout(() => {
+                stamp.classList.add("show");
+                finish(650);
+            }, 1000);
+        }
+    }, 28);
 }
-startTerminalBoot();
+startScpEntry();
 
 /* ==================== INITIALIZE ==================== */
 window.addEventListener("load", async () => {
