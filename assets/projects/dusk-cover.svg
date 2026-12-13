@@ -1,24 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
-  <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#1e1b4b"/><stop offset="0.55" stop-color="#7c3aed"/><stop offset="1" stop-color="#f59e0b"/>
-    </linearGradient>
-    <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#ffd166" stop-opacity="0.9"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect width="800" height="450" fill="url(#sky)"/>
-  <g fill="#ffffff">
-    <circle cx="90" cy="60" r="3"/><circle cx="180" cy="38" r="2.5"/><circle cx="300" cy="78" r="3"/><circle cx="430" cy="45" r="2.5"/><circle cx="560" cy="85" r="3"/><circle cx="700" cy="50" r="2.5"/><circle cx="120" cy="140" r="2.5"/><circle cx="660" cy="150" r="3"/>
-  </g>
-  <circle cx="400" cy="285" r="165" fill="url(#sunGlow)"/>
-  <circle cx="400" cy="285" r="78" fill="#ffd166"/>
-  <polygon points="0,450 150,235 300,360 440,200 600,370 800,260 800,450" fill="#312e81" opacity="0.92"/>
-  <polygon points="0,450 210,320 380,415 560,300 800,395 800,450" fill="#1e1b4b"/>
-  <ellipse cx="250" cy="370" rx="190" ry="17" fill="#ffffff" opacity="0.10"/>
-  <ellipse cx="580" cy="405" rx="220" ry="15" fill="#ffffff" opacity="0.08"/>
-  <polygon points="0,450 0,405 800,405 800,450" fill="#0b0820"/>
-  <g fill="#05030f">
-    <polygon points="70,450 105,330 140,450"/><polygon points="110,450 140,355 170,450"/><polygon points="610,450 640,340 670,450"/><polygon points="655,450 685,360 715,450"/><polygon points="700,450 728,380 756,450"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Dusk Alpha V2 kapak önerisi">
+        <defs>
+          <linearGradient id="du2-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#171233"/><stop offset=".4" stop-color="#5b21b6"/><stop offset=".72" stop-color="#c2410c"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
+          <radialGradient id="du2-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".95"/><stop offset=".5" stop-color="#ffb84d" stop-opacity=".55"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="800" height="450" fill="url(#du2-sky)"/>
+        <g fill="#ffffff"><circle cx="80" cy="56" r="2.6"/><circle cx="180" cy="104" r="1.9"/><circle cx="290" cy="46" r="2.4"/><circle cx="430" cy="84" r="1.9"/><circle cx="560" cy="50" r="2.6"/><circle cx="685" cy="112" r="1.9"/><circle cx="745" cy="66" r="2.4"/><circle cx="135" cy="152" r="1.7"/><circle cx="625" cy="160" r="1.7"/></g>
+        <circle cx="400" cy="288" r="165" fill="url(#du2-glow)"/>
+        <circle cx="400" cy="292" r="92" fill="#ffd166"/>
+        <circle cx="400" cy="292" r="92" fill="none" stroke="#ffe9b0" stroke-width="3" opacity=".7"/>
+        <g fill="none" stroke="#1c0f33" stroke-width="4" stroke-linecap="round"><path d="M238 128 q11-10 22 0 q11-10 22 0"/><path d="M518 100 q10-9 20 0 q10-9 20 0"/><path d="M292 170 q9-8 18 0 q9-8 18 0"/></g>
+        <!-- uzak daglar + kar -->
+        <path d="M0 306 L160 214 L275 282 L400 202 L535 286 L660 222 L800 300 V450 H0Z" fill="#6d3ba8"/>
+        <path d="M160 214 L196 244 L160 236Z M400 202 L440 234 L400 226Z M660 222 L696 252 L660 244Z" fill="#ffffff"/>
+        <!-- orta daglar -->
+        <path d="M0 346 L140 272 L270 332 L420 262 L560 334 L690 280 L800 338 V450 H0Z" fill="#33205c"/>
+        <path d="M420 262 L456 290 L420 282Z M140 272 L172 296 L140 288Z" fill="#e9e4ff" opacity=".9"/>
+        <!-- on sira + gol -->
+        <path d="M0 392 Q400 372 800 392 V450 H0Z" fill="#0d0719"/>
+        <rect x="0" y="404" width="800" height="46" fill="#241040"/>
+        <g fill="#f59e0b"><rect x="352" y="410" width="96" height="5" rx="2.5" opacity=".8"/><rect x="366" y="422" width="68" height="5" rx="2.5" opacity=".6"/><rect x="378" y="434" width="44" height="5" rx="2.5" opacity=".45"/></g>
+        <!-- buyuk camlar -->
+        <g fill="#08040f">
+          <path d="M84 450 L112 348 L140 450Z"/><path d="M112 450 L142 330 L172 450Z"/>
+          <path d="M640 450 L668 344 L696 450Z"/><path d="M672 450 L702 362 L732 450Z"/>
+          <path d="M44 450 L66 384 L88 450Z"/><path d="M736 450 L758 390 L780 450Z"/>
+        </g>
+      </svg>

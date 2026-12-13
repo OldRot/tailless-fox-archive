@@ -1,42 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
-  <defs>
-    <radialGradient id="bg" cx="0.5" cy="0.35" r="0.9">
-      <stop offset="0" stop-color="#35205c"/><stop offset="1" stop-color="#070510"/>
-    </radialGradient>
-  </defs>
-  <rect width="800" height="450" fill="url(#bg)"/>
-  <path d="M660 55 A62 62 0 1 0 660 179 A48 48 0 1 1 660 55 Z" fill="#f5f0dc" opacity="0.95"/>
-  <g fill="#ffffff" opacity="0.8">
-    <circle cx="120" cy="80" r="3"/><circle cx="220" cy="50" r="2.5"/><circle cx="540" cy="70" r="3"/><circle cx="700" cy="240" r="2.5"/><circle cx="90" cy="250" r="2.5"/><circle cx="610" cy="330" r="3"/>
-  </g>
-  <g stroke="#ffffff" stroke-width="2.5" fill="none" opacity="0.45">
-    <path d="M0 0 L210 0 M0 0 L0 190 M0 0 L150 130"/>
-    <path d="M0 62 Q70 78 132 52 M0 128 Q84 140 150 96 M62 0 Q84 70 58 132 M128 0 Q140 84 104 150"/>
-  </g>
-  <line x1="400" y1="0" x2="400" y2="172" stroke="#ffffff" stroke-width="2.5" opacity="0.75"/>
-  <g stroke="#120e1a" stroke-width="9" stroke-linecap="round" fill="none">
-    <path d="M382 208 C 340 178, 300 172, 262 184"/>
-    <path d="M380 228 C 332 222, 292 232, 258 258"/>
-    <path d="M384 250 C 346 262, 318 286, 300 318"/>
-    <path d="M394 266 C 370 292, 356 316, 350 344"/>
-    <path d="M418 208 C 460 178, 500 172, 538 184"/>
-    <path d="M420 228 C 468 222, 508 232, 542 258"/>
-    <path d="M416 250 C 454 262, 482 286, 500 318"/>
-    <path d="M406 266 C 430 292, 444 316, 450 344"/>
-  </g>
-  <ellipse cx="400" cy="232" rx="46" ry="62" fill="#171321"/>
-  <ellipse cx="400" cy="205" rx="26" ry="20" fill="#241a35"/>
-  <circle cx="400" cy="178" r="24" fill="#171321"/>
-  <g fill="#ffffff">
-    <circle cx="392" cy="176" r="4.5"/><circle cx="408" cy="176" r="4.5"/>
-    <circle cx="384" cy="184" r="3"/><circle cx="416" cy="184" r="3"/>
-  </g>
-  <path d="M398 300 C 420 322, 448 330, 472 322 C 456 300, 428 290, 398 300 Z" fill="#2f6b4f"/>
-  <polygon points="0,450 0,390 120,360 240,410 360,375 520,420 680,385 800,420 800,450" fill="#0d2818"/>
-  <g fill="#14532d" opacity="0.9">
-    <polygon points="80,450 105,385 130,450"/><polygon points="655,450 685,380 715,450"/><polygon points="560,450 585,400 610,450"/>
-  </g>
-  <g stroke="#f5f0dc" stroke-width="3" stroke-linecap="round" opacity="0.9">
-    <path d="M170 120 v18 M161 129 h18"/><path d="M640 300 v16 M632 308 h16"/><path d="M250 330 v14 M243 337 h14"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Arachne V2 kapak önerisi">
+        <defs>
+          <radialGradient id="ar2-bg" cx=".7" cy=".2" r="1.05"><stop offset="0" stop-color="#312354"/><stop offset=".55" stop-color="#1a1233"/><stop offset="1" stop-color="#070510"/></radialGradient>
+        </defs>
+        <rect width="800" height="450" fill="url(#ar2-bg)"/>
+        <g stroke="#d9c9f5" stroke-width="2.2" fill="none" opacity=".55">
+          <path d="M0 0 L230 0 M0 0 L0 210 M0 0 L165 150"/>
+          <path d="M0 64 L168 64 M0 140 L118 140" opacity=".7"/>
+          <path d="M0 0 Q118 22 165 150 M66 0 Q132 60 165 150 M0 0 Q40 78 118 140" opacity=".65"/>
+          <path d="M800 0 L600 0 M800 0 L800 185 M800 0 L668 122"/>
+          <path d="M800 58 L688 58 M800 122 L730 122" opacity=".7"/>
+          <path d="M800 0 Q700 20 668 122 M736 0 Q696 52 668 122" opacity=".65"/>
+        </g>
+        <g fill="#f5f0dc"><circle cx="130" cy="310" r="2.6"/><circle cx="215" cy="368" r="2"/><circle cx="610" cy="335" r="2.6"/><circle cx="695" cy="265" r="2"/><circle cx="300" cy="96" r="2"/><circle cx="520" cy="76" r="2.3"/><circle cx="180" cy="210" r="1.9"/></g>
+        <circle cx="655" cy="88" r="40" fill="#f5f0dc"/><circle cx="641" cy="77" r="36" fill="#2a1f45" opacity=".32"/>
+        <line x1="400" y1="0" x2="400" y2="138" stroke="#e9e2f7" stroke-width="3.4"/>
+        <!-- buyuk orumcek -->
+        <g stroke="#0d0918" stroke-width="15" stroke-linecap="round" fill="none">
+          <path d="M368 222 Q292 176 246 204"/><path d="M366 242 Q282 228 240 262"/><path d="M366 264 Q290 274 254 308"/><path d="M372 286 Q328 312 310 344"/>
+          <path d="M432 222 Q508 176 554 204"/><path d="M434 242 Q518 228 560 262"/><path d="M434 264 Q510 274 546 308"/><path d="M428 286 Q472 312 490 344"/>
+        </g>
+        <g stroke="#5a4390" stroke-width="5" stroke-linecap="round" fill="none" opacity=".85">
+          <path d="M368 222 Q292 176 246 204"/><path d="M432 222 Q508 176 554 204"/>
+        </g>
+        <g fill="#e9e2f7"><circle cx="246" cy="204" r="4.6"/><circle cx="554" cy="204" r="4.6"/><circle cx="240" cy="262" r="4"/><circle cx="560" cy="262" r="4"/></g>
+        <ellipse cx="400" cy="270" rx="60" ry="70" fill="#171321"/>
+        <ellipse cx="400" cy="292" rx="44" ry="48" fill="#2a1f45"/>
+        <path d="M366 236 q-16 26 0 52 M434 236 q16 26 0 52" stroke="#0d0918" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <circle cx="400" cy="192" r="38" fill="#171321"/>
+        <path d="M366 164 q-10-20 6-30 M434 164 q10-20-6-30" stroke="#171321" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <ellipse cx="386" cy="188" rx="10" ry="12" fill="#ffffff"/>
+        <ellipse cx="414" cy="188" rx="10" ry="12" fill="#ffffff"/>
+        <circle cx="390" cy="192" r="4.6" fill="#171321"/><circle cx="418" cy="192" r="4.6" fill="#171321"/>
+        <path d="M384 208 q16 12 32 0" stroke="#f5f0dc" stroke-width="4.4" fill="none" stroke-linecap="round"/>
+        <path d="M388 216 l-3 9 M412 216 l3 9" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+        <!-- yaprak -->
+        <path d="M452 322 q34-20 52-4 q-14 30-52 4Z" fill="#2f6b4f"/>
+        <path d="M456 320 q22-12 44-6" stroke="#7fb069" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M0 408 Q200 388 400 402 T800 408 V450 H0Z" fill="#05030c"/>
+        <g fill="#0f2a1c"><path d="M70 420 l10-28 10 28Z"/><path d="M92 424 l8-22 8 22Z"/><path d="M700 420 l10-28 10 28Z"/><path d="M722 424 l8-20 8 20Z"/></g>
+      </svg>
