@@ -88,8 +88,8 @@
       "tr": "Arachne — Masaüstü Örümcek Peti"
     },
     "description": {
-      "en": "Arachne is a lightweight Windows desktop spider pet: a transparent, click-through overlay companion that hunts worms you drop for it, carries them back to its web and levels up. It is currently in development; its source files are not publicly accessible from this archive, so no repository or download link is provided.",
-      "tr": "Arachne, hafif bir Windows masaüstü örümcek petidir: şeffaf, tıklama geçirgen bir kaplama arkadaşıdır; düşürdüğünüz solucanları avlar, ağına taşır ve seviye atlar. Şu anda geliştirme aşamasındadır; kaynak dosyalarına bu arşivden ulaşılamaz, bu nedenle depo veya indirme bağlantısı sunulmaz."
+      "en": "Arachne is a lightweight Windows desktop spider pet: a transparent, click-through overlay companion that hunts worms you drop for it, carries them back to its web and levels up. It has zero dependencies and is built only on the Python standard library. It is currently in development; its source files are not publicly accessible from this archive, so no repository or download link is provided.",
+      "tr": "Arachne, hafif bir Windows masaüstü örümcek petidir: şeffaf, tıklama geçirgen bir kaplama arkadaşıdır; düşürdüğünüz solucanları avlar, ağına taşır ve seviye atlar. Bağımlılığı yoktur; yalnızca Python standart kütüphanesiyle geliştirilmiştir. Şu anda geliştirme aşamasındadır; kaynak dosyalarına bu arşivden ulaşılamaz, bu nedenle depo veya indirme bağlantısı sunulmaz."
     },
     "url": null,
     "notes": {
@@ -103,7 +103,7 @@
     "category": "Games",
     "version": "dev",
     "tech": [
-      "Godot"
+      "Unity"
     ],
     "image": "assets/projects/dusk-cover.svg",
     "title": {
@@ -111,8 +111,8 @@
       "tr": "Project Dusk Alpha"
     },
     "description": {
-      "en": "Project Dusk Alpha is a game project currently in development, with its roadmap and completed phase plans recorded in the archive. No project files, builds or repository links are accessible from this entry.",
-      "tr": "Project Dusk Alpha, şu anda geliştirme aşamasında olan bir oyun projesidir; yol haritası ve tamamlanmış faz planları arşifte kayıtlıdır. Bu kayıttan proje dosyalarına, derlemelere veya depo bağlantılarına ulaşılamaz."
+      "en": "Project Dusk Alpha is a Unity game project currently in development, with its roadmap and completed phase plans recorded in the archive. No project files, builds or repository links are accessible from this entry.",
+      "tr": "Project Dusk Alpha, şu anda geliştirme aşamasında olan bir Unity oyun projesidir; yol haritası ve tamamlanmış faz planları arşifte kayıtlıdır. Bu kayıttan proje dosyalarına, derlemelere veya depo bağlantılarına ulaşılamaz."
     },
     "url": null,
     "notes": {
