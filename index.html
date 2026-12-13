@@ -137,6 +137,7 @@
                         <input
                             type="text"
                             id="searchInput"
+                            aria-label="Search archive"
                             placeholder="Search archive (TF-001, Pano...)"
                             class="w-full px-2.5 py-1.5 text-xs text-gray-900 bg-white/95 border border-black/40 rounded focus:outline-none focus:ring-2 focus:ring-neutral-400"
                             
@@ -215,7 +216,7 @@
                 <!-- Active Filter Summary -->
                 <div class="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs" style="color: var(--text-muted);">
                     <span id="activeFilterLabel" class="font-bold" style="color: var(--text-main);">Showing: All</span>
-                    <span id="projectCountLabel" class="mono-font">0 files</span>
+                    <span id="projectCountLabel" class="mono-font" aria-live="polite">0 files</span>
                 </div>
 
                 <noscript><div class="scp-notice p-3.5 rounded mb-5 text-xs">This archive requires JavaScript. / Bu arşiv JavaScript gerektirir.</div></noscript>
@@ -244,7 +245,7 @@
     </footer>
 
     <!-- ==================== 6. PROJECT FILE MODAL ==================== -->
-    <div id="dossierModal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div id="dossierModal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-3 sm:p-5 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="scp-paper border-2 rounded shadow-2xl max-w-5xl w-full max-h-[92vh] flex flex-col overflow-hidden my-auto" style="border-color: var(--accent-dark);">
             <!-- Modal Header -->
             <div class="text-white px-4 py-3 flex items-center justify-between flex-shrink-0" style="background: var(--accent-dark);">

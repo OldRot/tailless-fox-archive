@@ -9,6 +9,8 @@ const I18N = {
                 themeLight: "Light",
                 skipLink: "Skip to main content",
                 searchPlaceholder: "Search archive (TF-001, Pano...)",
+                searchLabel: "Search archive",
+                closeLabel: "Close",
                 btnPublish: "Publish Project",
                 sideDevTitle: "Developer",
                 sideDevName: "Developer: Rot",
@@ -75,6 +77,8 @@ const I18N = {
                 themeLight: "Açık",
                 skipLink: "Ana içeriğe atla",
                 searchPlaceholder: "Arşivde ara (TF-001, Pano...)",
+                searchLabel: "Arşivde ara",
+                closeLabel: "Kapat",
                 btnPublish: "Yeni Proje Yayınla",
                 sideDevTitle: "Geliştirici",
                 sideDevName: "Geliştirici: Rot",
@@ -264,6 +268,9 @@ function setLanguage(lang) {
     document.getElementById("siteTitle").textContent = t("siteTitle");
     document.getElementById("siteSubtitle").textContent = t("siteSubtitle");
     document.getElementById("searchInput").placeholder = t("searchPlaceholder");
+    document.getElementById("searchInput").setAttribute("aria-label", t("searchLabel"));
+    const dossierCloseBtn = document.getElementById("dossierCloseBtn");
+    if (dossierCloseBtn) dossierCloseBtn.setAttribute("aria-label", t("closeLabel"));
 
     const skip = document.getElementById("skipLink");
     if (skip) skip.textContent = t("skipLink");
@@ -530,6 +537,25 @@ function openDossierModal(projectId, pushHash = true) {
     if (closeBtn) closeBtn.focus({ preventScroll: true });
 }
 
+/* Modal açıkken Tab odağını diyalog içinde tutar (ekran klavyesi kullanıcıları için). */
+function trapModalTab(e) {
+    const modal = document.getElementById("dossierModal");
+    if (!modal || modal.classList.contains("hidden")) return;
+    const focusable = Array.from(modal.querySelectorAll(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )).filter(el => el.offsetParent !== null || el === document.activeElement);
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+    }
+}
+
 function closeDossierModal(pushHash = true) {
     const modal = document.getElementById("dossierModal");
     if (modal.classList.contains("hidden")) return;
@@ -581,6 +607,7 @@ document.addEventListener("click", (e) => {
 });
 
 document.addEventListener("keydown", (e) => {
+    if (e.key === "Tab") trapModalTab(e);
     if (e.key === "Escape") closeDossierModal();
     if (e.key === "Enter" && e.target.classList && e.target.classList.contains("redacted")) {
         e.target.classList.toggle("revealed");

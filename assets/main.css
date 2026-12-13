@@ -281,3 +281,11 @@
         @media (min-width: 1024px) {
             .modal-layout { grid-template-rows: none; grid-template-columns: 42% 58%; }
         }
+
+        /* Erişilebilirlik: hareket azaltma tercihi — tema geçişleri ve yumuşak kaydırma kapanır */
+        @media (prefers-reduced-motion: reduce) {
+            html.theme-animating, html.theme-animating *, html.theme-animating *::before, html.theme-animating *::after {
+                transition: none !important;
+            }
+            *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+        }
