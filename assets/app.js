@@ -52,6 +52,8 @@ const I18N = {
                 dossierTech: "Tech Stack:",
                 dossierLink: "Download / Repo Link:",
                 dossierLinkBtn: "Open Project Link ↗",
+                playGameBtn: "🎱 Play in Browser",
+                downloadBtn: "⬇ Download APK",
                 noLink: "No external link provided.",
                 dossierNotes: "Developer Notes:",
                 btnDelete: "Delete Project",
@@ -126,6 +128,8 @@ const I18N = {
                 dossierTech: "Teknolojiler:",
                 dossierLink: "İndirme / Repo Bağlantısı:",
                 dossierLinkBtn: "Proje Bağlantısını Aç ↗",
+                playGameBtn: "🎱 Tarayıcıda Oyna",
+                downloadBtn: "⬇ APK İndir",
                 noLink: "Harici bağlantı eklenmemiş.",
                 dossierNotes: "Geliştirici Notları:",
                 btnDelete: "Projeyi Sil",
@@ -199,7 +203,7 @@ const FALLBACK_PROJECTS = [
             {"id": "TF-005", "status": "development", "category": "Games", "version": "dev", "tech": ["Unity"], "image": "assets/projects/dusk-cover.svg", "title": {"en": "Project Dusk Alpha", "tr": "Project Dusk Alpha"}, "description": {"en": "Project Dusk Alpha is a Unity game project currently in development, with its roadmap and completed phase plans recorded in the archive. No project files, builds or repository links are accessible from this entry.", "tr": "Project Dusk Alpha, şu anda geliştirme aşamasında olan bir Unity oyun projesidir; yol haritası ve tamamlanmış faz planları arşifte kayıtlıdır. Bu kayıttan proje dosyalarına, derlemelere veya depo bağlantılarına ulaşılamaz."}, "url": null, "notes": {"en": "In development. This entry is a placeholder record in the archive — no files can be accessed from here yet. Details will be published when the project is ready.", "tr": "Geliştirme aşamasında. Bu kayıt arşivde yer tutucudur — buradan henüz hiçbir dosyaya ulaşılamaz. Proje hazır olduğunda detaylar yayınlanacaktır."}},
             {"id": "TF-006", "status": "development", "category": "Games", "version": "dev", "tech": ["Godot 4.7"], "image": "assets/projects/ot-prototype-cover.svg", "title": {"en": "OnTheRoad — Off-Road Vehicle Prototype", "tr": "OnTheRoad — Arazi Aracı Prototipi"}, "description": {"en": "OnTheRoad is the development roadmap for a Godot off-road vehicle prototype. It is currently in development; no project files or repository links are accessible from this archive entry — only these details are published.", "tr": "OnTheRoad, Godot tabanlı bir arazi aracı prototipinin geliştirme yol haritasıdır. Şu anda geliştirme aşamasındadır; bu arşiv kaydından proje dosyalarına veya depo bağlantılarına ulaşılamaz — burada yalnızca detaylar yayınlanır."}, "url": null, "notes": {"en": "In development. This entry is a placeholder record in the archive — no files can be accessed from here yet. Details will be published when the project is ready.", "tr": "Geliştirme aşamasında. Bu kayıt arşivde yer tutucudur — buradan henüz hiçbir dosyaya ulaşılamaz. Proje hazır olduğunda detaylar yayınlanacaktır."}},
             {"id": "TF-007", "status": "development", "category": "Games", "version": "dev", "tech": ["HTML", "CSS", "JavaScript"], "image": "assets/projects/sise-cevirme-cover.svg", "title": {"en": "Bottle Spin — Pass & Play Party Game", "tr": "Şişe Çevirme — Pass & Play Parti Oyunu"}, "description": {"en": "Bottle Spin is a standalone pass-and-play party game for one device: add 2-8 players around a table, spin the bottle, and the chosen player draws a Truth or Dare card (Light or Deep levels), with scores kept on screen. It is currently in development; no live link is published from this archive entry.", "tr": "Şişe Çevirme, tek cihazda oynanan bağımsız bir parti oyunudur: 2-8 oyuncuyu masanın etrafına dizin, şişeyi çevirin; seçilen oyuncu Doğruluk ya da Cesaret kartı çeker (Hafif/Derin seviyeleri) ve puanlar ekranda tutulur. Şu anda geliştirme aşamasındadır; bu arşiv kaydından canlı bağlantı yayınlanmaz."}, "url": null, "notes": {"en": "Development record. No repository or file links are accessible from this archive entry.", "tr": "Geliştirme kaydı. Bu arşiv kaydından depo veya dosya bağlantılarına ulaşılamaz."}},
-            {"id": "TF-008", "status": "live", "category": "Games", "version": "v1.0.0", "tech": ["Blender", "Three.js", "WebGL", "PWA", "Capacitor"], "image": "assets/projects/bilardo-cover.png", "title": {"en": "Billiards (8-Ball) — Play with Friends", "tr": "Bilardo (8 Top) — Arkadaşlarınla Oyna"}, "description": {"en": "8-ball pool in the browser with a table modelled in Blender. Play pass-and-play with a friend on the same device, against the computer, or online in a room (create a room, share the code/link; the host is authoritative). Installable as a PWA on Android and iOS, with Android APK / iOS app packages built from the Capacitor project in the repository.", "tr": "Blender ile modellenmiş masayla tarayıcıda 8 top bilardo. Aynı cihazda arkadaşınla, bilgisayara karşı veya online odada (oda kur, kodu/bağlantıyı paylaş; ev sahibi otoriterdir) oynayın. Android ve iOS'ta PWA olarak kurulur; Android APK / iOS paketleri depodaki Capacitor projesinden üretilir."}, "url": "games/bilardo/", "notes": {"en": "Live on this site under Games. Online play needs the relay server in games/bilardo/server (deploy it as a separate Render Web Service and enter its wss:// address in the game). The Blender source (blender/build_pool_table.py) regenerates the table model (assets/pool-table.glb) and cover art.", "tr": "Bu sitede Oyunlar altında yayında. Online oyun için games/bilardo/server içindeki relay sunucusu ayrı bir Render Web Service olarak yayınlanmalı ve wss:// adresi oyuna girilmelidir. Blender kaynağı (blender/build_pool_table.py) masa modelini (assets/pool-table.glb) ve kapak görselini yeniden üretir."}},
+            {"id": "TF-008", "status": "live", "category": "Games", "version": "v1.0.0", "tech": ["Blender", "Three.js", "WebGL", "PWA", "Capacitor"], "image": "assets/projects/bilardo-cover.png", "title": {"en": "Billiards (8-Ball) — Play with Friends", "tr": "Bilardo (8 Top) — Arkadaşlarınla Oyna"}, "description": {"en": "8-ball pool in the browser with a table modelled in Blender. Play pass-and-play with a friend on the same device, against the computer, or online in a room (create a room, share the code/link; the host is authoritative). Installable as a PWA on Android and iOS, with Android APK / iOS app packages built from the Capacitor project in the repository.", "tr": "Blender ile modellenmiş masayla tarayıcıda 8 top bilardo. Aynı cihazda arkadaşınla, bilgisayara karşı veya online odada (oda kur, kodu/bağlantıyı paylaş; ev sahibi otoriterdir) oynayın. Android ve iOS'ta PWA olarak kurulur; Android APK / iOS paketleri depodaki Capacitor projesinden üretilir."}, "url": "games/bilardo/", "downloadUrl": "games/bilardo/bilardo.apk", "notes": {"en": "Live on this site under Games. Online play needs the relay server in games/bilardo/server (deploy it as a separate Render Web Service and enter its wss:// address in the game). The Blender source (blender/build_pool_table.py) regenerates the table model (assets/pool-table.glb) and cover art.", "tr": "Bu sitede Oyunlar altında yayında. Online oyun için games/bilardo/server içindeki relay sunucusu ayrı bir Render Web Service olarak yayınlanmalı ve wss:// adresi oyuna girilmelidir. Blender kaynağı (blender/build_pool_table.py) masa modelini (assets/pool-table.glb) ve kapak görselini yeniden üretir."}},
         ];
 
 const STORAGE_LANG = "tailless_fox_lang_v2";
@@ -238,6 +242,13 @@ function escapeHtml(value) {
 function safeHttpUrl(value) {
     const url = String(value ?? "").trim();
     return /^https:\/\/[^\s"'<>]+$/i.test(url) ? url : null;
+}
+/* Play/download links: https URL or a simple same-origin relative path (e.g. games/bilardo/, games/bilardo/bilardo.apk). */
+function safeLinkUrl(value) {
+    const url = String(value ?? "").trim();
+    if (safeHttpUrl(url)) return url;
+    if (/^(games|assets)\/[A-Za-z0-9\-_\/\.]+$/i.test(url) && !url.includes("..") && !url.includes("//")) return url;
+    return null;
 }
 function safeImageSrc(value) {
     const url = String(value ?? "").trim();
@@ -408,6 +419,8 @@ function renderProjects() {
         const descRaw = getLocalized(p.description);
         const descPreview = descRaw.length > 165 ? descRaw.slice(0, 165) + "..." : descRaw;
         const titleText = getLocalized(p.title);
+        const playUrl = safeLinkUrl(p.url);
+        const downloadUr = safeLinkUrl(p.downloadUrl);
 
         return `
         <article class="scp-card rounded p-4">
@@ -440,9 +453,13 @@ function renderProjects() {
                 <div class="flex flex-wrap gap-1">
                     ${(p.tech || []).map(tk => `<span class="mono-font text-[10px] px-1.5 py-0.5 rounded border" style="background: var(--bg-subtle); border-color: var(--border-main);">${escapeHtml(tk)}</span>`).join("")}
                 </div>
-                <button data-project="${escapeHtml(p.id)}" class="text-xs scp-link font-bold">
-                    ${escapeHtml(t("openFile"))}
-                </button>
+                <div class="flex flex-wrap items-center gap-3">
+                    ${playUrl ? `<a href="${escapeHtml(playUrl)}" target="_blank" rel="noopener noreferrer" class="text-xs scp-link font-bold">${escapeHtml(downloadUr ? t("playGameBtn") : t("dossierLinkBtn"))}</a>` : ""}
+                    ${downloadUr ? `<a href="${escapeHtml(downloadUr)}" download class="text-xs scp-link font-bold">${escapeHtml(t("downloadBtn"))}</a>` : ""}
+                    <button data-project="${escapeHtml(p.id)}" class="text-xs scp-link font-bold">
+                        ${escapeHtml(t("openFile"))}
+                    </button>
+                </div>
             </div>
         </article>
         `;
@@ -575,8 +592,11 @@ function openDossierModal(projectId, pushHash = true) {
 
         <div>
             <h4 class="font-bold border-b pb-1 mb-2" style="color: var(--text-heading); border-color: var(--border-main);">${escapeHtml(t("dossierLink"))}</h4>
-            ${safeHttpUrl(p.url)
-                ? `<a href="${escapeHtml(safeHttpUrl(p.url))}" target="_blank" rel="noopener noreferrer" class="inline-block px-3.5 py-1.5 text-white font-bold rounded text-xs" style="background: var(--accent);">${escapeHtml(t("dossierLinkBtn"))}</a>`
+            ${safeLinkUrl(p.url) || safeLinkUrl(p.downloadUrl)
+                ? `<div class="flex flex-wrap gap-2">
+                    ${safeLinkUrl(p.url) ? `<a href="${escapeHtml(safeLinkUrl(p.url))}" target="_blank" rel="noopener noreferrer" class="inline-block px-3.5 py-1.5 text-white font-bold rounded text-xs" style="background: var(--accent);">${escapeHtml(p.downloadUrl ? t("playGameBtn") : t("dossierLinkBtn"))}</a>` : ""}
+                    ${safeLinkUrl(p.downloadUrl) ? `<a href="${escapeHtml(safeLinkUrl(p.downloadUrl))}" download class="inline-block px-3.5 py-1.5 text-white font-bold rounded text-xs border" style="background: var(--bg-subtle); color: var(--text-heading); border-color: var(--border-main);">${escapeHtml(t("downloadBtn"))}</a>` : ""}
+                   </div>`
                 : `<span class="italic text-xs" style="color: var(--text-muted);">${escapeHtml(t("noLink"))}</span>`
             }
         </div>

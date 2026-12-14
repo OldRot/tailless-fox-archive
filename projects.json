@@ -190,6 +190,7 @@
       "tr": "Blender ile modellenmiş masayla tarayıcıda 8 top bilardo. Aynı cihazda arkadaşınla, bilgisayara karşı veya online odada (oda kur, kodu/bağlantıyı paylaş; ev sahibi otoriterdir) oynayın. Android ve iOS'ta PWA olarak kurulur; Android APK / iOS paketleri depodaki Capacitor projesinden üretilir."
     },
     "url": "games/bilardo/",
+    "downloadUrl": "games/bilardo/bilardo.apk",
     "notes": {
       "en": "Live on this site under Games. Online play needs the relay server in games/bilardo/server (deploy it as a separate Render Web Service and enter its wss:// address in the game). The Blender source (blender/build_pool_table.py) regenerates the table model (assets/pool-table.glb) and cover art.",
       "tr": "Bu sitede Oyunlar altında yayında. Online oyun için games/bilardo/server içindeki relay sunucusu ayrı bir Render Web Service olarak yayınlanmalı ve wss:// adresi oyuna girilmelidir. Blender kaynağı (blender/build_pool_table.py) masa modelini (assets/pool-table.glb) ve kapak görselini yeniden üretir."
