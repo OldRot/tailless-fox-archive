@@ -142,5 +142,30 @@
       "en": "In development. This entry is a placeholder record in the archive — no files can be accessed from here yet. Details will be published when the project is ready.",
       "tr": "Geliştirme aşamasında. Bu kayıt arşivde yer tutucudur — buradan henüz hiçbir dosyaya ulaşılamaz. Proje hazır olduğunda detaylar yayınlanacaktır."
     }
+  },
+  {
+    "id": "TF-007",
+    "status": "development",
+    "category": "Games",
+    "version": "dev",
+    "tech": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "image": "assets/projects/sise-cevirme-cover.svg",
+    "title": {
+      "en": "Bottle Spin — Pass & Play Party Game",
+      "tr": "Şişe Çevirme — Pass & Play Parti Oyunu"
+    },
+    "description": {
+      "en": "Bottle Spin is a standalone pass-and-play party game for one device: add 2-8 players around a table, spin the bottle, and the chosen player draws a Truth or Dare card (Light or Deep levels), with scores kept on screen. It is currently in development; no live link is published from this archive entry.",
+      "tr": "Şişe Çevirme, tek cihazda oynanan bağımsız bir parti oyunudur: 2-8 oyuncuyu masanın etrafına dizin, şişeyi çevirin; seçilen oyuncu Doğruluk ya da Cesaret kartı çeker (Hafif/Derin seviyeleri) ve puanlar ekranda tutulur. Şu anda geliştirme aşamasındadır; bu arşiv kaydından canlı bağlantı yayınlanmaz."
+    },
+    "url": null,
+    "notes": {
+      "en": "Development record. No repository or file links are accessible from this archive entry.",
+      "tr": "Geliştirme kaydı. Bu arşiv kaydından depo veya dosya bağlantılarına ulaşılamaz."
+    }
   }
 ]
