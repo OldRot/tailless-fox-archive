@@ -35,7 +35,7 @@ const I18N = {
                 newsTitle: "LATEST UPDATES",
                 news1: "Accessibility: modal focus trap, labelled search, live result count and reduced-motion support.",
                 news2: "Security hardening: strict CSP, URL allowlist and pinned dependencies.",
-                news3: "Pano: AI meal analysis now works without an API key (text mode).",
+                news3: "Pano: text-based meal entry works without an API key or account setup.",
                 backToTop: "Back to top",
                 showingPrefix: "Showing:",
                 filesCount: "files",
@@ -111,7 +111,7 @@ const I18N = {
                 newsTitle: "SON GÜNCELLEMELER",
                 news1: "Erişilebilirlik: modal odak hapsi, etiketli arama, canlı sonuç sayacı ve azaltılmış hareket desteği.",
                 news2: "Güvenlik sıkılaştırma: katı CSP, URL izin listesi ve sabitlenmiş bağımlılıklar.",
-                news3: "Pano: AI yemek analizi artık API anahtarı olmadan da çalışıyor (metin modu).",
+                news3: "Pano: metin tabanlı öğün girişi API anahtarı ya da hesap kurulumu olmadan çalışıyor.",
                 backToTop: "Başa dön",
                 showingPrefix: "Gösterilen:",
                 filesCount: "kayıt",
@@ -189,8 +189,8 @@ const FALLBACK_PROJECTS = [
                     tr: "Pano — Kişisel Beslenme Takip Uygulaması"
                 },
                 description: {
-                    en: "Pano is a mobile-first personal nutrition tracking application designed for Apple devices. Meals can be added by photograph or by text. When available, an artificial intelligence model estimates calories and macronutrients; otherwise, a local food catalogue and USDA FoodData Central are used. Macronutrients can also be entered manually. Daily goals are configured through ready-made templates or a Mifflin–St Jeor calculator. Remaining calories and macronutrients, meal history, a seven-day chart and daily water intake are tracked on a single dashboard. Photographs are not stored as files on the server, and the application contains no advertising or third-party tracking.",
-                    tr: "Pano, Apple cihazları için tasarlanmış mobil öncelikli bir kişisel beslenme takip uygulamasıdır. Öğünler fotoğraf veya metin yoluyla eklenebilir. Kullanılabilir olduğunda yapay zekâ modeli kalori ve makro besinleri tahmin eder; aksi durumda yerel gıda kataloğu ve USDA FoodData Central kullanılır. Makro besinler manuel olarak da girilebilir. Günlük hedefler, hazır şablonlarla veya Mifflin–St Jeor hesaplayıcısıyla belirlenir. Kalan kalori ve makro besinler, öğün geçmişi, yedi günlük grafik ve günlük su tüketimi tek bir panelden takip edilir. Fotoğraflar sunucuda dosya olarak saklanmaz; uygulamada reklam veya üçüncü taraf izleme bulunmaz."
+                    en: "Pano is a mobile-first personal nutrition tracking application designed for Apple devices. Meals can be added by photograph or by text. Meals are filled in from the built-in food catalogue and USDA FoodData Central, with portion sizes stored per entry. Macronutrients can also be entered manually. Daily goals are configured through ready-made templates or a Mifflin–St Jeor calculator. Remaining calories and macronutrients, meal history, a seven-day chart and daily water intake are tracked on a single dashboard. Photographs are not stored as files on the server, and the application contains no advertising or third-party tracking.",
+                    tr: "Pano, Apple cihazları için tasarlanmış mobil öncelikli bir kişisel beslenme takip uygulamasıdır. Öğünler fotoğraf veya metin yoluyla eklenebilir. Öğünler yerleşik besin kataloğu ve USDA FoodData Central üzerinden kalori ve makro besinleriyle doldurulur; her kayıtta porsiyon bilgisi saklanır. Makro besinler manuel olarak da girilebilir. Günlük hedefler, hazır şablonlarla veya Mifflin–St Jeor hesaplayıcısıyla belirlenir. Kalan kalori ve makro besinler, öğün geçmişi, yedi günlük grafik ve günlük su tüketimi tek bir panelden takip edilir. Fotoğraflar sunucuda dosya olarak saklanmaz; uygulamada reklam veya üçüncü taraf izleme bulunmaz."
                 },
                 url: "https://nutrition-pwa.onrender.com",
                 notes: {
