@@ -1,0 +1,16 @@
+{
+  "name": "Bilardo — TAILLESS FOX",
+  "short_name": "Bilardo",
+  "description": "Arkadaşlarınla tarayıcıda 8 top bilardo. / 8-ball pool with friends in your browser.",
+  "lang": "tr",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#07130b",
+  "theme_color": "#0b3d1e",
+  "icons": [
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

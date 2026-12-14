@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Bilardo — TAILLESS FOX</title>
+<meta name="description" content="Arkadaşlarınla tarayıcıda bilardo: aynı cihazda 2 oyuncu, bilgisayara karşı veya online oda. / Play 8-ball pool with friends in your browser.">
+<meta name="theme-color" content="#0b3d1e">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-512.png">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/three.module.js",
+  "three/addons/": "./vendor/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<header class="topbar">
+  <a class="back" href="../../index.html">← TAILLESS FOX</a>
+  <h1>🎱 BİLARDO</h1>
+  <div class="top-actions">
+    <button id="camBtn" type="button" title="Kamera: 3B / Üstten">📷 3B</button>
+    <button id="soundBtn" type="button" title="Ses aç/kapat">🔊</button>
+    <button id="installBtn" type="button" class="hidden">⬇ Uygulamayı Kur</button>
+  </div>
+</header>
+
+<main>
+  <section class="scoreboard" aria-live="polite">
+    <div class="player" id="p0card">
+      <div class="pname"><span id="p0label">1. Oyuncu</span> <span class="group" id="p0group"></span></div>
+      <div class="pocketed" id="p0balls"></div>
+    </div>
+    <div class="turn" id="turnLabel">—</div>
+    <div class="player right" id="p1card">
+      <div class="pname"><span id="p1label">2. Oyuncu</span> <span class="group" id="p1group"></span></div>
+      <div class="pocketed" id="p1balls"></div>
+    </div>
+  </section>
+
+  <div id="boardWrap">
+    <canvas id="game" aria-label="Bilardo masası"></canvas>
+    <div id="toast" class="hidden"></div>
+    <div id="placeHint" class="hidden">Beyaz topu koymak için masaya dokun 🎱</div>
+  </div>
+
+  <section class="controls">
+    <div class="aim-row">
+      <button id="rotL" type="button" aria-label="Sola çevir">◀</button>
+      <div class="power">
+        <label for="power">Güç</label>
+        <input id="power" type="range" min="5" max="100" value="55">
+        <span id="powerVal">55%</span>
+      </div>
+      <button id="rotR" type="button" aria-label="Sağa çevir">▶</button>
+    </div>
+    <button id="shootBtn" type="button" class="shoot">VUR 🎱</button>
+    <p class="hint">Fareyle masanın üstünde gez: nişan. Telefonda sürükle: nişan çevir. Gücü ayarla, <b>VUR</b>'a bas.</p>
+  </section>
+
+  <section class="panel" id="modePanel">
+    <h2>Oyun Modu</h2>
+    <div class="row">
+      <label>Mod
+        <select id="modeSel">
+          <option value="local">2 Oyuncu (aynı cihaz)</option>
+          <option value="cpu" selected>Bilgisayara Karşı</option>
+          <option value="online">Online Oda (arkadaşınla)</option>
+        </select>
+      </label>
+      <label>1. Oyuncu <input id="name0" maxlength="14" value="Sen"></label>
+      <label id="name1Wrap">2. Oyuncu <input id="name1" maxlength="14" value="Arkadaş"></label>
+      <label id="diffWrap">Zorluk
+        <select id="difficulty">
+          <option value="easy">Kolay</option>
+          <option value="normal" selected>Normal</option>
+          <option value="hard">Zor</option>
+        </select>
+      </label>
+    </div>
+    <div class="row" id="onlineRow" class="hidden-row">
+      <label>Online sunucu (wss://…) <input id="serverUrl" placeholder="wss://bilardo-sunucu.onrender.com" size="34"></label>
+      <button id="createRoomBtn" type="button">Oda Kur</button>
+      <input id="roomCode" maxlength="6" placeholder="ODA KODU" size="8" style="text-transform:uppercase">
+      <button id="joinRoomBtn" type="button">Katıl</button>
+      <span id="roomInfo" class="mono"></span>
+    </div>
+    <div class="row">
+      <button id="newGameBtn" type="button" class="primary">↺ Yeni Oyun</button>
+      <button id="shareBtn" type="button">🔗 Arkadaşını Davet Et</button>
+    </div>
+    <details>
+      <summary>Kısaca kurallar (8 top)</summary>
+      <ul class="rules">
+        <li>İlk sokulan top (8 hariç) grubunu belirler: <b>katılar</b> (1-7) veya <b>şeritliler</b> (9-15).</li>
+        <li>Top sokarsan sıra sende kalır; sokamazsan sıra geçer.</li>
+        <li>Grubun bitince <b>8 topu</b> sok. Erken 8 top = faul, oyun biter (rakibe yazar).</li>
+        <li>Beyaz top düşerse (faul) topu istediğin yere koyarsın (<i>ball in hand</i>).</li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="panel small">
+    <h2>📱 Telefona kur</h2>
+    <p>Bu oyun bir PWA'dır: tarayıcıdan <b>“Uygulamayı Kur / Ana ekrana ekle”</b> ile kurulur.</p>
+    <p>🤖 Android: <a href="bilardo.apk" download style="color:var(--accent2);font-weight:700">bilardo.apk indir</a> (debug sürüm) ·
+    🍎 iOS: Safari → Paylaş → *Ana Ekrana Ekle* (PWA) ya da <code>mobile/</code> Capacitor projesiyle Xcode/TestFlight.</p>
+  </section>
+</main>
+<footer>TAILLESS FOX · Bilardo · Blender ile tasarlanmış masa (<code>assets/pool-table.glb</code>)</footer>
+<script type="module" src="game.js"></script>
+</body>
+</html>

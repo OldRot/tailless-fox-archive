@@ -1,0 +1,6 @@
+mobile/www/
+mobile/node_modules/
+mobile/android/.gradle/
+mobile/android/app/build/
+server/node_modules/
+*.blend1

@@ -1,0 +1,6 @@
+{
+  "appId": "com.taillessfox.bilardo",
+  "appName": "Bilardo",
+  "webDir": "www",
+  "server": { "androidScheme": "https" }
+}

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Bilardo</string>
+    <string name="title_activity_main">Bilardo</string>
+    <string name="package_name">com.taillessfox.bilardo</string>
+    <string name="custom_url_scheme">com.taillessfox.bilardo</string>
+</resources>
