@@ -181,7 +181,7 @@ function playerPull(){
   if (!myTurn()) return;
   if (mode === 'online') {
     if (isHost) hostResolve(myIndex);
-    else { send({t:'pull', by:myIndex}); showToast('Ev sahibine iletildi…', 1200); }
+    else { busy = true; updateUI(); send({t:'pull', by:myIndex}); showToast('Ev sahibine iletildi…', 1200); }
   } else doShot(current, resolveOutcome(current));
 }
 $('pullBtn').onclick = playerPull;
@@ -261,6 +261,7 @@ function connectWS(url){
     }
     if (m.t === 'peer-left') {
       peers.delete(m.role);
+      busy = false; updateUI(); // host ayrildiysa konuk tarafindaki kilidi kaldir
       showToast(`${m.name || 'Bir oyuncu'} ayrıldı.`, 2400);
       const btn = $('onlineStartBtn'); if (isHost) btn.disabled = peers.size < 2;
     }
