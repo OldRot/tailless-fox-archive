@@ -14,6 +14,7 @@ var PIPS = {
 };
 
 var playerCount = 4;
+var savedNames = [], savedTypes = []; // kisi sayisi degisince isim/tip secimlerini koru
 var players = [];       // { name, isBot, score }
 var current = 0;
 var round = 1;
@@ -53,16 +54,24 @@ function randDie() { return 1 + Math.floor(Math.random() * 6); }
 /* ---------- Kurulum ekranı ---------- */
 function renderSetupRows() {
   var box = $("playerRows");
+  // Kisi sayisi degisince yazilmis isim/tip secimlerini koru (satirlar yeniden kurulurken kaybolmasin)
+  var j;
+  var oldInputs = box.querySelectorAll('input[type="text"]');
+  var oldSelects = box.querySelectorAll("select");
+  for (j = 0; j < oldInputs.length; j++) savedNames[j] = oldInputs[j].value;
+  for (j = 0; j < oldSelects.length; j++) savedTypes[j] = oldSelects[j].value;
   box.innerHTML = "";
   for (var i = 0; i < playerCount; i++) {
     var row = document.createElement("div");
     row.className = "prow";
+    var nameVal = savedNames[i] !== undefined ? savedNames[i] : DEFAULT_NAMES[i];
+    var typeVal = savedTypes[i] || (DEFAULT_NAMES[i].indexOf("Bot") === 0 ? "bot" : "human");
     row.innerHTML =
       '<div class="avatar">' + EMOJIS[i] + "</div>" +
-      '<input type="text" id="name' + i + '" maxlength="14" value="' + DEFAULT_NAMES[i] + '" aria-label="Oyuncu adı">' +
+      '<input type="text" id="name' + i + '" maxlength="14" value="' + escapeHtml(nameVal) + '" aria-label="Oyuncu adı">' +
       '<select id="type' + i + '" aria-label="Oyuncu tipi">' +
-        '<option value="human">👤 İnsan</option>' +
-        '<option value="bot"' + (DEFAULT_NAMES[i].indexOf("Bot") === 0 ? " selected" : "") + ">🤖 Bot</option>" +
+        '<option value="human"' + (typeVal === "human" ? " selected" : "") + '>👤 İnsan</option>' +
+        '<option value="bot"' + (typeVal === "bot" ? " selected" : "") + ">🤖 Bot</option>" +
       "</select>";
     box.appendChild(row);
   }
