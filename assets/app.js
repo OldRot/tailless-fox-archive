@@ -36,6 +36,8 @@ const I18N = {
                 news1: "Accessibility: modal focus trap, labelled search, live result count and reduced-motion support.",
                 news2: "Security hardening: strict CSP, URL allowlist and pinned dependencies.",
                 news3: "Pano: text-based meal entry works without an API key or account setup.",
+                supportBtn: "☕ Support",
+                supportSoon: "Support page coming soon — the link will appear here once it is ready.",
                 backToTop: "Back to top",
                 showingPrefix: "Showing:",
                 filesCount: "files",
@@ -112,6 +114,8 @@ const I18N = {
                 news1: "Erişilebilirlik: modal odak hapsi, etiketli arama, canlı sonuç sayacı ve azaltılmış hareket desteği.",
                 news2: "Güvenlik sıkılaştırma: katı CSP, URL izin listesi ve sabitlenmiş bağımlılıklar.",
                 news3: "Pano: metin tabanlı öğün girişi API anahtarı ya da hesap kurulumu olmadan çalışıyor.",
+                supportBtn: "☕ Destek Ol",
+                supportSoon: "Destek sayfası yakında — hazır olunca bağlantı buraya gelecek.",
                 backToTop: "Başa dön",
                 showingPrefix: "Gösterilen:",
                 filesCount: "kayıt",
@@ -692,6 +696,7 @@ document.addEventListener("click", (e) => {
     else if (action === "home") resetFiltersAndHome();
     else if (action === "menu") toggleMobileSidebar();
     else if (action === "close-dossier") closeDossierModal();
+    else if (action === "support") { e.preventDefault(); showToast(t("supportSoon")); }
     else if (action === "scroll-top") {
         const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
