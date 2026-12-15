@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zar Balot Parti Oyunu 🎲</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <a class="backlink" href="../../index.html">← TAILLESS FOX</a>
+  <header>
+    <h1>🎲 Zar Balot Parti</h1>
+    <p>Aynı cihazda sırayla oyna · 100 puana ilk ulaşan kazanır!</p>
+  </header>
+
+  <!-- ====== KURULUM EKRANI ====== -->
+  <section class="card" id="setupScreen">
+    <h2>👥 Kaç kişi oynuyor?</h2>
+    <div class="seg" id="countSeg">
+      <button type="button" data-count="2">2 kişi</button>
+      <button type="button" data-count="3">3 kişi</button>
+      <button type="button" data-count="4" class="active">4 kişi</button>
+    </div>
+    <div id="playerRows"></div>
+    <button class="big-btn" id="startBtn" type="button">Oyunu Başlat ▶</button>
+    <details style="margin-top:14px">
+      <summary>❓ Nasıl oynanır?</summary>
+      <ul>
+        <li>Sıra sana gelince <b>Zar At</b> düğmesine bas. İki zar sallanır.</li>
+        <li>Zarların toplamı kadar puan alırsın.</li>
+        <li><b>Çift zar:</b> +10 bonus puan 🎉</li>
+        <li><b>Toplam 7:</b> “Şanslı 7” +7 bonus 🍀</li>
+        <li><b>6 + 6 (BALOT!):</b> +10 çift bonusu +15 ekstra = toplam 37 puan! 👑</li>
+        <li>100 puana ilk ulaşan oyunu kazanır. İyi eğlenceler!</li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- ====== OYUN EKRANI ====== -->
+  <section id="gameScreen" class="hidden">
+    <div class="topbar">
+      <span class="pill" id="roundPill">Tur 1</span>
+      <span class="pill">🎯 Hedef: 100 puan</span>
+      <button class="ghost-btn" id="restartBtn" type="button">↺ Yeniden</button>
+    </div>
+
+    <div class="card">
+      <div id="scoreboard"></div>
+    </div>
+
+    <div class="card stage">
+      <div id="turnText">Sıra sende!</div>
+      <div id="botNote"></div>
+      <div class="dice-row">
+        <div class="die" id="die1"></div>
+        <div class="die" id="die2"></div>
+      </div>
+      <div id="resultText">Zarları sallamak için düğmeye bas 👇</div>
+      <button class="big-btn" id="rollBtn" type="button">🎲 Zar At</button>
+    </div>
+
+    <div class="card">
+      <h2>📜 Tur kaydı</h2>
+      <ul id="log"><li>Henüz zar atılmadı.</li></ul>
+    </div>
+  </section>
+
+  <!--
+    💰 GELİR ALANLARI (ileride aktif edilecek — şimdilik placeholder):
+    1) AdSense: Onay sonrası AdSense reklam kodunu aşağıdaki .ad-slot div'inin içine yapıştır.
+    2) Bağış: .donate linkinin href alanına Ko-fi / Buy Me a Coffee / Papara-IBAN sayfanın linkini yaz.
+  -->
+  <a class="donate" href="#bagis" id="donateLink">☕ Beğendin mi? Bir kahve ısmarla (bağış yakında)</a>
+  <div class="ad-slot" id="adSlot">📢 Reklam alanı yakında burada olacak</div>
+</div>
+
+<!-- ====== KAZANAN EKRANI ====== -->
+<div id="winnerOverlay" class="hidden">
+  <div class="winner-box">
+    <div class="trophy">🏆</div>
+    <h2 id="winnerTitle">Kazanan!</h2>
+    <p id="winnerSub"></p>
+    <ul class="final-scores" id="finalScores"></ul>
+    <button class="big-btn" id="playAgainBtn" type="button">🔁 Tekrar Oyna</button>
+    <button class="ghost-btn" id="backSetupBtn" type="button" style="color:#511b78;border-color:#d9cfee;background:#f6f3ff;margin-top:10px">👥 Oyuncu ayarlarına dön</button>
+  </div>
+</div>
+
+<script src="game.js" defer></script>
+</body>
+</html>

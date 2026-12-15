@@ -223,5 +223,30 @@
       "en": "Live on this site under Games. Completely virtual cartoon party game — no real weapon involved. Online rooms (up to 12 players) use the shared relay server in games/bilardo/server; deploy it as a separate Render Web Service and enter its wss:// address in the game. The Blender source (games/rulet/blender/build_revolver.py) regenerates the revolver model (assets/revolver.glb) and cover art.",
       "tr": "Bu sitede Oyunlar altında yayında. Tamamen sanal, çizgi film tarzı bir parti oyunudur — gerçek bir silah içermez. Online odalar (en fazla 12 oyuncu) games/bilardo/server içindeki paylaşılan relay sunucusunu kullanır; ayrı bir Render Web Service olarak yayınlanmalı ve wss:// adresi oyuna girilmelidir. Blender kaynağı (games/rulet/blender/build_revolver.py) revolver modelini (assets/revolver.glb) ve kapak görselini yeniden üretir."
     }
+  },
+  {
+    "id": "TF-010",
+    "status": "live",
+    "category": "Games",
+    "version": "v1.0.0",
+    "tech": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "image": "assets/projects/zar-balot-cover.svg",
+    "title": {
+      "en": "Zar Balot — Dice Party Game",
+      "tr": "Zar Balot — Zar Parti Oyunu"
+    },
+    "description": {
+      "en": "A pass-and-play dice party game for 2-4 players on one device: roll two dice on your turn, doubles earn +10, a total of 7 earns +7, and double six (BALOT) pays out big. Human and bot players can mix freely; first to 100 points wins, with a running scoreboard, turn log and winner celebration.",
+      "tr": "Tek cihazda 2-4 kişinin sırayla oynadığı zar parti oyunu: sıran gelince iki zar at, çifte +10, toplam 7'ye +7, çift altı (BALOT) büyük ödül. İnsan ve bot oyuncular karışık oynayabilir; 100 puana ilk ulaşan kazanır — canlı skor tablosu, tur kaydı ve kazanan kutlaması ile."
+    },
+    "url": "games/zar-balot/",
+    "notes": {
+      "en": "Live on this site under Games. Single-device pass-and-play (no server needed). Ad and donation slots on the game page are placeholders for a later step.",
+      "tr": "Bu sitede Oyunlar altında yayında. Tek cihazda geçişli oynanır (sunucu gerekmez). Oyun sayfasındaki reklam ve bağış alanları sonraki adım için yer tutucudur."
+    }
   }
 ]
