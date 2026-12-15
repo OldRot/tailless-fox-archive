@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Tree Gallery — prosedürel ağaçlar">
+  <defs>
+    <linearGradient id="tg-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#101d3d"/><stop offset="0.55" stop-color="#27436e"/><stop offset="1" stop-color="#7a5a83"/>
+    </linearGradient>
+    <linearGradient id="tg-ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2e5d3a"/><stop offset="1" stop-color="#17301f"/>
+    </linearGradient>
+    <radialGradient id="tg-moon" cx="0.4" cy="0.4" r="0.8">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfdcff"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#tg-sky)"/>
+  <g fill="#ffffff">
+    <circle cx="70" cy="45" r="2.2"/><circle cx="150" cy="90" r="1.6"/><circle cx="235" cy="40" r="2.6"/><circle cx="60" cy="150" r="1.5"/>
+    <circle cx="320" cy="70" r="1.8"/><circle cx="410" cy="35" r="2.2"/><circle cx="520" cy="80" r="1.6"/><circle cx="610" cy="45" r="2.4"/>
+    <circle cx="455" cy="120" r="1.5"/><circle cx="180" cy="140" r="1.7"/><circle cx="690" cy="130" r="1.8"/><circle cx="120" cy="200" r="1.4"/>
+    <circle cx="560" cy="170" r="1.5"/><circle cx="370" cy="110" r="1.4"/><circle cx="740" cy="75" r="2.0"/><circle cx="40" cy="250" r="1.5"/>
+  </g>
+  <circle cx="665" cy="95" r="42" fill="url(#tg-moon)"/>
+  <circle cx="650" cy="82" r="7" fill="#b9c8ee" opacity=".55"/><circle cx="680" cy="108" r="5" fill="#b9c8ee" opacity=".45"/>
+  <path d="M0 330 Q 220 290 430 322 T 800 318 L800 450 L0 450 Z" fill="url(#tg-ground)"/>
+  <path d="M0 360 Q 260 330 520 356 T 800 352 L800 450 L0 450 Z" fill="#122619" opacity=".8"/>
+  <!-- distant pines -->
+  <g fill="#1d4028">
+    <path d="M88 330 l26 -78 l26 78 Z"/><path d="M700 322 l22 -66 l22 66 Z"/><path d="M640 338 l16 -52 l16 52 Z"/>
+  </g>
+  <!-- hero tree -->
+  <g>
+    <path d="M292 392 q6 -70 16 -118 q4 -18 14 -26 q-4 30 4 44 q10 18 12 44 q3 30 10 56 Z" fill="#5a3d22"/>
+    <path d="M318 300 q-38 -26 -66 -18 q26 26 58 30 Z" fill="#5a3d22"/>
+    <path d="M330 282 q34 -30 62 -24 q-24 28 -54 32 Z" fill="#664627"/>
+    <path d="M300 400 q-26 6 -40 20 q22 2 38 -6 Z" fill="#4a3018"/>
+    <path d="M340 402 q26 4 42 18 q-22 4 -40 -4 Z" fill="#4a3018"/>
+    <g>
+      <circle cx="330" cy="205" r="86" fill="#2d6b34"/>
+      <circle cx="255" cy="245" r="58" fill="#357c3b"/>
+      <circle cx="405" cy="240" r="62" fill="#2a6330"/>
+      <circle cx="300" cy="160" r="54" fill="#3f8a44"/>
+      <circle cx="365" cy="165" r="50" fill="#357c3b"/>
+      <circle cx="330" cy="215" r="64" fill="#2f7438"/>
+      <circle cx="285" cy="195" r="14" fill="#54a85c"/>
+      <circle cx="365" cy="185" r="11" fill="#63b76a"/>
+      <circle cx="325" cy="235" r="9" fill="#54a85c"/>
+      <circle cx="255" cy="245" r="7" fill="#7cc483"/>
+      <circle cx="405" cy="240" r="8" fill="#7cc483"/>
+    </g>
+    <g fill="#8fd694">
+      <path d="M210 405 q4 -18 0 -26 q8 8 8 26 Z"/><path d="M225 408 q3 -14 0 -20 q6 6 6 20 Z"/>
+      <path d="M470 402 q4 -18 0 -26 q8 8 8 26 Z"/><path d="M455 405 q3 -14 0 -20 q6 6 6 20 Z"/>
+      <path d="M380 412 q4 -16 0 -23 q7 7 7 23 Z"/>
+    </g>
+    <g fill="#e8734a"><circle cx="240" cy="210" r="6"/><circle cx="420" cy="225" r="6"/><circle cx="330" cy="150" r="6"/></g>
+    <g fill="#f6d75e"><circle cx="300" cy="285" r="4"/><circle cx="375" cy="285" r="4"/><circle cx="290" cy="180" r="4"/></g>
+  </g>
+  <g font-family="Verdana, sans-serif" font-weight="bold">
+    <text x="36" y="430" font-size="26" fill="#dff2df">🌳 Tree Gallery</text>
+  </g>
+</svg>

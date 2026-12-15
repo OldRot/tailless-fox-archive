@@ -248,5 +248,31 @@
       "en": "Live on this site under Games. Single-device pass-and-play (no server needed). Ad and donation slots on the game page are placeholders for a later step.",
       "tr": "Bu sitede Oyunlar altında yayında. Tek cihazda geçişli oynanır (sunucu gerekmez). Oyun sayfasındaki reklam ve bağış alanları sonraki adım için yer tutucudur."
     }
+  },
+  {
+    "id": "TF-011",
+    "status": "live",
+    "category": "Web Apps",
+    "version": "v1.0.0",
+    "tech": [
+      "HTML",
+      "CSS",
+      "SVG",
+      "JavaScript"
+    ],
+    "image": "assets/projects/tree-gallery-cover.svg",
+    "title": {
+      "en": "Tree Gallery — Procedural Trees in 3D",
+      "tr": "Ağaç Galerisi — 3B Prosedürel Ağaçlar"
+    },
+    "description": {
+      "en": "A living gallery of procedurally modeled trees built with the Sculta modeling engine and Blender. Each tree is generated from code — curved trunks, branching limbs and clustered canopies — then rendered from multiple angles for browsing. New specimens are added as the generator improves.",
+      "tr": "Sculta modelleme motoru ve Blender ile koddan üretilmiş ağaçların canlı galerisi. Her ağaç; eğri gövdeler, dallanan kollar ve kümelenmiş taç yapraklarla prosedürel olarak üretilir ve birden çok açıdan görüntülenir. Üretici geliştikçe yeni örnekler eklenir."
+    },
+    "url": "trees.html",
+    "notes": {
+      "en": "Original tree models generated with Sculta and Blender. Open the gallery to browse full-screen renders of each specimen.",
+      "tr": "Sculta ve Blender ile üretilmiş özgün ağaç modelleri. Örneklerin tam ekran görüntülerini görmek için galeriyi açın."
+    }
   }
 ]

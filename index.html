@@ -46,6 +46,12 @@
     <script src="assets/theme-init.js"></script>
     <!-- Fonts are self-hosted (Inter + JetBrains Mono, latin + latin-ext subsets in assets/fonts/) -->
     <link rel="stylesheet" href="assets/app.css">
+    <style>
+        .support-cute{display:inline-block;padding:.55rem 1.2rem;border-radius:999px;font-size:.85rem;font-weight:800;color:#fff;text-decoration:none;background:linear-gradient(135deg,#ec4899,#f472b6);box-shadow:0 4px 14px rgba(236,72,153,.45),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .18s ease,box-shadow .18s ease}
+        .support-cute:hover{transform:translateY(-2px) scale(1.06) rotate(-1.5deg);box-shadow:0 8px 22px rgba(236,72,153,.55),inset 0 1px 0 rgba(255,255,255,.4)}
+        .support-cute:active{transform:scale(.97)}
+        .support-cute::after{content:"💗";margin-left:.45em;font-size:.8em}
+    </style>
 </head>
 <body class="min-h-screen flex flex-col">
     <a href="#mainContent" id="skipLink" class="skip-link">Skip to main content</a>
@@ -144,10 +150,9 @@
                 </p>
                 <div class="text-[11px] mono-font space-y-1">
                     <div><a href="https://github.com/OldRot" target="_blank" rel="noopener noreferrer" class="scp-link font-bold">GitHub: @OldRot ↗</a></div>
-                    <div><a href="trees.html" class="scp-link font-bold">🌳 Tree Gallery / Ağaç Galerisi</a></div>
                     <div style="margin-top:8px;">
                         <!-- DESTEK OL: gercek bagis URL'i sabah Ko-fi hesabi acilinca href'e yazilacak -->
-                        <a href="#destek" data-action="support" class="inline-block px-3 py-1.5 rounded text-xs font-bold text-white" style="background:#c94e1f;" data-i18n="supportBtn">☕ Support</a>
+                        <a href="#destek" data-action="support" class="support-cute" data-i18n="supportBtn">☕ Support</a>
                     </div>
                 </div>
             </div>
@@ -232,7 +237,7 @@
                 Personal Software &amp; Project Repository — Rot &copy; 2026
             </div>
             <div class="mono-font">
-                <a href="https://github.com/OldRot" target="_blank" rel="noopener noreferrer" class="scp-link font-bold">GitHub: @OldRot ↗</a> · <a href="#destek" data-action="support" class="scp-link font-bold" data-i18n="supportBtn">☕ Support</a> · <a href="privacy.html" class="scp-link font-bold">Privacy / Gizlilik</a> · <a href="trees.html" class="scp-link font-bold">🌳 Tree Gallery / Ağaç Galerisi</a>
+                <a href="https://github.com/OldRot" target="_blank" rel="noopener noreferrer" class="scp-link font-bold">GitHub: @OldRot ↗</a> · <a href="#destek" data-action="support" class="scp-link font-bold" data-i18n="supportBtn">☕ Support</a> · <a href="privacy.html" class="scp-link font-bold">Privacy / Gizlilik</a>
             </div>
         </div>
     </footer>
