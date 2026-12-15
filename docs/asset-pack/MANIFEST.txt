@@ -1,0 +1,34 @@
+﻿TAILLESS FOX Blender Paketi â€” MANIFEST
+Uretim: 2026-12-15 03:51
+
+    357439  cf9f3894367d0e112ac2bfb0f0b479a8340ccb2decc5b2ff1580f92595416ad3  bilardo\bilardo.blend
+      8148  5bad43a61d2e7cdac70d5390167c6e4f070c7d2cd2835faf9fb5ca324d94c183  bilardo\build_pool_table.py
+    388996  3bee22ac36fc7250ddcfb460be05193339d12ce6597a250bb0966a69f3bebf18  bilardo\pool-table.glb
+      1078  fe398310d2c8785d42e5156c700faf39d9c4402f046450b0611d8a5b10fed2b0  LICENSE.txt
+     18016  89e847f6d775d6cfcc07cc48cfbd22211dd410ba08a88dd639693ffbc3fb440c  ot-trees\build_trees.py
+     58232  ca2ba94c9b6c33af4e47cb95058ad31ba9121ec7f2662cc6f95b98f795ab3de5  ot-trees\tree_beech.glb
+    197868  7bf7f535ccb49939f59e4e26f1402f5869dd8f06bd6a15c64abf32375cf05b28  ot-trees\tree_birch.glb
+     59320  0fb01cbe70d40611ed4657dc6d467e7a09a494ec002a785c7ea9402ca733a2db  ot-trees\tree_cherry.glb
+     68544  73362d964a5d8c6da5121acd0ddf41722667e07a970f320b8eb749458e4a537f  ot-trees\tree_chestnut.glb
+     41484  a30fb9890ef457f96f9739628eb5deb7eac7b5da554e0b61f524d055c6f4d423  ot-trees\tree_cypress.glb
+     59264  400999caf03d986827a6a77b0054d13d7a64dcd37cb0be2dfae1e64b0979bac4  ot-trees\tree_elm.glb
+     59276  1282873eab2126469274fa4410eec4e163aad8f9148c42a7fee86563cd4a8f2c  ot-trees\tree_linden.glb
+     69620  a9b6d07388e5ab0053ed9e4517374455a66ecd46d7176f57ea91ceab3132ee81  ot-trees\tree_maple.glb
+     79844  6c8a5643afd433360dbb12d2e8413e79d8c817541b9c4071b046bf8d5c50990d  ot-trees\tree_oak.glb
+    101520  8b22f730c310392bac5a5af46d14768eb59fd307bf3f64b0edc42f7e66f355aa  ot-trees\tree_palm.glb
+    309252  c7100f27e39a9a019c35702e5f4c5a4539234c8ab0cdebe9bd71c623a590f86a  ot-trees\tree_pine.glb
+     49712  8995f75ba553ce2e5ab7e7c79429d8dba5556251085bafda2d5a4dbe460bc0f7  ot-trees\tree_poplar.glb
+    307128  c74050d0eaaed0d7cc9b6e5cf06f664369341d373f53fe179c09cd7899d304af  ot-trees\tree_spruce.glb
+    125632  a5227235356173713e828bfbabe3be4829076e4cd0c8d7044a5884571cc9dddb  ot-trees\tree_willow.glb
+    121937  ef31e11e35a98dff2b775d51b8da897612c6536bc8ab1a542e63569d420819b1  ot-trees\trees.blend
+     38396  87815b3f2ff7be2087e7c69553e83829e84ea634b1f5f37800897c584e0a317c  ot-vehicle\build_offroad_vehicle.py
+    988347  19374f6d48d4a5057897a7bfb938ec543c8f791db57e06b5cee93a97c83cf057  ot-vehicle\offroad_suv.blend
+   1126464  9ff3603b5b1c91671d474c41b56d5aa4e188dc79ac8f742552c7c99910066e6c  ot-vehicle\offroad_suv_body_high.glb
+    550680  03bea7f52204878054b74c4273851a913f010e2b0e0bc1043d0e8f98e189deee  ot-vehicle\offroad_suv_body_lod.glb
+    587948  97fbabffeae3fd381cf32425103ca1424464a1fe6e594d9d2fd265374d21a61b  ot-vehicle\offroad_suv_wheel.glb
+      1715  24c9bafb7e473436f394d8b7933f98b128dbef99f3d83db750d4d62f15687eda  README.txt
+      6564  08013065300ebf7563d2aa323799d497c28a74f69dc56430288b4fc8d896cc65  revolver\build_revolver.py
+    120988  e37c9c4f2860fae9d91b84a1f97926bb4bffcba78df51542ae843e1c122aa92e  revolver\revolver.glb
+    114085  69307856153f146cd73bb68e96d0eddf3760f2030dbaba5d4c886e51fe676c31  revolver\rulet.blend
+
+TOPLAM (aciklamamis): 5,74 MB
