@@ -87,7 +87,7 @@ const cueBall=()=>balls.find(b=>b.num===0);
 // ---------- durуm ----------
 let mode='cpu';                 // local | cpu | online
 let current=0, groups=[null,null], winner=null, busy=false, placing=false;
-let aimAngle=0, firstHit=null, hitCushion=false, myRole=null, isHost=false, ws=null, roomCode=null;
+let aimAngle=0, firstHit=null, hitCushion=false, myRole=null, isHost=false, ws=null, roomCode=null, guestPresent=false;
 let names=['Sen','Bilgisayar'];
 
 const groupOf=n=> n===8?'eight':(n<8?'solid':'stripe');
@@ -213,6 +213,7 @@ function resolveShot(){
   if(!keep) current=1-p;
   if(st.scratched){ msg=`Faul! Beyaz düştü — ${names[current]} topu koyacak.`; $('placeHint').classList.remove('hidden'); }
   if(eightPending()) msg+=` Sıradaki: 8 top!`;
+  if(mode==='online'&&isHost&&!guestPresent&&current===1) current=0; // atis surerken ayrilan konugun sirasi hosta doner
   showToast(msg,3400); updateHUD();
   busy=false;
   if(mode==='online'&&isHost) sendState();
@@ -411,7 +412,7 @@ function connectWS(url){
     let m; try{m=JSON.parse(ev.data);}catch(e){return;}
     if(m.t==='joined'){ roomCode=m.room; $('roomInfo').textContent='Oda: '+m.room+(isHost?' (ev sahibi)':''); showToast(isHost?`Oda kuruldu: ${m.room} — linki paylaş!`:'Odaya katıldın!',3000); }
     if(m.t==='start'){ myRole=m.role; isHost=(m.role===0); names=[m.names?.[0]||$('name0').value||'1. Oyuncu',m.names?.[1]||'2. Oyuncu']; rack(m.rack); current=0;groups=[null,null];winner=null;placing=false;busy=false; updateHUD(); showToast('Oyun başladı! Sıra 1. oyuncuda.',3000); }
-    if(m.t==='peer-joined'&&isHost){ names[1]=m.name||names[1]; showToast(`${names[1]} odaya katıldı! Oyun başlıyor 🎱`,3000); setTimeout(()=>newGame(),350); }
+    if(m.t==='peer-joined'&&isHost){ guestPresent=true; names[1]=m.name||names[1]; showToast(`${names[1]} odaya katıldı! Oyun başlıyor 🎱`,3000); setTimeout(()=>newGame(),350); }
     if(m.t==='shot'&&isHost){ if(current===m.by) applyShot(m.angle,m.power); }
     if(m.t==='place'&&isHost){ const cb2=cueBall(); if(cb2){ cb2.pocketed=false; cb2.x=m.x; cb2.z=m.z; cb2.vx=cb2.vz=0; cb2.mesh.visible=true; cb2.mesh.position.set(m.x,R,m.z);} placing=false; sendState(); }
     if(m.t==='state'){ applyState(m); if(m.turnMsg) showToast(m.turnMsg,2600); }
@@ -425,9 +426,19 @@ function connectWS(url){
         updateHUD();
         showToast('Ev sahibi ayrıldı — oyun sıfırlandı. Yeni oda kurabilirsin.',4000);
       } else if(mode==='online'&&isHost&&(leftRole===1||leftRole===undefined)){
-        // Konuk ayrildi: sira konuktaysa hosta geri ver, oyun kilitlenmesin
-        if(current===1) current=0;
-        busy=false; updateHUD();
+        // Konuk ayrildi: atis suruyorsa dokunma (cozumde sira hosta doner); degilse sirayi geri al
+        guestPresent=false;
+        if(!busy){
+          if(current===1) current=0;
+          if(placing){
+            // Konuk top koyma sirasindayken ayrildi: beyaz topu geri koy, bekleme durumunu kaldir
+            placing=false;
+            const cb=cueBall();
+            if(cb){ cb.pocketed=false; cb.x=-HL*0.5; cb.z=0; cb.vx=0; cb.vz=0; cb.mesh.visible=true; cb.mesh.position.set(cb.x,R,cb.z); }
+            $('placeHint').classList.add('hidden');
+          }
+        }
+        updateHUD();
         showToast('Rakip ayrıldı.',3000);
       } else {
         showToast('Rakipten ayrıldı.',3000);
