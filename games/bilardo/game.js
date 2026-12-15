@@ -8,7 +8,7 @@ const $ = id => document.getElementById(id);
 const HL = 1.27, HW = 0.635, R = 0.0286;
 const POCKETS = [
   {x:-HL, z:-HW, r:0.068}, {x:HL, z:-HW, r:0.068}, {x:-HL, z:HW, r:0.068}, {x:HL, z:HW, r:0.068},
-  {x:0, z:-HW-0.015, r:0.060}, {x:0, z:HW+0.015, r:0.060},
+  {x:0, z:-HW, r:0.060}, {x:0, z:HW, r:0.060},
 ];
 const BALL_COLORS = {0:'#f5f2ea',1:'#f7d117',2:'#2450c8',3:'#d62222',4:'#5b2a86',5:'#ef7d1a',6:'#177245',7:'#7a1f1f',8:'#161616'};
 for (let n=9;n<=15;n++) BALL_COLORS[n]=BALL_COLORS[n-8];
@@ -135,7 +135,10 @@ function stepPhysics(dt){
       for(const p of POCKETS){
         const pastZ = p.z<0 ? b.z < -HW+R : b.z > HW-R;
         const pastX = p.x<0 ? b.x < -HL+R : b.x > HL-R;
-        if((pastZ && Math.abs(b.x-p.x) < p.r) || (pastX && Math.abs(b.z-p.z) < p.r)){
+        const outZ = p.z<0 ? b.vz<0 : b.vz>0;
+        const outX = p.x<0 ? b.vx<0 : b.vx>0;
+        const nearMouth = Math.hypot(b.x-p.x, b.z-p.z) < p.r + 0.03;
+        if(nearMouth && ((pastZ && outZ) || (pastX && outX))){
           b.pocketed=true; b.vx=0; b.vz=0; b.mesh.visible=false; mouth=true; if(b.num>0){onPocket(b);} else {onScratch();} click(.5,300); break;
         }
       }

@@ -8,7 +8,7 @@ Kaynak repo: `~/.opencode/Workspace/fps-godot` (DEADZONE). Sitede önceden ağa�
 | # | Tür | Model | Durum |
 |---|---|---|---|
 | 1 | Kızılağaç (Alder) | `assets/trees/tree_alder.glb` (302.280 B) | ✔ Yayında — `assets/trees/tree-alder.png` (Blender render, yükseklik ~10,8 m) |
-| 2 | Kayın (Beech) | `assets/trees/tree_beech.glb` (464.968 B) | ⏳ Sıradaki |
+| 2 | Kayın (Beech) | `assets/trees/tree_beech.glb` (464.968 B) | ✔ Yayında — `assets/trees/tree-beech.png` (yükseklik ~11,6 m) |
 | 3 | Huş (Birch) | `assets/trees/tree_birch.glb` (533.016 B) | ⏳ |
 | 4 | Ihlamur (Linden) | `assets/trees/tree_linden.glb` (562.740 B) | ⏳ |
 | 5 | Akçaağaç (Maple) | `assets/trees/tree_maple.glb` (392.732 B) | ⏳ |
