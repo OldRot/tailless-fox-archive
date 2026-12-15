@@ -182,8 +182,16 @@ function resolveShot(){
     showToast(msg,6000); updateHUD(); busy=false; return;
   }
   const legallyPocketed=st.pocketed.filter(n=>groupOf(n)===groups[p]);
-  keep=legallyPocketed.length>0&&!st.scratched;
+  // ilk temas faulu: grup belliyken once rakip gruba (ya da 8'e erken) vurmak
+  let wrongFirst=false;
+  if(firstHit!==null){
+    if(st.onEightBefore) wrongFirst = firstHit!==8;
+    else if(st.groupBefore) wrongFirst = groupOf(firstHit)!==st.groupBefore;
+    else wrongFirst = firstHit===8; // acik masa: once 8'e vurmak faul
+  }
+  keep=legallyPocketed.length>0&&!st.scratched&&!wrongFirst;
   if(st.scratched){ placing=true; } // sira asagida rakibe gecer; topu o koyar (ball in hand)
+  else if(wrongFirst){ msg='Faul: önce yanlış topa vurdu!'; }
   else if(firstHit===null){ msg='Faul: topa vurulmadı!'; }
   else if(!keep){ msg=`${names[p]} sokamadı.`; }
   else { msg=`Güzel atış! Sıra yine ${names[p]}'de 🎱`; }
@@ -200,7 +208,7 @@ const eightPending=()=> groups[current]&&legalBallsFor(current).length===0;
 // ---------- atis ----------
 function applyShot(angle,power01){
   const cb=cueBall(); if(!cb||cb.pocketed) return;
-  shotStats={pocketed:[],scratched:false}; firstHit=null; hitCushion=false;
+  shotStats={pocketed:[],scratched:false, groupBefore:groups[current], onEightBefore:!!(groups[current]&&legalBallsFor(current).length===0)}; firstHit=null; hitCushion=false;
   const speed=0.7+power01*2.9;
   cb.vx=Math.cos(angle)*speed; cb.vz=Math.sin(angle)*speed;
   busy=true;
