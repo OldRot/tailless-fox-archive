@@ -1,0 +1,3 @@
+[
+  { "ad": "ornek-site-baslik", "url": "https://example.com/", "desen": "<title>([^<]+)</title>" }
+]
