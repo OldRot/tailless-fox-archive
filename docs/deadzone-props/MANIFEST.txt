@@ -1,0 +1,12 @@
+DEADZONE (fps-godot) tesis prop paketi — MANIFEST
+Uretim: 2026-12-15 gece (Blender 5.3, tools/build_facility_props.py)
+Not: Dosyalar fps-godot projesinde yerel durur (bu klasorde git reposu yok); script bu repoda yedeklidir.
+
+       29896  68cadc9b3c786c85b209c7c6cbd9000e4a71f71895c656635a16ffbcef4c21f5  assets/props_blender/locker.glb
+      107476  434b4890501c871795af13fea4d3e3857dac9fe376e9bdcf36b8eef7ee872791  assets/props_blender/generator.glb
+      104968  a1361671b0fe180b84cb5e88b7791f03432aa47d407603f30950bae22981ef25  assets/props_blender/document_safe.glb
+      137641  0dc552840f0eff962b041577d1bcc89761663a876bab08357acca3523f1351c5  assets/props_blender/facility_props_source.blend
+     1019240  cbf70eb769ad22f86d3db396a5ab74437355622b02900cc51d20211e9294400e  facility_props_view.png
+       11504  745c21cf4b3e91a6faea26c8799384ec5b489a56b4bd62c2172817148ee895a0  tools/build_facility_props.py
+
+TOPLAM: 1378 KB
