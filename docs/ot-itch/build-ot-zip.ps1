@@ -20,8 +20,19 @@ Copy-Item (Join-Path $build 'OT.pck') $stageRoot
 Copy-Item (Join-Path $PSScriptRoot 'README-itch.txt') $stageRoot
 
 $lines = @('OT Prototype — itch Windows zip MANIFEST', ('Uretim: ' + (Get-Date -Format 'yyyy-MM-dd HH:mm')), '')
-$lines += 'NOT: Zip, build/windows altindaki mevcut build (2026-12-14) icerir.'
-$lines += 'Kaynakta build sonrasi degisiklikler olabilir; yuklemeden once gerekirse yeniden export et.'
+$otRepo = Join-Path $otDir 'ot-prototype'
+$headLine = git -C $otRepo log -1 --format="%h %ci %s" 2>$null
+if ($headLine) { $lines += "OT kaynak HEAD: $headLine" }
+$exeInfo = Get-Item (Join-Path $build 'OT.exe')
+$lines += ('Build zamani (OT.exe): ' + $exeInfo.LastWriteTime.ToString('yyyy-MM-dd HH:mm'))
+$dirty = @(git -C $otRepo status --porcelain 2>$null)
+if ($dirty.Count -eq 0) { $lines += 'Calisma agaci: temiz (build bu HEADden olabilir)' }
+else {
+  $lines += ('Calisma agaci: KIRLI ({0} dosya) — build bu durumu icermeyebilir:' -f $dirty.Count)
+  foreach ($d in $dirty) { $lines += "  $d" }
+}
+$lines += 'NOT: Zip, build/windows altindaki mevcut build icerir.'
+$lines += 'Baslik satirlarindaki HEAD/build zamani ve kirli listesi uyumsuzsa sabah yeniden export onerilir (EXPORT-CHECKLIST.md).'
 $lines += ''
 $total = 0
 Get-ChildItem $stageRoot -File | Sort-Object Name | ForEach-Object {

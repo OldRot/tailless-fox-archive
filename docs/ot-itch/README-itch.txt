@@ -16,3 +16,4 @@ itch.io yükleme notları (sabah, hesap adımında):
 Dürüstlük notu: Bu zip 2026-12-14 22:24 tarihli build'i içerir. Kaynakta o tarihten
 sonra küçük değişiklikler var (bkz. MANIFEST.txt); yüklemeden önce istersen Godot'ta
 yeniden export edip zip'i bu scriptle tazeleyebilirsin.
+Adım adım akış: docs/ot-itch/EXPORT-CHECKLIST.md (değişiklik özeti: SOURCE-CHANGES.md).
