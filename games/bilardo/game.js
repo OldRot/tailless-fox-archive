@@ -86,7 +86,7 @@ const cueBall=()=>balls.find(b=>b.num===0);
 
 // ---------- durуm ----------
 let mode='cpu';                 // local | cpu | online
-let current=0, groups=[null,null], pocketedCount=[0,0], winner=null, busy=false, placing=false;
+let current=0, groups=[null,null], winner=null, busy=false, placing=false;
 let aimAngle=0, firstHit=null, hitCushion=false, myRole=null, isHost=false, ws=null, roomCode=null;
 let names=['Sen','Bilgisayar'];
 
@@ -182,7 +182,6 @@ function resolveShot(){
     showToast(msg,6000); updateHUD(); busy=false; return;
   }
   const legallyPocketed=st.pocketed.filter(n=>groupOf(n)===groups[p]);
-  for(const n of st.pocketed) if(n!==8) pocketedCount[p]++;
   keep=legallyPocketed.length>0&&!st.scratched;
   if(st.scratched){ placing=true; } // sira asagida rakibe gecer; topu o koyar (ball in hand)
   else if(firstHit===null){ msg='Faul: topa vurulmadı!'; }
@@ -314,9 +313,7 @@ function updateHUD(){
     $('p'+p+'label').textContent=names[p];
     $('p'+p+'group').textContent=groups[p]?(groups[p]==='solid'?'⚪ Katılar':'🟡 Şeritler'):(winner?'':'🎱 Açık masa');
     const box=$('p'+p+'balls'); box.innerHTML='';
-    const mine=balls.filter(b=>b.pocketed&&b.num>0&&b.num!==8&&groups[p]===groupOf(b.num))
-      .concat(pocketedCount[p]&&!groups[p]?[]:[]);
-    // gercek sokulanlar: top grup atamasina gore say
+    // sokulan toplar: topun grubu oyuncunun grubuyla eslesenler
     balls.filter(b=>b.pocketed&&b.num>0&&b.num!==8&&groupOf(b.num)===groups[p]).forEach(b=>box.appendChild(ballDot(b.num)));
   }
   $('turnLabel').textContent=winner?`🏆 ${names[winner]}`:(busy?'…':(eightPending()?'🎱 8 top!':`${names[current]} atıyor`));
@@ -426,7 +423,7 @@ function syncNames(){
 }
 function newGame(rackSeed){
   syncNames();
-  rack(rackSeed); current=0; groups=[null,null]; pocketedCount=[0,0]; winner=null; placing=false; busy=false; shotStats=null;
+  rack(rackSeed); current=0; groups=[null,null]; winner=null; placing=false; busy=false; shotStats=null;
   $('placeHint').classList.add('hidden'); updateHUD();
   aimAngle=0; showToast('Yeni oyun! 🎱 '+names[0]+' başlıyor.',2400);
   if(mode==='online'&&isHost){
