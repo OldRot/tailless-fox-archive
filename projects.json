@@ -145,6 +145,7 @@
   },
   {
     "id": "TF-007",
+    "hidden": true,
     "status": "development",
     "category": "Games",
     "version": "dev",
@@ -194,6 +195,33 @@
     "notes": {
       "en": "Live on this site under Games. Online play needs the relay server in games/bilardo/server (deploy it as a separate Render Web Service and enter its wss:// address in the game). The Blender source (blender/build_pool_table.py) regenerates the table model (assets/pool-table.glb) and cover art.",
       "tr": "Bu sitede Oyunlar altında yayında. Online oyun için games/bilardo/server içindeki relay sunucusu ayrı bir Render Web Service olarak yayınlanmalı ve wss:// adresi oyuna girilmelidir. Blender kaynağı (blender/build_pool_table.py) masa modelini (assets/pool-table.glb) ve kapak görselini yeniden üretir."
+    }
+  },
+  {
+    "id": "TF-009",
+    "status": "live",
+    "category": "Games",
+    "version": "v1.0.0",
+    "tech": [
+      "Blender",
+      "Three.js",
+      "WebGL",
+      "PWA",
+      "WebSocket"
+    ],
+    "image": "assets/projects/rulet-cover.png",
+    "title": {
+      "en": "Russian Roulette Party — 3D Online (2-12 Players)",
+      "tr": "Rus Ruleti Partisi — 3B Online (2-12 Oyuncu)"
+    },
+    "description": {
+      "en": "A virtual 3D party game for 2-12 friends around a Blender-modelled toy revolver: spin the cylinder, pull the trigger, last one standing wins. Play pass-and-play on one device, solo with bots, or online in a room (create a room, share the code/link, host starts the game).",
+      "tr": "Blender ile modellenmiş oyuncak revolver etrafında 2-12 arkadaş için sanal 3B parti oyunu: silindiri çevir, tetiği çek, son kalan kazanır. Aynı cihazda geçişli, botlarla tek başına veya online odada (oda kur, kodu/bağlantıyı paylaş, ev sahibi oyunu başlatsın) oynayın."
+    },
+    "url": "games/rulet/",
+    "notes": {
+      "en": "Live on this site under Games. Completely virtual cartoon party game — no real weapon involved. Online rooms (up to 12 players) use the shared relay server in games/bilardo/server; deploy it as a separate Render Web Service and enter its wss:// address in the game. The Blender source (games/rulet/blender/build_revolver.py) regenerates the revolver model (assets/revolver.glb) and cover art.",
+      "tr": "Bu sitede Oyunlar altında yayında. Tamamen sanal, çizgi film tarzı bir parti oyunudur — gerçek bir silah içermez. Online odalar (en fazla 12 oyuncu) games/bilardo/server içindeki paylaşılan relay sunucusunu kullanır; ayrı bir Render Web Service olarak yayınlanmalı ve wss:// adresi oyuna girilmelidir. Blender kaynağı (games/rulet/blender/build_revolver.py) revolver modelini (assets/revolver.glb) ve kapak görselini yeniden üretir."
     }
   }
 ]

@@ -1,0 +1,16 @@
+{
+  "name": "Rus Ruleti Partisi — TAILLESS FOX",
+  "short_name": "Rulet Partisi",
+  "description": "2-12 arkadaşla online 3B parti oyunu. / Virtual 3D party roulette for 2-12 friends.",
+  "lang": "tr",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#120707",
+  "theme_color": "#1a0b0b",
+  "icons": [
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

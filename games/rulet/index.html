@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Rus Ruleti Partisi — TAILLESS FOX</title>
+<meta name="description" content="2-12 arkadaşla online 3B parti oyunu: silindiri çevir, tetiği çek, son kalan kazanır. Tamamen sanal bir parti oyunudur. / Virtual 3D party roulette for 2-12 friends.">
+<meta name="theme-color" content="#1a0b0b">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "../bilardo/vendor/three/three.module.js",
+  "three/addons/": "../bilardo/vendor/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<header class="topbar">
+  <a class="back" href="../../index.html">← TAILLESS FOX</a>
+  <h1>🔫 RUS RULETİ <span class="sub">parti oyunu</span></h1>
+  <button id="soundBtn" type="button" title="Ses aç/kapat">🔊</button>
+</header>
+
+<main>
+  <section class="players-panel">
+    <div id="playerChips" class="chips"><span class="empty-note">Oyuncu ekle ve oyunu başlat →</span></div>
+    <div id="turnLabel" class="turn">—</div>
+  </section>
+
+  <div id="boardWrap">
+    <canvas id="game" aria-label="3D revolver sahnesi"></canvas>
+    <div id="toast" class="hidden"></div>
+    <div id="bangFx" class="hidden">💥 BANG!</div>
+  </div>
+
+  <section class="controls">
+    <button id="spinBtn" type="button" class="secondary">🌀 Silindiri Çevir</button>
+    <button id="pullBtn" type="button" class="shoot" disabled>TETİĞİ ÇEK 🔫</button>
+    <p class="hint">Sıra sendeyken tetiği çek. Boşsa sıradaki oyuncuya geçer; doluysa elenirsin. Son kalan kazanır.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Oyun Modu &amp; Oyuncular</h2>
+    <div class="row">
+      <label>Mod
+        <select id="modeSel">
+          <option value="local" selected>Aynı cihaz (geçişli, 2-12 kişi)</option>
+          <option value="bots">Botlarla (tek kişi)</option>
+          <option value="online">Online oda (arkadaşlarınla)</option>
+        </select>
+      </label>
+      <label>Adın <input id="myName" maxlength="16" value="Gökhan"></label>
+    </div>
+    <div id="localRow">
+      <label class="full">Oyuncular (her satıra bir isim, en fazla 12)
+        <textarea id="localNames" rows="4" maxlength="400">Gökhan
+Ayşe
+Mert
+Zeynep</textarea>
+      </label>
+      <label><input type="checkbox" id="botsFill"> Boş yerleri botlarla doldur (toplam 6)</label>
+    </div>
+    <div id="botsRow" class="hidden-row">
+      <label>Bot sayısı
+        <select id="botCount">
+          <option>2</option><option selected>5</option><option>9</option><option>11</option>
+        </select>
+      </label>
+      <span class="note">Botlar sırası gelince kendileri oynar.</span>
+    </div>
+    <div id="onlineRow" class="hidden-row">
+      <label>Online sunucu (wss://…) <input id="serverUrl" placeholder="wss://bilardo-sunucu.onrender.com" size="32"></label>
+      <button id="createRoomBtn" type="button">Oda Kur</button>
+      <input id="roomCode" maxlength="6" placeholder="ODA KODU" size="8" style="text-transform:uppercase">
+      <button id="joinRoomBtn" type="button">Katıl</button>
+      <span id="roomInfo" class="mono"></span>
+      <button id="onlineStartBtn" type="button" class="primary hidden" disabled>▶ Oyunu Başlat (ev sahibi)</button>
+      <span class="note">En fazla 12 oyuncu. Ev sahibi oyunu başlatınca herkes aynı oyuna girer.</span>
+    </div>
+    <div class="row">
+      <button id="startBtn" type="button" class="primary">↺ Oyunu Başlat</button>
+      <button id="shareBtn" type="button">🔗 Davet Linkini Kopyala</button>
+    </div>
+    <details>
+      <summary>Nasıl oynanır?</summary>
+      <ul class="rules">
+        <li>Sıra bir oyuncuya gelir; isterse önce <b>silindiri çevirir</b> (şans yenilenir), sonra <b>tetik çeker</b>.</li>
+        <li>6 gözden biri dolu: boş çıkarsa sıra geçer, dolu çıkarsa o oyuncu elenir.</li>
+        <li>Son kalan oyuncu kazanır. Elenenler oyunu izlemeye devam eder.</li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="panel small">
+    <h2>ℹ️ Bilgi</h2>
+    <p>Tamamen sanal, çizgi film tarzı bir parti oyunudur — gerçek bir silah içermez. Masa, Blender ile modellenmiş oyuncak revolverdir (<code>assets/revolver.glb</code>). Online oyun için Bilardo ile aynı relay sunucusu kullanılır (bkz. <code>../bilardo/server/</code>).</p>
+  </section>
+</main>
+<footer>TAILLESS FOX · Rus Ruleti Partisi · Sanal parti oyunu</footer>
+<script type="module" src="game.js"></script>
+</body>
+</html>
