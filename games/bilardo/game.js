@@ -245,7 +245,7 @@ const aimLine=(()=>{
   l.position.y=0.032; scene.add(l); return l;
 })();
 function updateAimVisual(){
-  const cb=cueBall(); const show=!busy&&!placing&&cb&&!cb.pocketed&&!winner&&canShoot();
+  const cb=cueBall(); const show=!busy&&!placing&&cb&&!cb.pocketed&&winner===null&&canShoot();
   cueMesh.visible=show; aimLine.visible=show;
   if(!show) return;
   const dir=new THREE.Vector3(Math.cos(aimAngle),0,Math.sin(aimAngle));
@@ -267,7 +267,7 @@ function updateAimVisual(){
   aimLine.computeLineDistances();
 }
 function canShoot(){
-  if(winner||placing||busy) return false;
+  if(winner!==null||placing||busy) return false;
   if(mode==='cpu'&&current===1) return false;
   if(mode==='online'){
     if(myRole===null) return false;
@@ -313,7 +313,7 @@ canvas.addEventListener('pointerdown',e=>{
   }
 });
 addEventListener('pointerup',()=>dragging=false);
-const canPlaceMode=()=>placing&&!busy&&!winner&&(mode!=='online'||current===myRole||(isHost&&current===myRole));
+const canPlaceMode=()=>placing&&!busy&&winner===null&&(mode!=='online'||current===myRole||(isHost&&current===myRole));
 function tryPlaceCue(x,z){
   x=Math.max(-HL+R,Math.min(HL-R,x)); z=Math.max(-HW+R,Math.min(HW-R,z));
   if(balls.some(b=>!b.pocketed&&b.num!==0&&Math.hypot(b.x-x,b.z-z)<2*R+0.005)) { showToast('Top üst üste konamaz!',1800); return; }
@@ -333,14 +333,14 @@ function ballDot(n){
 }
 function updateHUD(){
   for(let p=0;p<2;p++){
-    $('p'+p+'card').classList.toggle('active',current===p&&!winner);
+    $('p'+p+'card').classList.toggle('active',current===p&&winner===null);
     $('p'+p+'label').textContent=names[p];
-    $('p'+p+'group').textContent=groups[p]?(groups[p]==='solid'?'⚪ Katılar':'🟡 Şeritler'):(winner?'':'🎱 Açık masa');
+    $('p'+p+'group').textContent=groups[p]?(groups[p]==='solid'?'⚪ Katılar':'🟡 Şeritler'):(winner!==null?'':'🎱 Açık masa');
     const box=$('p'+p+'balls'); box.innerHTML='';
     // sokulan toplar: topun grubu oyuncunun grubuyla eslesenler
     balls.filter(b=>b.pocketed&&b.num>0&&b.num!==8&&groupOf(b.num)===groups[p]).forEach(b=>box.appendChild(ballDot(b.num)));
   }
-  $('turnLabel').textContent=winner?`🏆 ${names[winner]}`:(busy?'…':(eightPending()?'🎱 8 top!':`${names[current]} atıyor`));
+  $('turnLabel').textContent=winner!==null?`🏆 ${names[winner]}`:(busy?'…':(eightPending()?'🎱 8 top!':`${names[current]} atıyor`));
   $('shootBtn').disabled=!canShoot();
 }
 let toastTimer=null;
@@ -348,7 +348,7 @@ function showToast(msg,ms=3000){ const t=$('toast'); t.textContent=msg; t.classL
 
 // ---------- CPU ----------
 function cpuTakeShot(){
-  if(winner||mode!=='cpu'||current!==1||busy||placing) return;
+  if(winner!==null||mode!=='cpu'||current!==1||busy||placing) return;
   const cb=cueBall(); if(!cb) return;
   const targets=eightPending()?balls.filter(b=>b.num===8&&!b.pocketed):legalBallsFor(1);
   if(!targets.length) return;
@@ -366,10 +366,10 @@ function cpuTakeShot(){
   // engel kontrolu kabaca: hedef topun onunde baska top varsa aciyi boz
   const power01=Math.max(.25,Math.min(.95,best.dist/3.4));
   aimAngle=angle; $('power').value=Math.round(power01*100); $('powerVal').textContent=Math.round(power01*100)+'%';
-  setTimeout(()=>{ if(mode==='cpu'&&current===1&&!winner) applyShot(angle,power01); },650);
+  setTimeout(()=>{ if(mode==='cpu'&&current===1&&winner===null) applyShot(angle,power01); },650);
 }
 function maybeCPU(){
-  if(mode!=='cpu'||current!==1||winner||busy) return;
+  if(mode!=='cpu'||current!==1||winner!==null||busy) return;
   if(placing){
     setTimeout(()=>{
       if(mode!=='cpu'||current!==1||!placing) return;

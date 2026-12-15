@@ -120,7 +120,7 @@ let myIndex = null, isHost = false, ws = null, roomCode = null;
 let peers = new Map(); // online: role -> name (host koleksiyonu)
 
 const alivePlayers = () => players.filter(p => p.alive);
-const myTurn = () => started && !winner && !busy && players[current] &&
+const myTurn = () => started && winner===null && !busy && players[current] &&
   (mode !== 'online' ? !players[current].bot : current === myIndex);
 const nextAlive = from => { let i = from; do { i = (i+1) % players.length; } while (players.length && !players[i].alive && alivePlayers().length > 1); return i; };
 
@@ -133,7 +133,7 @@ function updateUI(){
   if (!players.length) { box.innerHTML = '<span class="empty-note">Oyuncu ekle ve oyunu başlat →</span>'; }
   players.forEach((p, i) => {
     const c = document.createElement('span');
-    c.className = 'chip' + (p.alive ? '' : ' dead') + (started && current === i && !winner ? ' current' : '');
+    c.className = 'chip' + (p.alive ? '' : ' dead') + (started && current === i && winner===null ? ' current' : '');
     c.textContent = (i + 1) + '. ' + p.name + (p.bot ? ' 🤖' : '') + (p.alive ? '' : ' 💀');
     box.appendChild(c);
   });
@@ -193,9 +193,9 @@ $('pullBtn').onclick = playerPull;
 $('spinBtn').onclick = () => { if (myTurn()) { animateSpin(1000); beep(900,.05,.12); if (mode==='online') send({t:'spin',by:myIndex}); showToast('Silindir çevrildi! Şans yenilendi 🌀',1500); } };
 
 function maybeBot(){
-  if (started && !winner && !busy && mode !== 'online' && players[current]?.bot) {
+  if (started && winner===null && !busy && mode !== 'online' && players[current]?.bot) {
     setTimeout(() => {
-      if (!started || winner || busy || !players[current]?.bot) return;
+      if (!started || winner!==null || busy || !players[current]?.bot) return;
       if (Math.random() < 0.35) { animateSpin(800); setTimeout(()=>doShot(current, resolveOutcome(current)), 950); }
       else doShot(current, resolveOutcome(current));
     }, 1100);
@@ -297,7 +297,7 @@ function connectWS(url){
       showToast(`Oyun başladı! İlk sıra ${players[0].name}'de`, 2800);
     }
     if (m.t === 'spin') animateSpin(900);
-    if (m.t === 'pull' && isHost) { if (started && !winner && !busy && current === m.by) hostResolve(m.by); }
+    if (m.t === 'pull' && isHost) { if (started && winner===null && !busy && current === m.by) hostResolve(m.by); }
     if (m.t === 'shot' && !isHost) {
       busy = true; updateUI();
       animateSpin(850);
