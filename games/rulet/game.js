@@ -265,9 +265,29 @@ function connectWS(url){
       }
     }
     if (m.t === 'peer-left') {
-      peers.delete(m.role);
-      busy = false; updateUI(); // host ayrildiysa konuk tarafindaki kilidi kaldir
-      showToast(`${m.name || 'Bir oyuncu'} ayrıldı.`, 2400);
+      const leftRole = m.role;
+      peers.delete(leftRole);
+      busy = false;
+      if (mode === 'online' && started && !isHost && leftRole === 0) {
+        // Ev sahibi ayrildi: konuk oyunu guvenle sifirla (kilitli kalma yok)
+        started = false; winner = null; players = []; current = 0;
+        showToast('Ev sahibi ayrıldı — oyun sıfırlandı. Yeni oda kurabilirsin.', 4000);
+      } else if (mode === 'online' && started && isHost && players[leftRole]) {
+        // Host tarafi: ayrilan oyuncuyu dusur, sirayi ve kazanan durumunu guncelle
+        players[leftRole].alive = false;
+        const aliveNow = alivePlayers();
+        if (aliveNow.length === 1) {
+          winner = players.indexOf(aliveNow[0]);
+          showToast(`${m.name || 'Bir oyuncu'} ayrıldı. 🏆 ${players[winner].name} kazandı!`, 4000);
+        } else {
+          if (current === leftRole) current = nextAlive(leftRole);
+          showToast(`${m.name || 'Bir oyuncu'} ayrıldı.`, 2400);
+        }
+        sendState();
+      } else {
+        showToast(`${m.name || 'Bir oyuncu'} ayrıldı.`, 2400);
+      }
+      updateUI();
       const btn = $('onlineStartBtn'); if (isHost) btn.disabled = peers.size < 2;
     }
     if (m.t === 'start') {
