@@ -24,6 +24,10 @@ function cancelBotTimer() {
   if (botTimer) { window.clearTimeout(botTimer); botTimer = null; }
 }
 var rollTimer = null;
+var winnerTimer = null;
+function cancelWinnerTimer() {
+  if (winnerTimer) { window.clearTimeout(winnerTimer); winnerTimer = null; }
+}
 function cancelRoll() {
   if (rollTimer) { window.clearInterval(rollTimer); rollTimer = null; }
   rolling = false;
@@ -75,7 +79,7 @@ $("countSeg").addEventListener("click", function (e) {
 
 /* ---------- Oyun başlatma ---------- */
 function startGame() {
-  cancelBotTimer(); cancelRoll();
+  cancelBotTimer(); cancelRoll(); cancelWinnerTimer();
   players = [];
   for (var i = 0; i < playerCount; i++) {
     var name = $("name" + i).value.trim() || DEFAULT_NAMES[i];
@@ -95,12 +99,12 @@ function startGame() {
 }
 $("startBtn").addEventListener("click", startGame);
 $("restartBtn").addEventListener("click", function () {
-  cancelBotTimer(); cancelRoll();
+  cancelBotTimer(); cancelRoll(); cancelWinnerTimer();
   $("gameScreen").classList.add("hidden");
   $("setupScreen").classList.remove("hidden");
 });
 $("backSetupBtn").addEventListener("click", function () {
-  cancelBotTimer(); cancelRoll();
+  cancelBotTimer(); cancelRoll(); cancelWinnerTimer();
   $("winnerOverlay").classList.add("hidden");
   $("gameScreen").classList.add("hidden");
   $("setupScreen").classList.remove("hidden");
@@ -110,7 +114,7 @@ $("playAgainBtn").addEventListener("click", function () {
   startGameKeepPlayers();
 });
 function startGameKeepPlayers() {
-  cancelBotTimer(); cancelRoll();
+  cancelBotTimer(); cancelRoll(); cancelWinnerTimer();
   for (var i = 0; i < players.length; i++) players[i].score = 0;
   current = 0; round = 1; rolling = false; gameOver = false;
   $("log").innerHTML = "";
@@ -182,7 +186,7 @@ function updateTurnUI() {
 }
 function maybeBotMove() {
   if (gameOver || rolling || !players[current] || !players[current].isBot) return;
-  cancelBotTimer(); cancelRoll();
+  cancelBotTimer(); cancelRoll(); cancelWinnerTimer();
   botTimer = window.setTimeout(function () { botTimer = null; rollDice(); }, 1000);
 }
 function rollDice() {
@@ -233,7 +237,7 @@ function settleRoll(d1, d2) {
   if (p.score >= TARGET) {
     gameOver = true;
     updateTurnUI();
-    window.setTimeout(function () { showWinner(p); }, 650);
+    winnerTimer = window.setTimeout(function () { winnerTimer = null; showWinner(p); }, 650);
     return;
   }
 
@@ -254,6 +258,7 @@ $("rollBtn").addEventListener("click", rollDice);
 
 /* ---------- Kazanan akışı ---------- */
 function showWinner(winner) {
+  if ($("gameScreen").classList.contains("hidden")) return; // kurulum ekranindayken overlay acma
   $("winnerTitle").textContent = winner.emoji + " " + winner.name + " kazandı!";
   $("winnerSub").textContent = round + ". turda 100 puanı geçti 🎉";
   var sorted = players.slice().sort(function (a, b) { return b.score - a.score; });
