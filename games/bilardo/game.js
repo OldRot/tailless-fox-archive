@@ -127,7 +127,7 @@ function stepPhysics(dt){
       let eaten=false;
       for(const p of POCKETS){
         const dx=b.x-p.x, dz=b.z-p.z;
-        if(dx*dx+dz*dz < p.r*p.r){ b.pocketed=true; b.vx=0; b.vz=0; eaten=true; if(b.num>0){onPocket(b);} else {onScratch();} click(.5,300); break; }
+        if(dx*dx+dz*dz < p.r*p.r){ b.pocketed=true; b.vx=0; b.vz=0; b.mesh.visible=false; eaten=true; if(b.num>0){onPocket(b);} else {onScratch();} click(.5,300); break; }
       }
       if(eaten) continue;
       // cep agzi: bant cizgisini cep genisligi icinde gecen top banda carpmadan cepte sayilir
@@ -136,7 +136,7 @@ function stepPhysics(dt){
         const pastZ = p.z<0 ? b.z < -HW+R : b.z > HW-R;
         const pastX = p.x<0 ? b.x < -HL+R : b.x > HL-R;
         if((pastZ && Math.abs(b.x-p.x) < p.r) || (pastX && Math.abs(b.z-p.z) < p.r)){
-          b.pocketed=true; b.vx=0; b.vz=0; mouth=true; if(b.num>0){onPocket(b);} else {onScratch();} click(.5,300); break;
+          b.pocketed=true; b.vx=0; b.vz=0; b.mesh.visible=false; mouth=true; if(b.num>0){onPocket(b);} else {onScratch();} click(.5,300); break;
         }
       }
       if(mouth) continue;
@@ -502,5 +502,5 @@ if(new URLSearchParams(location.search).has('autoshot')) setTimeout(()=>applySho
 // test/hata ayiklama kancasi
 window.__bilardo={applyShot,state:()=>({busy,current,placing,winner,groups,
   cue:(()=>{const c=cueBall();return c?{x:+c.x.toFixed(3),z:+c.z.toFixed(3),pocketed:c.pocketed}:null;})(),
-  balls:balls.map(b=>({n:b.num,x:+b.x.toFixed(3),z:+b.z.toFixed(3),p:b.pocketed}))})};
+  balls:balls.map(b=>({n:b.num,x:+b.x.toFixed(3),z:+b.z.toFixed(3),p:b.pocketed,vis:b.mesh.visible}))})};
 setTimeout(resize,300);
