@@ -32,6 +32,13 @@ açık dünya rota işaretleri, sisli havada yer sisi. Aksesuar GLB'leri oyuna h
   bu sekmeden kullanılamaz durumda. Hesap denemesi yapılmadı (talimat gereği).
 - Sonraki turda ilk adım: tarayıcı bağlandığında önce oturum durumuna bak; hazır oturum / Gmail SSO
   tek tıkla girilebiliyorsa ilerle, şifre/captcha/2FA ekranda DUR ve kullanıcıya tek adımı bildir.
+- **2026-12-15 ~08:52 Edge denemesi (gerçek Edge profili, CDP 9222):** Gumroad `/login` → "Google"
+  tıklandı, Google `accounts.google.com` OAuth'a yönlendi ancak **hesap seçici çıkmadı** — doğrudan
+  "E-posta adresi veya telefon" giriş ekranı geldi. Kural gereği DURuldu: e-posta/şifre yazılmadı,
+  sayfa açık bırakıldı. **Kullanıcının tek adımı:** açık Edge sekmesinde Gmail hesabıyla giriş yapıp
+  Gumroad'a dönmek (hesap açılırsa taslaklar §2 metinleriyle oluşturulacak; ödeme bilgisi istenirse
+  yayınlanmayıp taslakta bırakılacak). itch denemesi aynı Google girişine takılacağı için bu turda
+  denenmedi. Not: aynı Edge profilinde başka sekmeye ait bir Netlify/Google sekmesi de açık — dokunulmadı.
 
 ### Kapak / görseller (yerel, doğrulandı)
 
