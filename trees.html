@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ağaç Galerisi — TAILLESS FOX</title>
+    <meta name="description" content="Tailless Fox ağaç modelleri galerisi: Blender ile iyi ışıklandırılmış tekil görünümler. / Tree gallery: well-lit single views of Tailless Fox tree models.">
+    <meta name="theme-color" content="#0a0a0a">
+    <link rel="icon" type="image/png" href="profile.png">
+    <link rel="stylesheet" href="assets/app.css">
+    <style>
+        /* Minimal page styles (kept inline like privacy.html) */
+        body { background: var(--bg-page); color: var(--text-main); font-family: "Inter", "Segoe UI", Arial, sans-serif; margin: 0; line-height: 1.65; }
+        .wrap { max-width: 980px; margin: 0 auto; padding: 40px 20px 60px; }
+        h1 { color: var(--text-heading); font-size: 26px; margin: 0 0 6px; }
+        h2 { color: var(--text-heading); font-size: 18px; margin: 0 0 8px; }
+        p, li { font-size: 14px; color: var(--text-main); }
+        .muted { color: var(--text-muted); font-size: 12px; }
+        a { color: var(--link-color); font-weight: bold; }
+        .card { background: var(--bg-paper); border: 1px solid var(--border-main); border-radius: 6px; padding: 22px 24px; margin-top: 18px; }
+        .tree-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; margin-top: 16px; }
+        .tree-card { background: var(--bg-paper); border: 1px solid var(--border-main); border-radius: 6px; overflow: hidden; }
+        .tree-shot { background: linear-gradient(180deg, #cfe3f5 0%, #eef4e9 78%, #dcebcb 100%); padding: 12px; text-align: center; }
+        .tree-shot img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+        .tree-body { padding: 14px 16px 16px; }
+        .specs { font-size: 12px; color: var(--text-muted); }
+        .specs code { color: var(--text-main); }
+        .badge { display: inline-block; font-size: 10px; font-weight: bold; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--border-main); color: var(--text-muted); margin-left: 6px; vertical-align: middle; }
+        .soon { opacity: .65; }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <p class="muted mono-font"><a href="index.html">← TAILLESS FOX</a></p>
+        <h1>Ağaç Galerisi / Tree Gallery</h1>
+        <p class="muted">FPS-Godot (DEADZONE) ve OT projeleri için kendi üretimim prosedürel ağaç modelleri — her tür tek tek, iyi ışıklandırılmış görünümleriyle. / Procedural tree models I made for the FPS-Godot (DEADZONE) and OT projects — one species at a time, in well-lit single views.</p>
+
+        <div class="tree-grid">
+            <!-- 1) Alder — ilk ağaç -->
+            <article class="tree-card">
+                <div class="tree-shot">
+                    <img src="assets/trees/tree-alder.png" alt="Kızılağaç (Alder) — Blender ile ışıklandırılmış tekil görünüm" width="1000" height="1250" loading="lazy">
+                </div>
+                <div class="tree-body">
+                    <h2>Kızılağaç <span class="muted">(Alder)</span><span class="badge">1 / 11</span></h2>
+                    <p>Geniş, yuvarlak ve dolgun taç yapısıyla FPS-Godot orman sahnelerinin yaprak döken türlerinden biri. Açık yeşil, yürek biçimli yaprakları güneş ışığında katman katman parlar.</p>
+                    <p class="muted">A broad, rounded canopy with layered light-green heart-shaped leaves — one of the deciduous species in the FPS-Godot forest scenes.</p>
+                    <p class="specs mono-font">Model: <code>tree_alder.glb</code> · Yükseklik (sınır kutusu): ~10,8 m<br>Görünüm: Blender 5.3, güneş + gökyüzü ışığı, şeffaf zemin</p>
+                </div>
+            </article>
+
+            <!-- Sıradakiler: her turda bir ağaç bu iskelete eklenecek -->
+            <article class="tree-card soon">
+                <div class="tree-body">
+                    <h2>Kayın <span class="muted">(Beech)</span><span class="badge">yakında</span></h2>
+                    <p class="muted">Görünüm hazırlanıyor — her turda bir tür sırayla eklenir.</p>
+                </div>
+            </article>
+            <article class="tree-card soon">
+                <div class="tree-body">
+                    <h2>Huş <span class="muted">(Birch)</span><span class="badge">yakında</span></h2>
+                    <p class="muted">Görünüm hazırlanıyor — her turda bir tür sırayla eklenir.</p>
+                </div>
+            </article>
+            <article class="tree-card soon">
+                <div class="tree-body">
+                    <h2>Ihlamur <span class="muted">(Linden)</span><span class="badge">yakında</span></h2>
+                    <p class="muted">Görünüm hazırlanıyor — her turda bir tür sırayla eklenir.</p>
+                </div>
+            </article>
+            <article class="tree-card soon">
+                <div class="tree-body">
+                    <h2>Akçaağaç <span class="muted">(Maple)</span><span class="badge">yakında</span></h2>
+                    <p class="muted">Görünüm hazırlanıyor — her turda bir tür sırayla eklenir.</p>
+                </div>
+            </article>
+            <article class="tree-card soon">
+                <div class="tree-body">
+                    <h2>Meşe <span class="muted">(Oak)</span><span class="badge">yakında</span></h2>
+                    <p class="muted">Görünüm hazırlanıyor — her turda bir tür sırayla eklenir.</p>
+                </div>
+            </article>
+        </div>
+
+        <div class="card">
+            <h2>Envanter notu</h2>
+            <p>Modeller: FPS-Godot projesinde <code>assets/trees/</code> altında 9 tür (kızılağaç, kayın, huş, ıhlamur, akçaağaç, meşe, çam, kavak, ladin) + <code>realistic_tree</code>; OT asset paketindeki 14 türle birlikte toplam liste <code>docs/tree-gallery/INVENTORY.md</code> dosyasında tutuluyor.</p>
+            <p class="muted">Models live in the FPS-Godot project under <code>assets/trees/</code> (9 species + realistic_tree). Full inventory: <code>docs/tree-gallery/INVENTORY.md</code>.</p>
+        </div>
+    </div>
+</body>
+</html>
