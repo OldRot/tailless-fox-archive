@@ -14,10 +14,12 @@ import urllib.parse
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
+# Not: connect-src'taki ws:/wss: oyunlarin (Bilardo/Rulet) kullanicinin girdigi
+# relay sunucusuna WebSocket baglantisi icindir; render.yaml ile birebir ayni tutulur.
 CSP = (
     "default-src 'self'; script-src 'self'; "
     "style-src 'self'; style-src-elem 'self'; style-src-attr 'unsafe-inline'; "
-    "font-src 'self'; img-src 'self' data:; connect-src 'self'; "
+    "font-src 'self'; img-src 'self' data:; connect-src 'self' ws: wss:; "
     "object-src 'none'; worker-src 'self'; manifest-src 'self'; "
     "base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
 )
