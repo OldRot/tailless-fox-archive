@@ -23,6 +23,14 @@ var botTimer = null;
 function cancelBotTimer() {
   if (botTimer) { window.clearTimeout(botTimer); botTimer = null; }
 }
+var rollTimer = null;
+function cancelRoll() {
+  if (rollTimer) { window.clearInterval(rollTimer); rollTimer = null; }
+  rolling = false;
+  var d1 = $("die1"), d2 = $("die2");
+  if (d1) d1.classList.remove("rolling");
+  if (d2) d2.classList.remove("rolling");
+}
 
 var $ = function (id) { return document.getElementById(id); };
 
@@ -67,7 +75,7 @@ $("countSeg").addEventListener("click", function (e) {
 
 /* ---------- Oyun başlatma ---------- */
 function startGame() {
-  cancelBotTimer();
+  cancelBotTimer(); cancelRoll();
   players = [];
   for (var i = 0; i < playerCount; i++) {
     var name = $("name" + i).value.trim() || DEFAULT_NAMES[i];
@@ -87,12 +95,12 @@ function startGame() {
 }
 $("startBtn").addEventListener("click", startGame);
 $("restartBtn").addEventListener("click", function () {
-  cancelBotTimer();
+  cancelBotTimer(); cancelRoll();
   $("gameScreen").classList.add("hidden");
   $("setupScreen").classList.remove("hidden");
 });
 $("backSetupBtn").addEventListener("click", function () {
-  cancelBotTimer();
+  cancelBotTimer(); cancelRoll();
   $("winnerOverlay").classList.add("hidden");
   $("gameScreen").classList.add("hidden");
   $("setupScreen").classList.remove("hidden");
@@ -102,7 +110,7 @@ $("playAgainBtn").addEventListener("click", function () {
   startGameKeepPlayers();
 });
 function startGameKeepPlayers() {
-  cancelBotTimer();
+  cancelBotTimer(); cancelRoll();
   for (var i = 0; i < players.length; i++) players[i].score = 0;
   current = 0; round = 1; rolling = false; gameOver = false;
   $("log").innerHTML = "";
@@ -174,7 +182,7 @@ function updateTurnUI() {
 }
 function maybeBotMove() {
   if (gameOver || rolling || !players[current] || !players[current].isBot) return;
-  cancelBotTimer();
+  cancelBotTimer(); cancelRoll();
   botTimer = window.setTimeout(function () { botTimer = null; rollDice(); }, 1000);
 }
 function rollDice() {
@@ -188,12 +196,13 @@ function rollDice() {
 
   var final1 = randDie(), final2 = randDie();
   var ticks = 0;
-  var timer = window.setInterval(function () {
+  rollTimer = window.setInterval(function () {
+    if ($("gameScreen").classList.contains("hidden")) { cancelRoll(); return; }
     ticks++;
     drawDie(die1, randDie());
     drawDie(die2, randDie());
     if (ticks >= 6) {
-      window.clearInterval(timer);
+      window.clearInterval(rollTimer); rollTimer = null;
       die1.classList.remove("rolling"); die2.classList.remove("rolling");
       drawDie(die1, final1); drawDie(die2, final2);
       blip(final1 === final2 ? 880 : 520);
@@ -202,6 +211,7 @@ function rollDice() {
   }, 130);
 }
 function settleRoll(d1, d2) {
+  if ($("gameScreen").classList.contains("hidden")) { rolling = false; return; }
   var p = players[current];
   var r = computePoints(d1, d2);
   p.score += r.points;
