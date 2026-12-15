@@ -92,3 +92,16 @@ Oyun sayfalarındaki soluk **“Sponsor alanı — yakında”** kutuları bu ad
 | Bilardo APK (debug) | Sitede: `games/bilardo/bilardo.apk` (canlıda indirilebilir) |
 | itch sayfa metinleri | `docs/itch-pages.md` |
 | OT sabah akışı | `docs/ot-itch/EXPORT-CHECKLIST.md` + `SOURCE-CHANGES.md` |
+
+## Varlık denetimi (2026-12-15 gece) — hepsi yerinde ✔
+
+Tek seferlik tarama sonucu (boyut/zaman damgalarıyla):
+
+- Yerel zip'ler: asset paketi (2,57 MB), OT itch zip'i (38,91 MB), OT manifesti ✔
+- Godot 4.7.2: editör + konsol çalıştırıcısı + export template'leri (`Downloads\Compressed`) ✔
+- OT projesi: `build/windows/OT.exe` (104,07 MB) + `OT.pck` (2,73 MB, **14 Ara 22:24 — bayat; sabah yeniden export**),
+  aksesuar GLB'leri (3), `docs/*.jpg` kapak adayları (8 adet). Kaynak HEAD'i o sırada ilerlemişti
+  (`a78d8e3`, 15 Ara 06:54) — tazeleme akışı `EXPORT-CHECKLIST.md`.
+- fps-godot prop assetleri: dolap/jeneratör/kasa GLB'leri + kaynak blend + önizleme ✔
+- Site repo artifactleri: APK, GLB'ler (masa/revolver/zar/şişe), kapaklar, docs dosyaları ✔
+- Eksik yok; tarih uyumsuzluğu yalnızca OT build'inde (bilinen ve belgeli).
