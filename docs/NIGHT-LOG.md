@@ -68,3 +68,30 @@ Her iş küçük tutuldu, yerelde doğrulandı, geçince commit+push yapıldı (
 
 Ödeme kanalı kontrolü → Render CSP yapıştırma → relay deploy → Ko-fi hesabı ve bağlantı noktaları →
 itch.io sayfaları → Gumroad asset paketi → OT zip tazeleme (export sonrası) → AdSense kararı.
+
+## Ek — kapanış denetimi sonrası doğrulama turları (aynı gece)
+
+Günlük yazıldıktan sonra kalan tüm senaryolar iki/üç istemcili CDP ile tek tek koşuldu:
+
+- **Bilardo ayrılma varyantları:** host atışı sürerken konuk ayrılması (çözüm sonrası sıra hosta
+  döndü), konuk atışı sürerken host ayrılması (konuk güvenle sıfırlandı), konuk yerleştirme
+  sırasındayken host ayrılması (konuk sıfırlandı), konuk yerleştirirken ayrılırsa host tarafında
+  beyaz topun geri kazanılması — hepsi senkron, takılma yok.
+- **Rulet ayrılma varyantları:** konuk sırası/host sırası ayrılmaları, mid-shot ayrılma,
+  busy-bekleyen konuğa host ayrılması, 3 oyunculu ilerletme (ayrılan düştü, sıra 3. oyuncuya
+  geçti, iki istemci birebir senkron), doğal oyunla **konuk kazanma** (`winner=1` kilidi dahil).
+- **Zar Balot:** kurulum ekranına dönerken bot/zar/kazanan zamanlayıcı korumaları (üçü de canlı
+  senaryoyla), aynı isimli oyuncuların skor ayrışması (indeks bazlı, `[5,0]→[5,4]`), bot kazanma
+  overlay'i, kişi sayısı değişiminde isim/tip koruma (tırnaklı isim dahil).
+- **Ana site:** derin bağlantılar (`#/TF-007` gizli/modal kapalı, `#/TF-008` modal açıldı,
+  hashchange geçişi), TR dil geçişi (TF-008/009/010 Türkçe başlıklar + *Tarayıcıda Oyna* +
+  *Destek Ol* metinleri), tema kalıcılığı (toggle + iki yenilemede korundu),
+  Türkçe aramalı filtreler (`İKİNCİ`/`ikinci`/`IKINCI` → TF-001, `zar`, `BİLARDO`, boş, sonuçsuz),
+  kapanış regresyonu (8 JS sözdizimi + 25 canlı URL `200`).
+- **Sabah artifact denetimi:** asset paketi zip'i, OT zip'i, manifestler, Godot çalıştırılabilirleri,
+  OT/fps-godot assetleri ve repo artifactlerinin tamamı yerinde (sonuç `docs/MORNING.md`'ye işlendi);
+  tek tarih notu: OT build'i 14 Ara tarihli, kaynak ilerledi (tazeleme akışı hazır).
+
+Bu turların çoğunda kod değişikliği gerekmedi; değişiklik gerekenler (isim koruma, CSP, winner
+indeks kontrolleri) ilgili commit'lerde işlendi. Sonrasında README senkronu (`d550c64`) ve sabah
+denetimi bölümü (`4e51008`) bu günlüğün üzerine eklendi.
