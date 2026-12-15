@@ -46,6 +46,7 @@ main{max-width:1020px;margin:0 auto;padding:12px}
 .rules{font-size:13px;color:var(--muted);line-height:1.55}
 details summary{cursor:pointer;font-weight:700;font-size:13px}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:16px}
+.sponsor-slot{margin:14px 0 2px;border:2px dashed var(--line);border-radius:12px;color:var(--muted);text-align:center;font-size:12px;font-weight:700;letter-spacing:.3px;padding:12px 8px;opacity:.7}
 .topbar h1 .sub{font-size:11px;color:var(--accent2)}
 .players-panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
