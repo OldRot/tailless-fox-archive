@@ -76,7 +76,7 @@ function rack(seedPositions){
   balls.length=0;
   if(seedPositions){ for(const s of seedPositions) makeBall(s.n,s.x,s.z); return; }
   makeBall(0,-HL*0.72,0);
-  const order=[1,10,2,8,3,12,4,13,5,14,6,15,7,9,11]; // 8 ortada (3. sira)
+  const order=[1,10,2,3,8,12,4,13,5,14,6,15,7,9,11]; // 8 tam ortada (3. sira merkez)
   const apexX=HL*0.5; let i=0;
   for(let row=0;row<5;row++) for(let k=0;k<=row;k++){
     makeBall(order[i++], apexX+row*(2*R*0.866+0.0012), (k-row/2)*(2*R+0.0012));

@@ -188,7 +188,7 @@ $('pullBtn').onclick = playerPull;
 $('spinBtn').onclick = () => { if (myTurn()) { animateSpin(1000); beep(900,.05,.12); if (mode==='online'&&isHost) send({t:'spin',by:myIndex}); showToast('Silindir çevrildi! Şans yenilendi 🌀',1500); } };
 
 function maybeBot(){
-  if (started && !winner && !busy && mode === 'bots' && players[current]?.bot) {
+  if (started && !winner && !busy && mode !== 'online' && players[current]?.bot) {
     setTimeout(() => {
       if (!started || winner || busy || !players[current]?.bot) return;
       if (Math.random() < 0.35) { animateSpin(800); setTimeout(()=>doShot(current, resolveOutcome(current)), 950); }
