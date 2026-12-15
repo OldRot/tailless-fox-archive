@@ -7,8 +7,8 @@
 > **Gözden geçirme kaydı:** 2026-12-15 (ikinci tur) — eksik uzun açıklamalar gömüldü, Ko-fi profil
 > taslağı (§1b) ve İngilizce kısa açıklamalar eklendi, OT tazeleme adımları §6a'da `EXPORT-CHECKLIST.md`
 > ile birebir açıldı (export'un kendisi bu turda **yapılmadı**). OT reposu bu kontrolde
-> `Desktop\Yeni klasör\ot-prototype` altında bulundu; kapak JPG'leri (8 adet) yerinde, çalışma ağacı
-> temiz, HEAD `1b489df` (export anında yeniden kaydedilecek).
+> `Desktop\Yeni klasör\ot-prototype` altında bulundu; kapak JPG'leri (8 adet) yerinde, HEAD `1b489df`.
+> Güncel resmi durum §6a'daki 2026-12-15 09:01 kaydındadır (§1+§2 ✔, tek kirli dosya: `plan/playtest-10.md`).
 
 ## 0) Doğrulama (2026-12-15, bu turda çalıştırıldı)
 
@@ -235,6 +235,12 @@ Adımlar §6a'da komutlarıyla açıldı; **bu turda export yapılmadı**, yaln�
 Mevcut zip, tabanı `ea15a66` olan 14 Ara 22:24 build'ini içerir. `SOURCE-CHANGES.md` anlık
 görüntüsünden sonra kaynak ilerledi (bu turda HEAD `1b489df` görüldü, ağaç temiz) — bu yüzden
 aşağıdaki akış **bugün** koşulmalı, eski HEAD notlarına güvenilmemeli.
+
+**Resmi kayıt (2026-12-15 09:01, §1+§2 koşuldu — export yapılmadı):**
+- HEAD: `1b489dfa7b1f238cb274f69575b25181912e3ef9` — `1b489df`, 2026-12-15 07:51:33, *"Cockpit interior: rear seat headrest"*, dal: `master`
+- Kirli dosya: `M plan/playtest-10.md` (tek dosya, plan/belge — çalışma zamanı kodu değil; bu turda dokunulmadı/commit'lenmedi, export turunda §1 gereği commit/stash kararı verilecek)
+- Test kapısı §2 ✔ (Godot 4.7.2 konsol, `Downloads\Compressed`): (1) `--quit-after 600` başlangıç → exit 0 · (2) `test_vehicle_dynamics.gd` → **54 passed, 0 failed** · (3) `test_open_world.gd` → **29 passed, 0 failed**
+- Testler sonrası Godot süreci kalmadı, OT ağacında yeni kirli dosya oluşmadı. §3–§7 **yapılmadı**.
 
 - [ ] **1) Kaynağı sabitle** — OT proje kökünde (`Desktop\Yeni klasör\ot-prototype`):
       `git status` (kirli dosyaları commit/stash et; geceden kalan aday: `scripts/vehicle_asset_visual.gd`),
