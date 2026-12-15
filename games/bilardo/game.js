@@ -99,6 +99,11 @@ const legalBallsFor=p=>{
 // ---------- ses (WebAudio tik) ----------
 let audioCtx=null, soundOn=true;
 $('soundBtn').onclick=()=>{soundOn=!soundOn;$('soundBtn').textContent=soundOn?'🔊':'🔇';};
+// Destek Ol: gercek bagis URL'i sabah buraya tek noktadan baglanacak (SUPPORT_URL).
+const SUPPORT_URL="";
+{ const sl=$('supportLink');
+  if(SUPPORT_URL){ sl.href=SUPPORT_URL; sl.target='_blank'; sl.rel='noopener noreferrer'; }
+  else sl.addEventListener('click',e=>{ e.preventDefault(); showToast('Destek sayfası yakında — hazır olunca bağlantı buraya gelecek.',2800); }); }
 function click(intensity=0.5, freq=1800){
   if(!soundOn) return;
   try{

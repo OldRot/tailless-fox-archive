@@ -60,6 +60,11 @@ scene.add(flash);
 // ---------- ses ----------
 let audioCtx = null, soundOn = true, spinTimer = null;
 $('soundBtn').onclick = () => { soundOn = !soundOn; $('soundBtn').textContent = soundOn ? '🔊' : '🔇'; };
+// Destek Ol: gercek bagis URL'i sabah buraya tek noktadan baglanacak (SUPPORT_URL).
+const SUPPORT_URL = "";
+{ const sl = $('supportLink');
+  if (SUPPORT_URL) { sl.href = SUPPORT_URL; sl.target = '_blank'; sl.rel = 'noopener noreferrer'; }
+  else sl.addEventListener('click', e => { e.preventDefault(); showToast('Destek sayfası yakında — hazır olunca bağlantı buraya gelecek.', 2800); }); }
 function beep(freq, dur=0.06, gain=0.18, type='square'){
   if (!soundOn) return;
   try {
