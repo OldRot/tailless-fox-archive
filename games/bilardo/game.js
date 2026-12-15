@@ -127,9 +127,19 @@ function stepPhysics(dt){
       let eaten=false;
       for(const p of POCKETS){
         const dx=b.x-p.x, dz=b.z-p.z;
-        if(dx*dx+dz*dz < p.r*p.r){ b.pocketed=true; eaten=true; if(b.num>0){onPocket(b);} else {onScratch();} click(.5,300); break; }
+        if(dx*dx+dz*dz < p.r*p.r){ b.pocketed=true; b.vx=0; b.vz=0; eaten=true; if(b.num>0){onPocket(b);} else {onScratch();} click(.5,300); break; }
       }
       if(eaten) continue;
+      // cep agzi: bant cizgisini cep genisligi icinde gecen top banda carpmadan cepte sayilir
+      let mouth=false;
+      for(const p of POCKETS){
+        const pastZ = p.z<0 ? b.z < -HW+R : b.z > HW-R;
+        const pastX = p.x<0 ? b.x < -HL+R : b.x > HL-R;
+        if((pastZ && Math.abs(b.x-p.x) < p.r) || (pastX && Math.abs(b.z-p.z) < p.r)){
+          b.pocketed=true; b.vx=0; b.vz=0; mouth=true; if(b.num>0){onPocket(b);} else {onScratch();} click(.5,300); break;
+        }
+      }
+      if(mouth) continue;
       if(b.x<-HL+R){b.x=-HL+R; if(b.vx<0){b.vx*=-0.82; hitCushion=true; click(.16,500);}}
       if(b.x> HL-R){b.x= HL-R; if(b.vx>0){b.vx*=-0.82; hitCushion=true; click(.16,500);}}
       if(b.z<-HW+R){b.z=-HW+R; if(b.vz<0){b.vz*=-0.82; hitCushion=true; click(.16,500);}}
@@ -475,7 +485,7 @@ function animate(now){
   camPos.lerp(camViews[camMode].pos,0.06); camera.position.copy(camPos); camera.lookAt(0,0,0);
   if(busy){
     const moving=stepPhysics(dt);
-    if(!moving&&balls.every(b=>b.vx===0&&b.vz===0)){ busy=false; resolveShot(); }
+    if(!moving&&balls.every(b=>b.pocketed||(b.vx===0&&b.vz===0))){ busy=false; resolveShot(); }
   }
   updateAimVisual();
   renderer.render(scene,camera);
