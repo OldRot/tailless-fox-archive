@@ -415,7 +415,24 @@ function connectWS(url){
     if(m.t==='shot'&&isHost){ if(current===m.by) applyShot(m.angle,m.power); }
     if(m.t==='place'&&isHost){ const cb2=cueBall(); if(cb2){ cb2.pocketed=false; cb2.x=m.x; cb2.z=m.z; cb2.vx=cb2.vz=0; cb2.mesh.visible=true; cb2.mesh.position.set(m.x,R,m.z);} placing=false; sendState(); }
     if(m.t==='state'){ applyState(m); if(m.turnMsg) showToast(m.turnMsg,2600); }
-    if(m.t==='peer-left'){ showToast('Rakipten ayrıldı.',3000); }
+    if(m.t==='peer-left'){
+      const leftRole=m.role;
+      if(mode==='online'&&!isHost&&(leftRole===0||leftRole===undefined)){
+        // Ev sahibi ayrildi: konuk oyunu guvenle sifirla (taze dizilis, kilitsiz bekleme)
+        busy=false; placing=false; winner=null; current=0; shotStats=null; groups=[null,null];
+        rack();
+        $('placeHint').classList.add('hidden');
+        updateHUD();
+        showToast('Ev sahibi ayrıldı — oyun sıfırlandı. Yeni oda kurabilirsin.',4000);
+      } else if(mode==='online'&&isHost&&(leftRole===1||leftRole===undefined)){
+        // Konuk ayrildi: sira konuktaysa hosta geri ver, oyun kilitlenmesin
+        if(current===1) current=0;
+        busy=false; updateHUD();
+        showToast('Rakip ayrıldı.',3000);
+      } else {
+        showToast('Rakipten ayrıldı.',3000);
+      }
+    }
   };
 }
 $('createRoomBtn').onclick=()=>{
