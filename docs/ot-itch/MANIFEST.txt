@@ -1,0 +1,11 @@
+﻿OT Prototype â€” itch Windows zip MANIFEST
+Uretim: 2026-12-15 03:54
+
+NOT: Zip, build/windows altindaki mevcut build (2026-12-14) icerir.
+Kaynakta build sonrasi degisiklikler olabilir; yuklemeden once gerekirse yeniden export et.
+
+   109127680  4a9eaded8955ef789ab02651ed9d2dde80328fbb342bd2a6db4db33e86305668  OT.exe
+     2865436  6691ddd6579e5ce5ba15194ebcf8e78e4cbb9de1f8c7da1baf3f48550e22c88d  OT.pck
+        1056  e594e962263cee5b7af672396df4f177a4f5371425c2f6bc72e3e6e72355d199  README-itch.txt
+
+TOPLAM (aciklamamis): 106,81 MB
