@@ -372,11 +372,12 @@ function maybeCPU(){
   if(placing){
     setTimeout(()=>{
       if(mode!=='cpu'||current!==1||!placing) return;
-      // bilgisayarin hedef topuna yakin, gecerli bir yer bul
+      // bilgisayarin hedef topuna yakin, gecerli bir yer bul (nokta doluysa adaylari dene, takilma)
       const targets=legalBallsFor(1);
       const t=targets[0];
-      const x=t?Math.max(-HL+R,Math.min(HL-R,t.x-0.35)):0, z=t?t.z:0;
-      tryPlaceCue(x,z);
+      const bx=t?Math.max(-HL+R,Math.min(HL-R,t.x-0.35)):0, bz=t?t.z:0;
+      const spots=[[bx,bz],[bx-0.2,bz+0.25],[bx-0.2,bz-0.25],[bx+0.25,bz+0.3],[bx+0.25,bz-0.3],[0,0],[-0.6,0],[0.6,0.3]];
+      for(const [x,z] of spots){ tryPlaceCue(x,z); if(!placing) break; }
     },500);
     return;
   }
