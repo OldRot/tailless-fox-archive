@@ -19,6 +19,10 @@ var current = 0;
 var round = 1;
 var rolling = false;
 var gameOver = false;
+var botTimer = null;
+function cancelBotTimer() {
+  if (botTimer) { window.clearTimeout(botTimer); botTimer = null; }
+}
 
 var $ = function (id) { return document.getElementById(id); };
 
@@ -63,6 +67,7 @@ $("countSeg").addEventListener("click", function (e) {
 
 /* ---------- Oyun başlatma ---------- */
 function startGame() {
+  cancelBotTimer();
   players = [];
   for (var i = 0; i < playerCount; i++) {
     var name = $("name" + i).value.trim() || DEFAULT_NAMES[i];
@@ -82,10 +87,12 @@ function startGame() {
 }
 $("startBtn").addEventListener("click", startGame);
 $("restartBtn").addEventListener("click", function () {
+  cancelBotTimer();
   $("gameScreen").classList.add("hidden");
   $("setupScreen").classList.remove("hidden");
 });
 $("backSetupBtn").addEventListener("click", function () {
+  cancelBotTimer();
   $("winnerOverlay").classList.add("hidden");
   $("gameScreen").classList.add("hidden");
   $("setupScreen").classList.remove("hidden");
@@ -95,6 +102,7 @@ $("playAgainBtn").addEventListener("click", function () {
   startGameKeepPlayers();
 });
 function startGameKeepPlayers() {
+  cancelBotTimer();
   for (var i = 0; i < players.length; i++) players[i].score = 0;
   current = 0; round = 1; rolling = false; gameOver = false;
   $("log").innerHTML = "";
@@ -166,10 +174,12 @@ function updateTurnUI() {
 }
 function maybeBotMove() {
   if (gameOver || rolling || !players[current] || !players[current].isBot) return;
-  window.setTimeout(rollDice, 1000);
+  cancelBotTimer();
+  botTimer = window.setTimeout(function () { botTimer = null; rollDice(); }, 1000);
 }
 function rollDice() {
   if (rolling || gameOver) return;
+  if ($("gameScreen").classList.contains("hidden")) return; // kurulum ekranindayken gecmis bot timer'i zar atmasin
   rolling = true;
   updateTurnUI();
 
