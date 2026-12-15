@@ -185,7 +185,7 @@ function playerPull(){
   } else doShot(current, resolveOutcome(current));
 }
 $('pullBtn').onclick = playerPull;
-$('spinBtn').onclick = () => { if (myTurn()) { animateSpin(1000); beep(900,.05,.12); if (mode==='online'&&isHost) send({t:'spin',by:myIndex}); showToast('Silindir çevrildi! Şans yenilendi 🌀',1500); } };
+$('spinBtn').onclick = () => { if (myTurn()) { animateSpin(1000); beep(900,.05,.12); if (mode==='online') send({t:'spin',by:myIndex}); showToast('Silindir çevrildi! Şans yenilendi 🌀',1500); } };
 
 function maybeBot(){
   if (started && !winner && !busy && mode !== 'online' && players[current]?.bot) {
@@ -270,7 +270,7 @@ function connectWS(url){
       updateUI(); animateSpin(900);
       showToast(`Oyun başladı! İlk sıra ${players[0].name}'de`, 2800);
     }
-    if (m.t === 'spin' && !isHost) animateSpin(900);
+    if (m.t === 'spin') animateSpin(900);
     if (m.t === 'pull' && isHost) { if (started && !winner && !busy && current === m.by) hostResolve(m.by); }
     if (m.t === 'shot' && !isHost) {
       busy = true; updateUI();
@@ -353,4 +353,4 @@ if (qRoom) { $('roomCode').value = qRoom; $('modeSel').value = 'online'; $('mode
 updateUI(); resize(); requestAnimationFrame(animate); setTimeout(resize, 300);
 
 // test kancasi
-window.__rulet = {state:() => ({started, current, winner, alive:alivePlayers().length, players:players.map(p=>p.name + (p.alive?'':'💀'))}), start:() => $('startBtn').click(), pull:() => $('pullBtn').click()};
+window.__rulet = {state:() => ({started, current, winner, alive:alivePlayers().length, players:players.map(p=>p.name + (p.alive?'':'💀'))}), start:() => $('startBtn').click(), pull:() => $('pullBtn').click(), spinRot:() => spinPart ? spinPart.rotation.x : null};
