@@ -9,7 +9,7 @@
       "JavaScript",
       "PWA"
     ],
-    "image": "assets/projects/ikinci-his-cover.jpg",
+    "image": "assets/projects/ikinci-his-cover.svg",
     "title": {
       "en": "İkinci His — Two-Person Compatibility Test",
       "tr": "İkinci His — İki Kişilik Uyum Testi"
@@ -128,7 +128,7 @@
     "tech": [
       "Godot 4.7"
     ],
-    "image": "assets/projects/ot-prototype-cover.jpg",
+    "image": "assets/projects/ot-prototype-cover.svg",
     "title": {
       "en": "OnTheRoad — Off-Road Vehicle Prototype",
       "tr": "OnTheRoad — Arazi Aracı Prototipi"
