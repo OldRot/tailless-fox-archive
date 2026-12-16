@@ -9,7 +9,7 @@
       "JavaScript",
       "PWA"
     ],
-    "image": "assets/projects/ikinci-his-cover.svg",
+    "image": "assets/projects/ikinci-his-cover.jpg",
     "title": {
       "en": "İkinci His — Two-Person Compatibility Test",
       "tr": "İkinci His — İki Kişilik Uyum Testi"
@@ -35,7 +35,7 @@
       "Express",
       "PWA"
     ],
-    "image": "assets/projects/pano-cover.svg",
+    "image": "assets/projects/pano-cover.jpg",
     "title": {
       "en": "Pano — Personal Nutrition Tracking Application",
       "tr": "Pano — Kişisel Beslenme Takip Uygulaması"
@@ -59,7 +59,7 @@
       "Electron",
       "Chromium"
     ],
-    "image": "assets/projects/own-browser-cover.svg",
+    "image": "assets/projects/own-browser-cover.jpg",
     "title": {
       "en": "Own Browser — Secure Focused Desktop Browser",
       "tr": "Own Browser — Güvenli, Odaklı Masaüstü Tarayıcı"
@@ -82,7 +82,7 @@
     "tech": [
       "Python"
     ],
-    "image": "assets/projects/arachne-cover.svg",
+    "image": "assets/projects/arachne-cover.jpg",
     "title": {
       "en": "Arachne — Desktop Spider Pet",
       "tr": "Arachne — Masaüstü Örümcek Peti"
@@ -105,7 +105,7 @@
     "tech": [
       "Unity"
     ],
-    "image": "assets/projects/dusk-cover.svg",
+    "image": "assets/projects/dusk-cover.jpg",
     "title": {
       "en": "Project Dusk Alpha",
       "tr": "Project Dusk Alpha"
@@ -128,7 +128,7 @@
     "tech": [
       "Godot 4.7"
     ],
-    "image": "assets/projects/ot-prototype-cover.svg",
+    "image": "assets/projects/ot-prototype-cover.jpg",
     "title": {
       "en": "OnTheRoad — Off-Road Vehicle Prototype",
       "tr": "OnTheRoad — Arazi Aracı Prototipi"
@@ -154,7 +154,7 @@
       "CSS",
       "JavaScript"
     ],
-    "image": "assets/projects/sise-cevirme-cover.svg",
+    "image": "assets/projects/sise-cevirme-cover.jpg",
     "title": {
       "en": "Bottle Spin — Pass & Play Party Game",
       "tr": "Şişe Çevirme — Pass & Play Parti Oyunu"
@@ -181,7 +181,7 @@
       "PWA",
       "Capacitor"
     ],
-    "image": "assets/projects/bilardo-cover.png",
+    "image": "assets/projects/bilardo-cover.jpg",
     "title": {
       "en": "Billiards (8-Ball) — Play with Friends",
       "tr": "Bilardo (8 Top) — Arkadaşlarınla Oyna"
@@ -234,7 +234,7 @@
       "CSS",
       "JavaScript"
     ],
-    "image": "assets/projects/zar-balot-cover.svg",
+    "image": "assets/projects/zar-balot-cover.jpg",
     "title": {
       "en": "Zar Balot — Dice Party Game",
       "tr": "Zar Balot — Zar Parti Oyunu"
@@ -260,7 +260,7 @@
       "SVG",
       "JavaScript"
     ],
-    "image": "assets/projects/tree-gallery-cover.svg",
+    "image": "assets/projects/tree-gallery-cover.jpg",
     "title": {
       "en": "Tree Gallery — Procedural Trees in 3D",
       "tr": "Ağaç Galerisi — 3B Prosedürel Ağaçlar"
