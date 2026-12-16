@@ -170,61 +170,6 @@
     }
   },
   {
-    "id": "TF-008",
-    "status": "live",
-    "category": "Games",
-    "version": "v1.0.0",
-    "tech": [
-      "Blender",
-      "Three.js",
-      "WebGL",
-      "PWA",
-      "Capacitor"
-    ],
-    "image": "assets/projects/bilardo-cover.jpg",
-    "title": {
-      "en": "Billiards (8-Ball) — Play with Friends",
-      "tr": "Bilardo (8 Top) — Arkadaşlarınla Oyna"
-    },
-    "description": {
-      "en": "8-ball pool in the browser with a table modelled in Blender. Play pass-and-play with a friend on the same device, against the computer, or online in a room (create a room, share the code/link; the host is authoritative). Installable as a PWA on Android and iOS, with Android APK / iOS app packages built from the Capacitor project in the repository.",
-      "tr": "Blender ile modellenmiş masayla tarayıcıda 8 top bilardo. Aynı cihazda arkadaşınla, bilgisayara karşı veya online odada (oda kur, kodu/bağlantıyı paylaş; ev sahibi otoriterdir) oynayın. Android ve iOS'ta PWA olarak kurulur; Android APK / iOS paketleri depodaki Capacitor projesinden üretilir."
-    },
-    "url": "games/bilardo/",
-    "downloadUrl": "games/bilardo/bilardo.apk",
-    "notes": {
-      "en": "Live on this site under Games. Online play needs the relay server in games/bilardo/server (deploy it as a separate Render Web Service and enter its wss:// address in the game). The Blender source (blender/build_pool_table.py) regenerates the table model (assets/pool-table.glb) and cover art.",
-      "tr": "Bu sitede Oyunlar altında yayında. Online oyun için games/bilardo/server içindeki relay sunucusu ayrı bir Render Web Service olarak yayınlanmalı ve wss:// adresi oyuna girilmelidir. Blender kaynağı (blender/build_pool_table.py) masa modelini (assets/pool-table.glb) ve kapak görselini yeniden üretir."
-    }
-  },
-  {
-    "id": "TF-009",
-    "status": "live",
-    "category": "Games",
-    "version": "v1.0.0",
-    "tech": [
-      "Blender",
-      "Three.js",
-      "WebGL",
-      "PWA",
-      "WebSocket"
-    ],
-    "image": "assets/projects/rulet-cover.png",
-    "title": {
-      "en": "Russian Roulette Party — 3D Online (2-12 Players)",
-      "tr": "Rus Ruleti Partisi — 3B Online (2-12 Oyuncu)"
-    },
-    "description": {
-      "en": "A virtual 3D party game for 2-12 friends around a Blender-modelled toy revolver: spin the cylinder, pull the trigger, last one standing wins. Play pass-and-play on one device, solo with bots, or online in a room (create a room, share the code/link, host starts the game).",
-      "tr": "Blender ile modellenmiş oyuncak revolver etrafında 2-12 arkadaş için sanal 3B parti oyunu: silindiri çevir, tetiği çek, son kalan kazanır. Aynı cihazda geçişli, botlarla tek başına veya online odada (oda kur, kodu/bağlantıyı paylaş, ev sahibi oyunu başlatsın) oynayın."
-    },
-    "url": "games/rulet/",
-    "notes": {
-      "en": "Live on this site under Games. Completely virtual cartoon party game — no real weapon involved. Online rooms (up to 12 players) use the shared relay server in games/bilardo/server; deploy it as a separate Render Web Service and enter its wss:// address in the game. The Blender source (games/rulet/blender/build_revolver.py) regenerates the revolver model (assets/revolver.glb) and cover art.",
-      "tr": "Bu sitede Oyunlar altında yayında. Tamamen sanal, çizgi film tarzı bir parti oyunudur — gerçek bir silah içermez. Online odalar (en fazla 12 oyuncu) games/bilardo/server içindeki paylaşılan relay sunucusunu kullanır; ayrı bir Render Web Service olarak yayınlanmalı ve wss:// adresi oyuna girilmelidir. Blender kaynağı (games/rulet/blender/build_revolver.py) revolver modelini (assets/revolver.glb) ve kapak görselini yeniden üretir."
-    }
-  },
-  {
     "id": "TF-010",
     "status": "live",
     "category": "Games",
@@ -273,6 +218,57 @@
     "notes": {
       "en": "Original tree models generated with Sculta and Blender. Open the gallery to browse full-screen renders of each specimen.",
       "tr": "Sculta ve Blender ile üretilmiş özgün ağaç modelleri. Örneklerin tam ekran görüntülerini görmek için galeriyi açın."
+    }
+  },
+  {
+    "id": "TF-012",
+    "status": "live",
+    "category": "Software",
+    "version": "v1.0.0",
+    "tech": [
+      "Python",
+      "Kotlin",
+      "Android"
+    ],
+    "image": "assets/projects/fox-cover.svg",
+    "title": {
+      "en": "Fox — Local Internet & Quota Console",
+      "tr": "Fox — Yerel İnternet ve Kota Konsolu"
+    },
+    "description": {
+      "en": "Fox is a local-first companion for dormitory (GSB) internet life on Windows and Android. It shows connection status, data quota and session state at a glance, refreshes instantly when your network changes, and keeps everything on your device — no account, no cloud, no tracking. Manage modems, DNS profiles and accounts from one quiet, fast console.",
+      "tr": "Fox; yurt (GSB) internet hayatı için Windows ve Android'de çalışan, yerel öncelikli bir arkadaştır. Bağlantı durumunu, kota ve oturum bilgisini tek bakışta gösterir; ağ değiştiğinde anında yenilenir ve her şeyi cihazınızda tutar — hesap yok, bulut yok, takip yok. Modemleri, DNS profillerini ve hesapları tek ve sakin bir konsoldan yönetin."
+    },
+    "url": "https://github.com/OldRot/Fox",
+    "notes": {
+      "en": "Open-source desktop (Windows) and Android builds in the repository. The local control bridge binds to 127.0.0.1 only; credentials are stored encrypted on the device and are only ever sent to the dormitory portal.",
+      "tr": "Depoda açık kaynak masaüstü (Windows) ve Android sürümleri bulunur. Yerel kontrol köprüsü yalnızca 127.0.0.1'e bağlanır; kimlik bilgileri cihazda şifreli saklanır ve yalnızca yurt portalına gönderilir."
+    }
+  },
+  {
+    "id": "TF-013",
+    "status": "live",
+    "category": "Software",
+    "version": "v0.1.0",
+    "tech": [
+      "Python",
+      "MediaPipe",
+      "OpenCV",
+      "pywebview"
+    ],
+    "image": "assets/projects/the-machine-cover.jpg",
+    "title": {
+      "en": "THE MACHINE — Local Observation Node",
+      "tr": "THE MACHINE — Yerel Gözlem Düğümü"
+    },
+    "description": {
+      "en": "THE MACHINE is a local, Person of Interest–inspired observation terminal for your own computer. It watches system telemetry (processes, ports, connections) with anomaly scoring, tracks faces in real time, and gates access to the first enrolled face — the ADMIN; every other face stays UNKNOWN behind an ACCESS DENIED lock. The monochrome MPOV-style console narrates everything into a live machine log. Camera frames never leave the device.",
+      "tr": "THE MACHINE; kendi bilgisayarınız için Person of Interest'ten ilham alan yerel bir gözlem terminalidir. Sistem telemetrisini (süreçler, portlar, bağlantılar) anomali skorlamasıyla izler, yüzleri gerçek zamanlı takip eder ve erişimi ilk kaydedilen yüze — ADMIN'e — kapılar; diğer her yüz UNKNOWN olarak kalır ve ACCESS DENIED kilidinin arkasında tutulur. Monokrom MPOV tarzı konsol her şeyi canlı makine günlüğüne yazar. Kamera görüntüleri cihazdan asla ayrılmaz."
+    },
+    "url": "https://github.com/OldRot/THE-MACHINE",
+    "notes": {
+      "en": "Desktop app (Windows exe) and full source in the repository. Runs entirely on 127.0.0.1: telemetry API on port 8798, console on 8777. The admin face template is stored locally next to the app and is git-ignored.",
+      "tr": "Masaüstü uygulaması (Windows exe) ve tüm kaynak kod depoda bulunur. Tamamen 127.0.0.1 üzerinde çalışır: telemetri API 8798 portunda, konsol 8777 portundadır. Admin yüz şablonu uygulamanın yanında yerel olarak saklanır ve git tarafından yok sayılır."
     }
   }
 ]
