@@ -8,7 +8,7 @@ const I18N = {
                 themeDark: "Dark",
                 themeLight: "Light",
                 skipLink: "Skip to main content",
-                searchPlaceholder: "Search archive (TF-001, Pano...)",
+                searchPlaceholder: "Search archive (TF-005, Dusk...)",
                 searchLabel: "Search archive",
                 closeLabel: "Close",
                 btnPublish: "Publish Project",
@@ -35,12 +35,13 @@ const I18N = {
                 newsTitle: "LATEST UPDATES",
                 news1: "Accessibility: modal focus trap, labelled search, live result count and reduced-motion support.",
                 news2: "Security hardening: strict CSP, URL allowlist and pinned dependencies.",
-                news3: "Pano: text-based meal entry works without an API key or account setup.",
+                news3: "THE MACHINE: local observation node with face-gated access and relevance rules.",
                 supportBtn: "☕ Support",
                 supportSoon: "Support page coming soon — the link will appear here once it is ready.",
                 backToTop: "Back to top",
                 showingPrefix: "Showing:",
                 filesCount: "files",
+                fileCountOne: "file",
                 openFile: "Open File »",
                 noResults: "[NO RECORDS FOUND] — No projects match your current filter or search query.",
                 footerTitle: "TAILLESS FOX ARCHIVE",
@@ -86,7 +87,7 @@ const I18N = {
                 themeDark: "Koyu",
                 themeLight: "Açık",
                 skipLink: "Ana içeriğe atla",
-                searchPlaceholder: "Arşivde ara (TF-001, Pano...)",
+                searchPlaceholder: "Arşivde ara (TF-005, Dusk...)",
                 searchLabel: "Arşivde ara",
                 closeLabel: "Kapat",
                 btnPublish: "Yeni Proje Yayınla",
@@ -113,12 +114,13 @@ const I18N = {
                 newsTitle: "SON GÜNCELLEMELER",
                 news1: "Erişilebilirlik: modal odak hapsi, etiketli arama, canlı sonuç sayacı ve azaltılmış hareket desteği.",
                 news2: "Güvenlik sıkılaştırma: katı CSP, URL izin listesi ve sabitlenmiş bağımlılıklar.",
-                news3: "Pano: metin tabanlı öğün girişi API anahtarı ya da hesap kurulumu olmadan çalışıyor.",
+                news3: "THE MACHINE: yüz doğrulamalı erişim ve ilgi kuralları olan yerel gözlem düğümü.",
                 supportBtn: "☕ Destek Ol",
                 supportSoon: "Destek sayfası yakında — hazır olunca bağlantı buraya gelecek.",
                 backToTop: "Başa dön",
                 showingPrefix: "Gösterilen:",
                 filesCount: "kayıt",
+                fileCountOne: "kayıt",
                 openFile: "Dosyayı Aç »",
                 noResults: "[KAYIT BULUNAMADI] — Mevcut filtre veya arama kriterinize uygun proje yok.",
                 footerTitle: "KUYRUKSUZ TİLKİ ARŞİVİ",
@@ -367,7 +369,7 @@ function renderProjects() {
 
     document.getElementById("activeFilterLabel").textContent =
         `${t("showingPrefix")} ${getCategoryLabel(activeCategory)}` + (activeClass !== "All" ? ` / ${statusLabel(activeClass)}` : "");
-    document.getElementById("projectCountLabel").textContent = `${filtered.length} ${t("filesCount")}`;
+    document.getElementById("projectCountLabel").textContent = `${filtered.length} ${filtered.length === 1 ? t("fileCountOne") : t("filesCount")}`;
 
     if (filtered.length === 0) {
         listEl.innerHTML = `
@@ -431,8 +433,11 @@ function renderProjects() {
 
 function filterByCategory(cat) {
     activeCategory = cat;
-    document.querySelectorAll(".cat-btn").forEach(btn => {
-        if (btn.dataset.cat === cat) {
+    document.querySelectorAll('[data-action="cat"]').forEach(btn => {
+        const active = btn.dataset.cat === cat;
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+        if (!btn.classList.contains("cat-btn")) return;
+        if (active) {
             btn.classList.add("font-bold");
             btn.style.background = "var(--accent-light)";
         } else {
@@ -448,8 +453,11 @@ function filterByCategory(cat) {
 
 function filterByClass(cls) {
     activeClass = cls;
-    document.querySelectorAll(".cls-btn").forEach(btn => {
-        if (btn.dataset.cls === cls) {
+    document.querySelectorAll('[data-action="cls"]').forEach(btn => {
+        const active = btn.dataset.cls === cls;
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+        if (!btn.classList.contains("cls-btn")) return;
+        if (active) {
             btn.classList.add("font-bold");
             btn.style.background = "var(--accent-light)";
         } else {

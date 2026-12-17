@@ -7,8 +7,6 @@ Personal software and project archive by Rot (OldRot), published as a static sit
 
 | Code | Project | Live |
 |------|---------|------|
-| TF-001 | İkinci His — Two-Person Compatibility Test | https://ikinci-his.onrender.com |
-| TF-002 | Pano — Personal Nutrition Tracking Application | https://nutrition-pwa.onrender.com |
 | TF-003 | Own Browser — Secure Focused Desktop Browser | — (development) |
 | TF-004 | Arachne — Desktop Spider Pet | — (development) |
 | TF-005 | Project Dusk Alpha | — (development) |
@@ -16,7 +14,6 @@ Personal software and project archive by Rot (OldRot), published as a static sit
 | TF-007 | Bottle Spin — Pass & Play Party Game | hidden on site (kept in archive data) |
 | TF-008 | Billiards (8-Ball) — Play with Friends | [games/bilardo/](https://tailless-fox-archive.onrender.com/games/bilardo/) (+ `bilardo.apk`) |
 | TF-009 | Russian Roulette Party — 3D Online (2-12 Players) | [games/rulet/](https://tailless-fox-archive.onrender.com/games/rulet/) |
-| TF-010 | Zar Balot — Dice Party Game | [games/zar-balot/](https://tailless-fox-archive.onrender.com/games/zar-balot/) |
 
 Games are under `games/` (Blender-modelled 3D assets in each game's `blender/` + `assets/`);
 online rooms share the relay server in `games/bilardo/server/` (see `docs/MORNING.md` for deploy).
@@ -25,7 +22,7 @@ Night-shift history and verification results: `docs/NIGHT-LOG.md`.
 ## Structure
 
 ```
-index.html          Page shell (loads assets/app.css + assets/app.js)
+index.html          Page shell (loads assets/app.css + assets/app.min.js)
 projects.json       Project data (edit this file to add/update projects)
 assets/
   main.css          CSS source (Tailwind directives + custom theme)
