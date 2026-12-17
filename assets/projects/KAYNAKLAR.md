@@ -1,5 +1,8 @@
 # Kapak gorselleri kaynaklari (Openverse - CC0 / Public Domain / CC-BY)
 
+- TF-012 `fox-cover.svg` - özgün vektör çizim (bu arşiv için üretildi, dış kaynak yok).
+- TF-003/004/005/006/011 `*-cover.svg` - özgün vektör çizimler (bu arşiv için üretildi).
+
 - TF-001 `ikinci-his-cover.jpg` — "New Yorkers are happy people -- so who is the grumpy woman in the back" [by-nc-sa] sorgu: happy couple coffee laughing
   https://live.staticflickr.com/3868/14518699865_bec05be737_b.jpg
 - TF-002 `pano-cover.jpg` — "Kiwifruit and yoghurt" [by-nc-nd] sorgu: healthy food bowl top view

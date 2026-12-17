@@ -390,7 +390,7 @@ function renderProjects() {
 
         return `
         <article class="scp-card rounded p-4">
-            ${safeImageSrc(p.image) ? `<img class="project-thumb mb-3" src="${escapeHtml(safeImageSrc(p.image))}" alt="${escapeHtml(titleText)}" width="800" height="450" loading="lazy" data-project="${escapeHtml(p.id)}">` : ""}
+            ${safeImageSrc(p.image) ? `<img class="project-thumb mb-3" src="${escapeHtml(safeImageSrc(p.image))}" alt="${escapeHtml(titleText)}" width="800" height="450" loading="lazy" decoding="async" data-project="${escapeHtml(p.id)}">` : ""}
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                 <div class="flex items-center gap-2 flex-wrap">
                     ${logoSrc ? `<img class="project-logo" src="${escapeHtml(logoSrc)}" alt="" width="34" height="34" loading="lazy">` : ""}
