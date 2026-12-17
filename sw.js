@@ -10,8 +10,6 @@ const CORE = [
   "assets/logo-tailed-fox.svg",
   "projects.json",
   "profile.webp",
-  "assets/projects/ikinci-his-cover.svg",
-  "assets/projects/pano-cover.svg",
   "privacy.html"
 ];
 
