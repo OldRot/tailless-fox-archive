@@ -319,8 +319,11 @@
             background: var(--bg-page); color: var(--text-heading);
             display: flex; align-items: center; justify-content: center;
             transition: opacity .35s ease;
+            cursor: pointer; touch-action: none; overscroll-behavior: contain;
         }
         .fox-entry.done { opacity: 0; pointer-events: none; }
+        /* Giriş animasyonu oynarken arka plan kaydırma kilidi */
+        html.fox-entry-active body { overflow: hidden; padding-right: var(--fox-scrollbar, 0px); }
         .fox-entry .fox-svg { width: min(340px, 72vw); height: auto; filter: drop-shadow(0 18px 34px rgba(0,0,0,.45)); }
         .fox-entry .fox-svg .fox-outline { fill: none; stroke: url(#foxGrad); stroke-width: 3; stroke-linejoin: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
         .fox-entry .fox-svg .detail { fill: none; stroke: url(#foxGrad); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; }

@@ -741,20 +741,28 @@ function startFoxEntry() {
         </svg>`;
     document.body.appendChild(overlay);
 
+    // Animasyon sürerken arka plan kaydırılamasın (kaydırma çubuğu kaymasın diye
+    // genişliği padding ile telafi edilir; bitince her şey geri alınır).
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+    document.documentElement.style.setProperty("--fox-scrollbar", scrollbarWidth + "px");
+    document.documentElement.classList.add("fox-entry-active");
+
     // Tıklama/Esc ile giriş atlanabilir; kuyruklar zaten sonda yok oluyor.
     let entryDone = false;
-    const finishEntry = () => {
+    const finishEntry = (fromPointer = false) => {
         if (entryDone) return;
         entryDone = true;
+        document.documentElement.classList.remove("fox-entry-active");
+        document.removeEventListener("keydown", skipEntryKey, true);
         overlay.classList.add("done");
+        // Atlama dokunuşunun ardından gelen click arkadaki karta ulaşmasın:
+        // solma süresince overlay tıklamayı emer, sonra kaldırılır.
+        if (fromPointer) overlay.style.pointerEvents = "auto";
         setTimeout(() => overlay.remove(), 350);
     };
-    overlay.addEventListener("pointerdown", finishEntry);
+    overlay.addEventListener("pointerdown", () => finishEntry(true));
     const skipEntryKey = (e) => {
-        if (e.key === "Escape") {
-            finishEntry();
-            document.removeEventListener("keydown", skipEntryKey, true);
-        }
+        if (e.key === "Escape") finishEntry();
     };
     document.addEventListener("keydown", skipEntryKey, true);
 
@@ -762,7 +770,7 @@ function startFoxEntry() {
     // kapanış zamanlaması da bu başlangıçtan sayılır (yarıda kesilme olmasın).
     requestAnimationFrame(() => requestAnimationFrame(() => {
         overlay.classList.add("play");
-        const safety = setTimeout(() => overlay.remove(), 7000);
+        const safety = setTimeout(finishEntry, 7000);
         setTimeout(() => {
             clearTimeout(safety);
             finishEntry();
