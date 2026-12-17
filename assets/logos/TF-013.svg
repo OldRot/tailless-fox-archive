@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="THE MACHINE">
+  <rect width="64" height="64" rx="14" fill="#141414"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" fill="none" stroke="#3a3a3a" stroke-width="1.5"/>
+  <g fill="none" stroke="#f5f5f5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+
+    <path d="M13 32 Q32 15 51 32 Q32 49 13 32 Z"/>
+    <circle cx="32" cy="32" r="7"/>
+    <circle cx="32" cy="32" r="2.6" fill="#f5f5f5" stroke="none"/>
+    <path d="M18 18 H13 V23"/>
+    <path d="M46 18 H51 V23"/>
+    <path d="M18 46 H13 V41"/>
+    <path d="M46 46 H51 V41"/>
+
+  </g>
+</svg>

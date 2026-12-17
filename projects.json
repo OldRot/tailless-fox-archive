@@ -9,6 +9,7 @@
       "Chromium"
     ],
     "image": "assets/projects/own-browser-cover.jpg",
+    "logo": "assets/logos/TF-003.svg",
     "title": {
       "en": "Own Browser — Secure Focused Desktop Browser",
       "tr": "Own Browser — Güvenli, Odaklı Masaüstü Tarayıcı"
@@ -32,6 +33,7 @@
       "Python"
     ],
     "image": "assets/projects/arachne-cover.jpg",
+    "logo": "assets/logos/TF-004.svg",
     "title": {
       "en": "Arachne — Desktop Spider Pet",
       "tr": "Arachne — Masaüstü Örümcek Peti"
@@ -55,6 +57,7 @@
       "Unity"
     ],
     "image": "assets/projects/dusk-cover.jpg",
+    "logo": "assets/logos/TF-005.svg",
     "title": {
       "en": "Project Dusk Alpha",
       "tr": "Project Dusk Alpha"
@@ -78,6 +81,7 @@
       "Godot 4.7"
     ],
     "image": "assets/projects/ot-prototype-cover.svg",
+    "logo": "assets/logos/TF-006.svg",
     "title": {
       "en": "OnTheRoad — Off-Road Vehicle Prototype",
       "tr": "OnTheRoad — Arazi Aracı Prototipi"
@@ -104,6 +108,7 @@
       "JavaScript"
     ],
     "image": "assets/projects/sise-cevirme-cover.jpg",
+    "logo": "assets/logos/TF-007.svg",
     "title": {
       "en": "Bottle Spin — Pass & Play Party Game",
       "tr": "Şişe Çevirme — Pass & Play Parti Oyunu"
@@ -130,6 +135,7 @@
       "JavaScript"
     ],
     "image": "assets/projects/tree-gallery-cover.jpg",
+    "logo": "assets/logos/TF-011.svg",
     "title": {
       "en": "Tree Gallery — Procedural Trees in 3D",
       "tr": "Ağaç Galerisi — 3B Prosedürel Ağaçlar"
@@ -155,6 +161,7 @@
       "Android"
     ],
     "image": "assets/projects/fox-cover.svg",
+    "logo": "assets/logos/TF-012.svg",
     "title": {
       "en": "Fox — Local Internet & Quota Console",
       "tr": "Fox — Yerel İnternet ve Kota Konsolu"
@@ -181,6 +188,7 @@
       "pywebview"
     ],
     "image": "assets/projects/the-machine-cover.jpg",
+    "logo": "assets/logos/TF-013.svg",
     "title": {
       "en": "THE MACHINE — Local Observation Node",
       "tr": "THE MACHINE — Yerel Gözlem Düğümü"

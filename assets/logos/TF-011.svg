@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Tree Gallery">
+  <rect width="64" height="64" rx="14" fill="#141414"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" fill="none" stroke="#3a3a3a" stroke-width="1.5"/>
+  <g fill="none" stroke="#f5f5f5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+
+    <path d="M32 53 V33"/>
+    <path d="M18 53 H46"/>
+    <circle cx="32" cy="23" r="9"/>
+    <circle cx="23" cy="30" r="6"/>
+    <circle cx="41" cy="30" r="6"/>
+
+  </g>
+</svg>

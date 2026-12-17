@@ -1,5 +1,5 @@
 /* TAILLESS FOX Archive — service worker (offline cache for the app shell) */
-const CACHE = "tailless-fox-v29";
+const CACHE = "tailless-fox-v30";
 const CORE = [
   "./",
   "index.html",
@@ -8,6 +8,15 @@ const CORE = [
   "assets/theme-init.js",
   "assets/favicon.svg",
   "assets/logo-tailed-fox.svg",
+  "assets/logos/TF-000.svg",
+  "assets/logos/TF-003.svg",
+  "assets/logos/TF-004.svg",
+  "assets/logos/TF-005.svg",
+  "assets/logos/TF-006.svg",
+  "assets/logos/TF-007.svg",
+  "assets/logos/TF-011.svg",
+  "assets/logos/TF-012.svg",
+  "assets/logos/TF-013.svg",
   "projects.json",
   "profile.webp",
   "privacy.html"
