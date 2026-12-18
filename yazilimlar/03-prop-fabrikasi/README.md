@@ -16,4 +16,4 @@ blender --background --factory-startup --python uret_60.py -- <cikti_dir>
 ## Notlar
 - Modeller metre ölçüsündedir, origin yerde merkezde, tek tıkla Unity/Godot/Unreal'a import edilir.
 - Üretim betiğindeki `ENTRIES` listesinden model ekleyip/çıkarıp kendi paketinizi üretebilirsiniz.
-- Bu fabrikanın çıktısı `OldRot/game-assets` reposundaki "Zombie Survival & Fantasy Props VOL.1" paketidir.
+- Bu fabrikanın çıktısı `OldRot/blender-game-assets` reposundaki "Zombie Survival & Fantasy Props VOL.1" paketidir.

@@ -170,7 +170,7 @@
       "en": "Fox is a local-first companion for dormitory (GSB) internet life on Windows and Android. It shows connection status, data quota and session state at a glance, refreshes instantly when your network changes, and keeps everything on your device — no account, no cloud, no tracking. Manage modems, DNS profiles and accounts from one quiet, fast console.",
       "tr": "Fox; yurt (GSB) internet hayatı için Windows ve Android'de çalışan, yerel öncelikli bir arkadaştır. Bağlantı durumunu, kota ve oturum bilgisini tek bakışta gösterir; ağ değiştiğinde anında yenilenir ve her şeyi cihazınızda tutar — hesap yok, bulut yok, takip yok. Modemleri, DNS profillerini ve hesapları tek ve sakin bir konsoldan yönetin."
     },
-    "url": "https://github.com/OldRot/Fox",
+    "url": "https://github.com/OldRot/tailless-fox-quota-console",
     "notes": {
       "en": "Open-source desktop (Windows) and Android builds in the repository. The local control bridge binds to 127.0.0.1 only; credentials are stored encrypted on the device and are only ever sent to the dormitory portal.",
       "tr": "Depoda açık kaynak masaüstü (Windows) ve Android sürümleri bulunur. Yerel kontrol köprüsü yalnızca 127.0.0.1'e bağlanır; kimlik bilgileri cihazda şifreli saklanır ve yalnızca yurt portalına gönderilir."
@@ -197,7 +197,7 @@
       "en": "THE MACHINE is a local, Person of Interest–inspired observation terminal for your own computer. It watches system telemetry (processes, ports, connections) with anomaly scoring, tracks faces in real time, and gates access to the first enrolled face — the ADMIN; every other face stays UNKNOWN behind an ACCESS DENIED lock. The monochrome MPOV-style console narrates everything into a live machine log. Camera frames never leave the device.",
       "tr": "THE MACHINE; kendi bilgisayarınız için Person of Interest'ten ilham alan yerel bir gözlem terminalidir. Sistem telemetrisini (süreçler, portlar, bağlantılar) anomali skorlamasıyla izler, yüzleri gerçek zamanlı takip eder ve erişimi ilk kaydedilen yüze — ADMIN'e — kapılar; diğer her yüz UNKNOWN olarak kalır ve ACCESS DENIED kilidinin arkasında tutulur. Monokrom MPOV tarzı konsol her şeyi canlı makine günlüğüne yazar. Kamera görüntüleri cihazdan asla ayrılmaz."
     },
-    "url": "https://github.com/OldRot/THE-MACHINE",
+    "url": "https://github.com/OldRot/the-machine",
     "notes": {
       "en": "Desktop app (Windows exe) and full source in the repository. Runs entirely on 127.0.0.1: telemetry API on port 8798, console on 8777. The admin face template is stored locally next to the app and is git-ignored.",
       "tr": "Masaüstü uygulaması (Windows exe) ve tüm kaynak kod depoda bulunur. Tamamen 127.0.0.1 üzerinde çalışır: telemetri API 8798 portunda, konsol 8777 portundadır. Admin yüz şablonu uygulamanın yanında yerel olarak saklanır ve git tarafından yok sayılır."
