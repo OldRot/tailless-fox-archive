@@ -1,52 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Arachne V5 önerisi">
-        <defs>
-          <radialGradient id="ar5-bg" cx=".7" cy=".2" r="1.05"><stop offset="0" stop-color="#35255c"/><stop offset=".55" stop-color="#1a1233"/><stop offset="1" stop-color="#070510"/></radialGradient>
-          <linearGradient id="ar5-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#332452"/><stop offset="1" stop-color="#120a20"/></linearGradient>
-          <filter id="ar5-gr"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
-        </defs>
-        <rect width="800" height="450" fill="url(#ar5-bg)"/>
-        <ellipse cx="210" cy="330" rx="230" ry="46" fill="#cdbfe8" opacity=".05"/>
-        <ellipse cx="620" cy="360" rx="260" ry="52" fill="#cdbfe8" opacity=".05"/>
-        <g stroke="#ddd0f5" stroke-width="2" fill="none" opacity=".6">
-          <path d="M0 0 L240 0 M0 0 L0 220 M0 0 L175 158"/>
-          <path d="M0 72 L182 72 M0 150 L130 150" opacity=".7"/>
-          <path d="M0 0 Q130 26 175 158 M74 0 Q142 64 175 158 M0 0 Q44 84 130 150" opacity=".65"/>
-          <path d="M800 0 L596 0 M800 0 L800 196 M800 0 L666 130"/>
-          <path d="M800 62 L684 62 M800 130 L726 130" opacity=".7"/>
-          <path d="M800 0 Q698 24 666 130 M734 0 Q694 58 666 130" opacity=".65"/>
-        </g>
-        <g fill="#e9dcff"><circle cx="240" cy="150" r="3.4"/><circle cx="175" cy="158" r="3"/><circle cx="130" cy="150" r="3"/><circle cx="666" cy="130" r="3.2"/><circle cx="684" cy="98" r="2.8"/></g>
-        <circle cx="652" cy="88" r="58" fill="#f5f0dc" opacity=".18"/>
-        <circle cx="652" cy="88" r="40" fill="#f5f0dc"/><circle cx="637" cy="77" r="36" fill="#35255c" opacity=".3"/>
-        <g fill="#f5f0dc"><circle cx="120" cy="300" r="2.6"/><circle cx="205" cy="362" r="2"/><circle cx="610" cy="330" r="2.6"/><circle cx="300" cy="96" r="2"/><circle cx="520" cy="72" r="2.3"/></g>
-        <line x1="400" y1="0" x2="400" y2="132" stroke="#e9e2f7" stroke-width="3.4"/>
-        <g stroke="#0d0918" stroke-width="14" stroke-linecap="round" fill="none">
-          <path d="M368 226 L300 184 L244 208"/><path d="M366 248 L288 234 L240 270"/><path d="M366 272 L296 282 L258 318"/><path d="M374 294 L334 326 L320 356"/>
-          <path d="M432 226 L500 184 L556 208"/><path d="M434 248 L512 234 L560 270"/><path d="M434 272 L504 282 L542 318"/><path d="M426 294 L466 326 L480 356"/>
-        </g>
-        <g stroke="#6b4fa1" stroke-width="4.5" stroke-linecap="round" fill="none" opacity=".75">
-          <path d="M368 222 L300 180 L246 202"/><path d="M432 222 L500 180 L554 202"/>
-        </g>
-        <g fill="#2a1f45"><circle cx="300" cy="184" r="9"/><circle cx="500" cy="184" r="9"/><circle cx="288" cy="234" r="8"/><circle cx="512" cy="234" r="8"/></g>
-        <ellipse cx="400" cy="274" rx="62" ry="72" fill="url(#ar5-body)"/>
-        <ellipse cx="378" cy="248" rx="30" ry="42" fill="#ffffff" opacity=".1" transform="rotate(-14 378 248)"/>
-        <g fill="#4a3673"><ellipse cx="372" cy="250" rx="8" ry="13"/><ellipse cx="424" cy="268" rx="7" ry="11"/><ellipse cx="392" cy="306" rx="8" ry="12"/><ellipse cx="420" cy="232" rx="6" ry="9"/></g>
-        <g stroke="#4a3673" stroke-width="3" stroke-linecap="round"><path d="M344 244 l-14-8 M456 248 l14-8 M348 300 l-14 8 M452 302 l14 8"/></g>
-        <circle cx="400" cy="194" r="39" fill="url(#ar5-body)"/>
-        <ellipse cx="386" cy="190" rx="11" ry="13" fill="#ffffff"/>
-        <ellipse cx="414" cy="190" rx="11" ry="13" fill="#ffffff"/>
-        <circle cx="390" cy="195" r="5" fill="#120a20"/><circle cx="418" cy="195" r="5" fill="#120a20"/>
-        <circle cx="392" cy="192" r="2" fill="#ffffff"/><circle cx="420" cy="192" r="2" fill="#ffffff"/>
-        <circle cx="372" cy="186" r="3" fill="#ffffff"/><circle cx="428" cy="186" r="3" fill="#ffffff"/>
-        <path d="M384 210 q16 12 32 0" stroke="#f5f0dc" stroke-width="4.4" fill="none" stroke-linecap="round"/>
-        <path d="M388 218 l-3 10 M412 218 l3 10" stroke="#ffffff" stroke-width="4.4" stroke-linecap="round"/>
-        <path d="M380 222 q-10 12-20 10 M420 222 q10 12 20 10" stroke="#120a20" stroke-width="7" fill="none" stroke-linecap="round"/>
-        <path d="M364 166 q-10-20 6-30 M436 166 q10-20-6-30" stroke="#120a20" stroke-width="8" fill="none" stroke-linecap="round"/>
-        <g fill="#e9dcff"><circle cx="400" cy="116" r="3.6"/><circle cx="244" cy="208" r="3.4"/><circle cx="556" cy="208" r="3.4"/><circle cx="240" cy="270" r="3"/><circle cx="560" cy="270" r="3"/></g>
-        <g stroke="#ffffff" stroke-width="2" opacity=".8"><path d="M452 286 v14 M445 293 h14"/><path d="M308 300 v12 M302 306 h12"/></g>
-        <path d="M454 324 q36-20 54-4 q-14 32-54 4Z" fill="#2f6b4f"/>
-        <path d="M458 322 q24-13 46-7" stroke="#8fce6f" stroke-width="3.2" fill="none" stroke-linecap="round"/>
-        <path d="M0 408 Q400 386 800 408 V450 H0Z" fill="#05030c"/>
-        <g fill="#0d2418"><path d="M64 450 l12-36 12 36Z"/><path d="M92 450 l9-26 9 26Z"/><path d="M696 450 l12-36 12 36Z"/><path d="M722 450 l9-24 9 24Z"/></g>
-        <rect width="800" height="450" filter="url(#ar5-gr)" opacity=".05"/>
-      </svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="ARACHNE cover">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#171717"/><stop offset="1" stop-color="#101010"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 H0 V40" fill="none" stroke="rgba(255,255,255,0.045)" stroke-width="1"/>
+    </pattern>
+    
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#grid)"/>
+  <rect x="18" y="18" width="764" height="414" fill="none" stroke="#2c2c2c" stroke-width="1.5"/>
+  <text x="42" y="52" font-family="monospace" font-size="15" letter-spacing="3" fill="#9a9a9a">TF-004</text>
+  <text x="758" y="52" text-anchor="end" font-family="monospace" font-size="13" letter-spacing="3" fill="#6f6f6f">SOFTWARE // DEV</text>
+  <text x="42" y="410" font-family="monospace" font-size="13" letter-spacing="4" fill="#777">ARACHNE</text>
+  <path d="M758 398 v10 M748 403 h20" stroke="#555" stroke-width="2"/>
+<path d="M400 18 V150" fill="none" stroke="#666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 7"/>
+<path d="M358 200 Q268 112 202 178" fill="none" stroke="#f0f0f0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M442 200 Q532 112 598 178" fill="none" stroke="#f0f0f0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M350 232 Q248 202 182 262" fill="none" stroke="#f0f0f0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M450 232 Q552 202 618 262" fill="none" stroke="#f0f0f0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M350 264 Q252 288 192 338" fill="none" stroke="#f0f0f0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M450 264 Q548 288 608 338" fill="none" stroke="#f0f0f0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M360 298 Q288 352 232 392" fill="none" stroke="#f0f0f0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M440 298 Q512 352 568 392" fill="none" stroke="#f0f0f0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="400" cy="255" rx="54" ry="70" fill="#191919" stroke="#f0f0f0" stroke-width="3.5"/>
+<circle cx="400" cy="175" r="31" fill="#191919" stroke="#f0f0f0" stroke-width="3.5"/>
+<circle cx="389" cy="171" r="4.5" fill="#f0f0f0" stroke="#f0f0f0" stroke-width="1"/>
+<circle cx="411" cy="171" r="4.5" fill="#f0f0f0" stroke="#f0f0f0" stroke-width="1"/>
+<circle cx="377" cy="181" r="2.8" fill="#f0f0f0" stroke="#f0f0f0" stroke-width="1"/>
+<circle cx="423" cy="181" r="2.8" fill="#f0f0f0" stroke="#f0f0f0" stroke-width="1"/>
+<path d="M368 300 q14 16 32 16 q18 0 32 -16" fill="none" stroke="#8f8f8f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

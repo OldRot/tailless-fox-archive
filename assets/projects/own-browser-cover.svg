@@ -1,32 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Own Browser kapak önerisi">
-        <defs>
-          <linearGradient id="ob2-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1330"/><stop offset="1" stop-color="#1d2a63"/></linearGradient>
-          <linearGradient id="ob2-win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f7ff"/><stop offset="1" stop-color="#dbe4ff"/></linearGradient>
-          <linearGradient id="ob2-shield" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f96e8"/><stop offset="1" stop-color="#3b52b8"/></linearGradient>
-        </defs>
-        <rect width="800" height="450" fill="url(#ob2-bg)"/>
-        <g stroke="#5b6fb8" stroke-width="1.5" opacity=".4"><path d="M60 90 H240 M60 90 V200 M720 340 H560 M720 340 V250"/><circle cx="240" cy="90" r="4" fill="#8ea2dd" stroke="none"/><circle cx="560" cy="340" r="4" fill="#8ea2dd" stroke="none"/></g>
-        <g fill="#dbe4ff"><circle cx="110" cy="350" r="2.6"/><circle cx="690" cy="100" r="2.6"/><circle cx="640" cy="380" r="2.2"/><circle cx="150" cy="80" r="2.2"/></g>
-        <g>
-          <rect x="150" y="105" width="500" height="290" rx="18" fill="url(#ob2-win)"/>
-          <path d="M150 105 h500 a18 18 0 0 1 18 18 v38 H132 v-38 a18 18 0 0 1 18-18Z" fill="#24315e"/>
-          <circle cx="178" cy="133" r="7" fill="#ff5f57"/><circle cx="202" cy="133" r="7" fill="#febc2e"/><circle cx="226" cy="133" r="7" fill="#28c840"/>
-          <rect x="262" y="120" width="330" height="25" rx="12" fill="#f4f7ff" opacity=".92"/>
-          <circle cx="282" cy="132" r="6" fill="none" stroke="#5b6fb8" stroke-width="2.4"/>
-          <rect x="296" y="129" width="150" height="6" rx="3" fill="#9db1ea"/>
-          <rect x="170" y="76" width="150" height="30" rx="10" fill="#2b3a67"/><circle cx="190" cy="91" r="6" fill="#7f96e8"/><rect x="205" y="87" width="84" height="7" rx="3.5" fill="#c9d6ff"/>
-          <rect x="332" y="76" width="150" height="30" rx="10" fill="#1a2450"/><circle cx="352" cy="91" r="6" fill="#5b6fb8"/><rect x="367" y="87" width="84" height="7" rx="3.5" fill="#8498e8"/>
-          <rect x="178" y="188" width="280" height="16" rx="8" fill="#24315e"/>
-          <rect x="178" y="218" width="430" height="11" rx="5.5" fill="#aebfff"/>
-          <rect x="178" y="240" width="390" height="11" rx="5.5" fill="#aebfff"/>
-          <rect x="178" y="262" width="420" height="11" rx="5.5" fill="#c3cff7"/>
-          <rect x="178" y="306" width="120" height="34" rx="17" fill="#3b52b8"/>
-          <rect x="312" y="306" width="120" height="34" rx="17" fill="none" stroke="#8498e8" stroke-width="3"/>
-        </g>
-        <g>
-          <path d="M618 228 l64-24 v66 c0 44-28 70-64 86 c-36-16-64-42-64-86 v-66Z" fill="url(#ob2-shield)" stroke="#dbe4ff" stroke-width="4"/>
-          <path d="M618 252 l44-16 v40 c0 30-19 49-44 62 c-25-13-44-32-44-62 v-40Z" fill="#16245e" opacity=".55"/>
-          <path d="M596 292 l16 18 32-38" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-        </g>
-        <ellipse cx="400" cy="418" rx="280" ry="15" fill="#000" opacity=".3"/>
-      </svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="OWN BROWSER cover">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#171717"/><stop offset="1" stop-color="#101010"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 H0 V40" fill="none" stroke="rgba(255,255,255,0.045)" stroke-width="1"/>
+    </pattern>
+    
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#grid)"/>
+  <rect x="18" y="18" width="764" height="414" fill="none" stroke="#2c2c2c" stroke-width="1.5"/>
+  <text x="42" y="52" font-family="monospace" font-size="15" letter-spacing="3" fill="#9a9a9a">TF-003</text>
+  <text x="758" y="52" text-anchor="end" font-family="monospace" font-size="13" letter-spacing="3" fill="#6f6f6f">SOFTWARE // DEV</text>
+  <text x="42" y="410" font-family="monospace" font-size="13" letter-spacing="4" fill="#777">OWN BROWSER</text>
+  <path d="M758 398 v10 M748 403 h20" stroke="#555" stroke-width="2"/>
+<rect x="140" y="100" width="520" height="270" rx="10" fill="#161616" stroke="#f0f0f0" stroke-width="3"/>
+<path d="M140 148 H660" fill="none" stroke="#8f8f8f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="168" cy="124" r="6" fill="#3a3a3a" stroke="#8f8f8f" stroke-width="2"/>
+<circle cx="190" cy="124" r="6" fill="#3a3a3a" stroke="#8f8f8f" stroke-width="2"/>
+<circle cx="212" cy="124" r="6" fill="#3a3a3a" stroke="#8f8f8f" stroke-width="2"/>
+<rect x="245" y="112" width="330" height="24" rx="12" fill="none" stroke="#666" stroke-width="2"/>
+<circle cx="262" cy="124" r="5" fill="none" stroke="#8f8f8f" stroke-width="2"/>
+<path d="M282 124 H480" fill="none" stroke="#555" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M175 190 H400" fill="none" stroke="#4d4d4d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M175 218 H365" fill="none" stroke="#4d4d4d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M175 246 H330" fill="none" stroke="#4d4d4d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="175" y="285" width="120" height="28" rx="14" fill="none" stroke="#555" stroke-width="2"/>
+<path d="M185 299 L285 299" fill="none" stroke="#666" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="485" cy="320" r="24" fill="none" stroke="#f0f0f0" stroke-width="3"/>
+<path d="M485 304 L500 332 L487 325 L480 338 Z" fill="#f0f0f0" stroke="#f0f0f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M585 180 L640 200 V258 C640 304 615 330 585 346 C555 330 530 304 530 258 V200 Z" fill="#1d1d1d" stroke="#f0f0f0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M562 262 L580 281 L610 244" fill="none" stroke="#f0f0f0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

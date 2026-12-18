@@ -47,10 +47,10 @@
     <!-- Fonts are self-hosted (Inter + JetBrains Mono, latin + latin-ext subsets in assets/fonts/) -->
     <link rel="stylesheet" href="assets/app.css">
     <style>
-        .support-cute{display:inline-block;padding:.55rem 1.2rem;border-radius:999px;font-size:.85rem;font-weight:800;color:#fff;text-decoration:none;background:linear-gradient(135deg,#ec4899,#f472b6);box-shadow:0 4px 14px rgba(236,72,153,.45),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .18s ease,box-shadow .18s ease}
-        .support-cute:hover{transform:translateY(-2px) scale(1.06) rotate(-1.5deg);box-shadow:0 8px 22px rgba(236,72,153,.55),inset 0 1px 0 rgba(255,255,255,.4)}
-        .support-cute:active{transform:scale(.97)}
-        .support-cute::after{content:"💗";margin-left:.45em;font-size:.8em}
+        .support-cute{display:inline-block;padding:.5rem 1.1rem;border-radius:6px;font-size:.85rem;font-weight:700;color:#fff;text-decoration:none;background:#171717;border:1px solid var(--border-main);transition:background-color .15s ease}
+        .support-cute:hover{background:#404040}
+        html[data-theme="dark"] .support-cute{background:#f2f2f2;color:#171717}
+        html[data-theme="dark"] .support-cute:hover{background:#d4d4d4}
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -152,24 +152,12 @@
                     <div><a href="https://github.com/OldRot" target="_blank" rel="noopener noreferrer" class="scp-link font-bold">GitHub: @OldRot ↗</a></div>
                     <div style="margin-top:8px;">
                         <!-- DESTEK OL: gercek bagis URL'i sabah Ko-fi hesabi acilinca href'e yazilacak -->
-                        <a href="#destek" data-action="support" class="support-cute" data-i18n="supportBtn">☕ Support</a>
+                        <a href="#destek" data-action="support" class="support-cute" data-i18n="supportBtn">Support</a>
                     </div>
                 </div>
             </div>
 
-            <!-- Categories Filter -->
-            <div class="scp-side-block">
-                <div class="scp-side-heading" data-i18n="sideCategories">Categories</div>
-                <ul class="space-y-1 text-xs">
-                    <li><button data-action="cat" data-cat="All" class="cat-btn w-full text-left px-2 py-1 rounded scp-link font-bold">• <span data-i18n="catAll">All</span></button></li>
-                    <li><button data-action="cat" data-cat="Software" class="cat-btn w-full text-left px-2 py-1 rounded scp-link">• <span data-i18n="catSoftware">Software</span></button></li>
-                    <li><button data-action="cat" data-cat="Web Apps" class="cat-btn w-full text-left px-2 py-1 rounded scp-link">• <span data-i18n="catWebApps">Web Apps</span></button></li>
-                    <li><button data-action="cat" data-cat="Tools & Scripts" class="cat-btn w-full text-left px-2 py-1 rounded scp-link">• <span data-i18n="catTools">Tools &amp; Scripts</span></button></li>
-                    <li><button data-action="cat" data-cat="Games" class="cat-btn w-full text-left px-2 py-1 rounded scp-link">• <span data-i18n="catGames">Games</span></button></li>
-                </ul>
-            </div>
-
-            <!-- Status Filter -->
+            <!-- Status Filter (categories live in the top nav only) -->
             <div class="scp-side-block">
                 <div class="scp-side-heading" data-i18n="sideClassFilter">Status</div>
                 <ul class="space-y-1 text-xs">
@@ -182,6 +170,12 @@
                         <button data-action="cls" data-cls="live" class="cls-btn w-full text-left px-2 py-1 rounded scp-link flex items-center justify-between">
                             <span>• <span data-i18n="statusLive">Live</span></span>
                             <span class="badge-live text-[10px] font-bold px-1.5 py-0.2 rounded uppercase" data-i18n="statusLive">Live</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button data-action="cls" data-cls="development" class="cls-btn w-full text-left px-2 py-1 rounded scp-link flex items-center justify-between">
+                            <span>• <span data-i18n="statusDev">Development</span></span>
+                            <span class="badge-dev text-[10px] font-bold px-1.5 py-0.2 rounded uppercase" data-i18n="statusDev">Development</span>
                         </button>
                     </li>
                 </ul>
@@ -201,15 +195,15 @@
                     </p>
                 </div>
 
-                <!-- Latest Updates -->
-                <div class="scp-notice p-3.5 rounded mb-4 text-xs">
-                    <div class="mono-font font-bold mb-1.5" style="color: var(--text-heading);" data-i18n="newsTitle">LATEST UPDATES</div>
-                    <ul class="list-disc ps-4 space-y-1" style="color: var(--text-muted);">
+                <!-- Latest Updates (collapsed by default; projects come first) -->
+                <details class="scp-notice updates-box p-3.5 rounded mb-4 text-xs">
+                    <summary class="mono-font font-bold" style="color: var(--text-heading);" data-i18n="newsTitle">LATEST UPDATES</summary>
+                    <ul class="list-disc ps-4 mt-2 space-y-1" style="color: var(--text-muted);">
                         <li data-i18n="news1">Accessibility: modal focus trap, labelled search, live result count and reduced-motion support.</li>
                         <li data-i18n="news2">Security hardening: strict CSP, URL allowlist and pinned dependencies.</li>
                         <li data-i18n="news3">THE MACHINE: local observation node with face-gated access and relevance rules.</li>
                     </ul>
-                </div>
+                </details>
 
                 <!-- Active Filter Summary -->
                 <div class="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs" style="color: var(--text-muted);">
@@ -237,13 +231,13 @@
                 Personal Software &amp; Project Repository — Rot &copy; 2026
             </div>
             <div class="mono-font">
-                <a href="https://github.com/OldRot" target="_blank" rel="noopener noreferrer" class="scp-link font-bold">GitHub: @OldRot ↗</a> · <a href="#destek" data-action="support" class="scp-link font-bold" data-i18n="supportBtn">☕ Support</a> · <a href="privacy.html" class="scp-link font-bold">Privacy / Gizlilik</a>
+                <a href="https://github.com/OldRot" target="_blank" rel="noopener noreferrer" class="scp-link font-bold">GitHub: @OldRot ↗</a> · <a href="#destek" data-action="support" class="scp-link font-bold" data-i18n="supportBtn">Support</a> · <a href="privacy.html" class="scp-link font-bold">Privacy / Gizlilik</a>
             </div>
         </div>
     </footer>
 
     <!-- ==================== 6. PROJECT FILE MODAL ==================== -->
-    <div id="dossierModal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-3 sm:p-5 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div id="dossierModal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="scp-paper border-2 rounded shadow-2xl max-w-5xl w-full max-h-[92vh] flex flex-col overflow-hidden my-auto" style="border-color: var(--accent-dark);">
             <!-- Modal Header -->
             <div class="text-white px-4 py-3 flex items-center justify-between flex-shrink-0" style="background: var(--accent-dark);">
@@ -272,7 +266,7 @@
     <button id="scrollTopBtn" type="button" data-action="scroll-top" class="scroll-top-btn" aria-label="Back to top" title="Back to top">↑</button>
 
     <!-- ==================== TOAST NOTIFICATION ==================== -->
-    <div id="toast" class="fixed bottom-5 right-5 text-white text-xs mono-font px-4 py-2.5 rounded border-l-4 shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50" style="background: #171717; border-color: #737373;"></div>
+    <div id="toast" class="fixed bottom-5 right-5 text-white text-xs mono-font px-4 py-2.5 rounded border shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50" style="background: #171717; border-color: #737373;"></div>
 
     <!-- ==================== APPLICATION LOGIC ==================== -->
     <script src="assets/app.min.js" defer></script>

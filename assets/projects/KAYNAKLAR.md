@@ -1,7 +1,13 @@
 # Kapak gorselleri kaynaklari (Openverse - CC0 / Public Domain / CC-BY)
 
-- TF-012 `fox-cover.svg` - özgün vektör çizim (bu arşiv için üretildi, dış kaynak yok).
-- TF-003/004/005/006/011 `*-cover.svg` - özgün vektör çizimler (bu arşiv için üretildi).
+- TF-003/004/005/006/011/012/013 `*-cover.svg` - özgün vektör çizimler (bu arşiv için üretildi;
+  monokrom "dosya/blueprint" seti, dış kaynak ve stok fotoğraf yok). Eski Openverse
+  fotoğrafları (own-browser/arachne/dusk/tree-gallery/the-machine `.jpg`) bu setle
+  değiştirilip repodan kaldırıldı; kaldırılmış projelere ait ikinci-his/pano/
+  ot-prototype/zar-balot `.jpg` kapakları ile bilardo/rulet `.png` kapakları ve
+  sise-cevirme-bottle.png de kullanılmadığı için repodan kaldırıldı (oyun kapakları
+  `games/*/blender/` betikleriyle yeniden üretilebilir); aşağıdaki eski kayıtlar
+  yalnızca arşiv geçmişidir.
 
 - TF-001 `ikinci-his-cover.jpg` — "New Yorkers are happy people -- so who is the grumpy woman in the back" [by-nc-sa] sorgu: happy couple coffee laughing
   https://live.staticflickr.com/3868/14518699865_bec05be737_b.jpg

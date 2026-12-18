@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="THE MACHINE cover">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#171717"/><stop offset="1" stop-color="#101010"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 H0 V40" fill="none" stroke="rgba(255,255,255,0.045)" stroke-width="1"/>
+    </pattern>
+    
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#grid)"/>
+  <rect x="18" y="18" width="764" height="414" fill="none" stroke="#2c2c2c" stroke-width="1.5"/>
+  <text x="42" y="52" font-family="monospace" font-size="15" letter-spacing="3" fill="#9a9a9a">TF-013</text>
+  <text x="758" y="52" text-anchor="end" font-family="monospace" font-size="13" letter-spacing="3" fill="#6f6f6f">SOFTWARE // LIVE</text>
+  <text x="42" y="410" font-family="monospace" font-size="13" letter-spacing="4" fill="#777">THE MACHINE</text>
+  <path d="M758 398 v10 M748 403 h20" stroke="#555" stroke-width="2"/>
+<path d="M150 126 V82 H194" fill="none" stroke="#8f8f8f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M650 126 V82 H606" fill="none" stroke="#8f8f8f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M150 324 V368 H194" fill="none" stroke="#8f8f8f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M650 324 V368 H606" fill="none" stroke="#8f8f8f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M196 225 Q400 92 604 225 Q400 358 196 225 Z" fill="#151515" stroke="#f0f0f0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="400" cy="225" r="63" fill="#1e1e1e" stroke="#f0f0f0" stroke-width="3.5"/>
+<circle cx="400" cy="225" r="18" fill="#f0f0f0" stroke="#f0f0f0" stroke-width="2"/>
+<path d="M196 225 H318 M482 225 H604" fill="none" stroke="#777" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<circle cx="686" cy="188" r="3" fill="#777" stroke="#777" stroke-width="1"/>
+<circle cx="686" cy="222" r="3" fill="#777" stroke="#777" stroke-width="1"/>
+<circle cx="686" cy="256" r="3" fill="#777" stroke="#777" stroke-width="1"/>
+<circle cx="708" cy="188" r="3" fill="#777" stroke="#777" stroke-width="1"/>
+<circle cx="708" cy="222" r="3" fill="#777" stroke="#777" stroke-width="1"/>
+<circle cx="708" cy="256" r="3" fill="#777" stroke="#777" stroke-width="1"/>
+<circle cx="730" cy="188" r="3" fill="#777" stroke="#777" stroke-width="1"/>
+<circle cx="730" cy="222" r="3" fill="#777" stroke="#777" stroke-width="1"/>
+<circle cx="730" cy="256" r="3" fill="#777" stroke="#777" stroke-width="1"/>
+<path d="M686 184 V264 M708 188 H730 M708 222 H730 M708 256 H730" fill="none" stroke="#3d3d3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="250" y="376" width="14" height="16" rx="2" fill="none" stroke="#666" stroke-width="2"/>
+<rect x="306" y="362" width="14" height="30" rx="2" fill="#2a2a2a" stroke="#666" stroke-width="2"/>
+<rect x="362" y="380" width="14" height="12" rx="2" fill="none" stroke="#666" stroke-width="2"/>
+<rect x="418" y="352" width="14" height="40" rx="2" fill="#2a2a2a" stroke="#666" stroke-width="2"/>
+<rect x="474" y="368" width="14" height="24" rx="2" fill="none" stroke="#666" stroke-width="2"/>
+<rect x="530" y="358" width="14" height="34" rx="2" fill="#2a2a2a" stroke="#666" stroke-width="2"/>
+<path d="M230 392 H590" fill="none" stroke="#3d3d3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

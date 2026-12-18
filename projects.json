@@ -8,7 +8,7 @@
       "Electron",
       "Chromium"
     ],
-    "image": "assets/projects/own-browser-cover.jpg",
+    "image": "assets/projects/own-browser-cover.svg",
     "logo": "assets/logos/TF-003.svg",
     "title": {
       "en": "Own Browser — Secure Focused Desktop Browser",
@@ -32,7 +32,7 @@
     "tech": [
       "Python"
     ],
-    "image": "assets/projects/arachne-cover.jpg",
+    "image": "assets/projects/arachne-cover.svg",
     "logo": "assets/logos/TF-004.svg",
     "title": {
       "en": "Arachne — Desktop Spider Pet",
@@ -56,7 +56,7 @@
     "tech": [
       "Unity"
     ],
-    "image": "assets/projects/dusk-cover.jpg",
+    "image": "assets/projects/dusk-cover.svg",
     "logo": "assets/logos/TF-005.svg",
     "title": {
       "en": "Project Dusk Alpha",
@@ -134,7 +134,7 @@
       "SVG",
       "JavaScript"
     ],
-    "image": "assets/projects/tree-gallery-cover.jpg",
+    "image": "assets/projects/tree-gallery-cover.svg",
     "logo": "assets/logos/TF-011.svg",
     "title": {
       "en": "Tree Gallery — Procedural Trees in 3D",
@@ -187,7 +187,7 @@
       "OpenCV",
       "pywebview"
     ],
-    "image": "assets/projects/the-machine-cover.jpg",
+    "image": "assets/projects/the-machine-cover.svg",
     "logo": "assets/logos/TF-013.svg",
     "title": {
       "en": "THE MACHINE — Local Observation Node",
